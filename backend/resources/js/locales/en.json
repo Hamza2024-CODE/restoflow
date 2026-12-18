@@ -10,6 +10,7 @@
     "pricing": "Pricing",
     "downloads": "Apps & APK",
     "about": "About",
+    "explore_menu": "Platform & Demos",
     "contact": "Contact",
     "restaurant_login": "Sign In",
     "register": "Register Restaurant",
@@ -55,12 +56,30 @@
     }
   },
   "public": {
-    "features_title": "Built for High-Volume Hospitality",
-    "features_subtitle": "Every operational surface shares one strict multi-tenant core with server-side validation.",
+    "features_title": "Everything Your Restaurant Needs",
+    "features_subtitle": "From table QR menus and guest ordering to kitchen coordination and smart billing — crafted for effortless hospitality.",
     "demos_title": "Interactive Digital Menu Demonstrations",
-    "demos_subtitle": "Preview real database-backed restaurant catalogs across mobile and desktop viewports.",
+    "demos_subtitle": "Browse real restaurant menus as your guests see them on mobile, tablet, and desktop.",
     "about_title": "About Restaurant OS",
-    "about_subtitle": "Engineering reliability, strict tenant isolation, and fast mobile hospitality workflows.",
+    "about_subtitle": "Reliable daily hospitality operations, dedicated restaurant spaces, and fast guest experiences in three languages.",
+    "features_items": [
+      { "title": "Visual Menu Designer", "desc": "Customize colors, fonts, photos, and seasonal collections in minutes with instant previews." },
+      { "title": "QR Table & Takeaway Ordering", "desc": "Guests scan at their table, browse dishes, choose add-ons, and track order progress live." },
+      { "title": "Smart Kitchen Screen", "desc": "Keep chefs and dining staff synchronized with color-coded priorities and prep timers." },
+      { "title": "Invoices & Thermal Receipts", "desc": "Print 58mm and 80mm counter receipts or A4 customer invoices in Arabic, French, and English." },
+      { "title": "Mobile & Tablet Ready", "desc": "Operate smoothly on phones, tablets, and iPads across managers, cashiers, and kitchen teams." },
+      { "title": "4K Dining Room TV Boards", "desc": "Display signature dishes, daily specials, and ready order numbers on wide restaurant TVs." },
+      { "title": "Sales & Performance Insights", "desc": "Monitor best-selling plates, peak dining hours, and payment summaries in one clear view." },
+      { "title": "Staff Permissions & Security", "desc": "Dedicated accounts for owners, managers, cashiers, waiters, and kitchen chefs." }
+    ],
+    "about_pillars": {
+      "workspace_title": "Dedicated Restaurant Spaces",
+      "workspace_desc": "Each restaurant brand manages its own menus, tables, staff, invoices, and customer orders independently.",
+      "reliability_title": "Always-On Service Accuracy",
+      "reliability_desc": "Totals, taxes, discounts, order updates, and table receipts synchronize accurately in real time.",
+      "languages_title": "Built for AR / FR / EN",
+      "languages_desc": "Native Arabic RTL typography alongside French and English across web portals and mobile apps."
+    },
     "contact_title": "Contact Our Team",
     "contact_subtitle": "Questions about enterprise onboarding, custom domains, or payment activation? Send us an inquiry.",
     "contact_sent": "Your inquiry was submitted successfully. Reference: {uuid}",
@@ -699,9 +718,9 @@
     "separate_domain_note": "Platform SaaS billing uses independent sequences and records strictly separated from restaurant customer POS invoices."
   },
   "developer_card": {
-    "badge": "Platform Architect & Maintainer",
-    "role": "Senior Full-Stack Architect & Systems Engineer",
-    "bio": "Designed and engineered Restaurant OS with strict multi-tenant data isolation, immutable invoicing, real-time kitchen orchestration, and tri-lingual Arabic RTL / French / English UX.",
+    "badge": "Creator & Platform Owner",
+    "role": "Founder & Digital Product Designer",
+    "bio": "Created RestoFlow to empower restaurants, cafes, and hospitality groups across Algeria and beyond with fast digital menus, seamless table service, and modern point-of-sale tools.",
     "connect_title": "Connect With Me"
   },
   "downloads": {

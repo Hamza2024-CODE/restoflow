@@ -26,25 +26,25 @@ onMounted(async () => {
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <section class="w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('home.plans_heading') }}</h1>
+                    <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary) sm:text-5xl">{{ t('home.plans_heading') }}</h1>
                     <p class="mt-2 text-sm text-(--ros-text-secondary)">{{ t('public.features_subtitle') }}</p>
                 </div>
-                <div class="inline-flex rounded-xl border border-(--ros-border) bg-white p-1">
+                <div class="inline-flex rounded-full border border-(--ros-border) bg-white p-1">
                     <button
                         type="button"
-                        class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition"
-                        :class="billingCycle === 'monthly' ? 'bg-(--ros-primary) text-white' : 'text-(--ros-text-secondary)'"
+                        class="rounded-full px-5 py-2 text-xs font-semibold transition"
+                        :class="billingCycle === 'monthly' ? 'bg-[#0F172A] text-white' : 'text-(--ros-text-secondary)'"
                         @click="billingCycle = 'monthly'"
                     >
                         {{ t('home.billing_monthly') }}
                     </button>
                     <button
                         type="button"
-                        class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition"
-                        :class="billingCycle === 'yearly' ? 'bg-(--ros-primary) text-white' : 'text-(--ros-text-secondary)'"
+                        class="rounded-full px-5 py-2 text-xs font-semibold transition"
+                        :class="billingCycle === 'yearly' ? 'bg-[#0F172A] text-white' : 'text-(--ros-text-secondary)'"
                         @click="billingCycle = 'yearly'"
                     >
                         {{ t('home.billing_yearly') }}
@@ -52,7 +52,7 @@ onMounted(async () => {
                 </div>
             </div>
 
-            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <article
                     v-for="plan in plans"
                     :key="plan.id"

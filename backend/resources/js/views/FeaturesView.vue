@@ -1,41 +1,36 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { BarChart3, ChefHat, Layers, Lock, Monitor, QrCode, Receipt, Smartphone } from 'lucide-vue-next';
+import { BarChart3, ChefHat, Layers, Monitor, QrCode, Receipt, ShieldCheck, Smartphone } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
+import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 
-const { t } = useI18n();
-
-const modules = [
-    { icon: Layers, title: 'MENU STUDIO', desc: 'Drag-and-drop visual designer with validated theme schemas, drafts, publishing, and version restore.' },
-    { icon: QrCode, title: 'Dynamic QR & Table Engine', desc: 'Table, restaurant, takeaway, and campaign QR codes with PNG/SVG/PDF export and scan analytics.' },
-    { icon: ChefHat, title: 'Kitchen Display System (KDS)', desc: 'Dark-first touch board columns with elapsed timers, priority flags, and validated order transitions.' },
-    { icon: Receipt, title: 'Immutable Invoicing & Payments', desc: '58/80mm thermal, A4, and PDF snapshots with pluggable payment adapters and idempotent webhooks.' },
-    { icon: Smartphone, title: 'Android Manager & Kitchen Apps', desc: 'Dedicated Flutter apps communicating securely with /api/v1 via encrypted device token storage.' },
-    { icon: Monitor, title: '4K Digital Signage', desc: 'Purpose-built 16:9 UHD menu boards and promotional slide rotations.' },
-    { icon: BarChart3, title: 'Multi-Tenant Analytics', desc: 'Daily, weekly, and monthly revenue, peak hours, top products, and payment reconciliation.' },
-    { icon: Lock, title: 'Enterprise Security Core', desc: 'Mandatory Developer TOTP MFA, tenant query scopes, RBAC permissions, and immutable audit logs.' },
-];
+const { t, tm } = useI18n();
+const featureIcons = [Layers, QrCode, ChefHat, Receipt, Smartphone, Monitor, BarChart3, ShieldCheck];
 </script>
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('public.features_title') }}</h1>
-            <p class="mt-2 max-w-2xl text-sm text-(--ros-text-secondary)">{{ t('public.features_subtitle') }}</p>
+        <section class="w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
+            <div class="max-w-3xl">
+                <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary) sm:text-5xl">{{ t('public.features_title') }}</h1>
+                <p class="mt-3 text-base leading-relaxed text-(--ros-text-secondary) sm:text-lg">{{ t('public.features_subtitle') }}</p>
+            </div>
 
-            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-10 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <article
-                    v-for="mod in modules"
-                    :key="mod.title"
-                    class="rounded-2xl border border-(--ros-border) bg-white p-6"
+                    v-for="(item, idx) in (tm('public.features_items') as Array<{ title: string; desc: string }>)"
+                    :key="idx"
+                    class="rounded-3xl border border-(--ros-border) bg-white p-6 transition hover:-translate-y-0.5 hover:border-(--ros-primary)/40"
                 >
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-(--ros-primary)">
-                        <component :is="mod.icon" class="h-5 w-5" :stroke-width="1.8" />
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
+                        <component :is="featureIcons[idx % featureIcons.length]" class="h-5 w-5" :stroke-width="1.8" />
                     </span>
-                    <h2 class="mt-4 text-base font-bold text-(--ros-text-primary)">{{ mod.title }}</h2>
-                    <p class="mt-2 text-xs leading-relaxed text-(--ros-text-secondary)">{{ mod.desc }}</p>
+                    <h2 class="mt-4 text-base font-bold text-(--ros-text-primary)">{{ item.title }}</h2>
+                    <p class="mt-2 text-xs leading-relaxed text-(--ros-text-secondary)">{{ item.desc }}</p>
                 </article>
             </div>
         </section>
+
+        <DeveloperProfileCard />
     </PublicLayout>
 </template>

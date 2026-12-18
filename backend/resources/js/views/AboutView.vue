@@ -10,42 +10,44 @@ const { t } = useI18n();
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-            <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('public.about_title') }}</h1>
-            <p class="mt-2 text-base text-(--ros-text-secondary)">{{ t('public.about_subtitle') }}</p>
+        <section class="w-full px-6 pt-28 pb-12 sm:px-10 lg:px-16">
+            <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary) sm:text-5xl">{{ t('public.about_title') }}</h1>
+            <p class="mt-3 max-w-2xl text-base text-(--ros-text-secondary)">{{ t('public.about_subtitle') }}</p>
 
-            <div class="mt-8 grid gap-6 md:grid-cols-3">
-                <div class="rounded-2xl border border-(--ros-border) bg-white p-6">
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-(--ros-primary)">
+            <div class="mt-8 grid w-full gap-6 md:grid-cols-3">
+                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-(--ros-primary)">
                         <Database class="h-5 w-5" />
                     </span>
-                    <h2 class="mt-4 text-base font-bold">Strict Tenant Architecture</h2>
+                    <h2 class="mt-4 text-base font-bold">{{ t('public.about_pillars.workspace_title') }}</h2>
                     <p class="mt-2 text-xs leading-relaxed text-(--ros-text-secondary)">
-                        Every restaurant account owns isolated catalogs, orders, staff memberships, invoices, and analytics scoped by restaurant_id.
+                        {{ t('public.about_pillars.workspace_desc') }}
                     </p>
                 </div>
-                <div class="rounded-2xl border border-(--ros-border) bg-white p-6">
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-(--ros-success)">
+                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-(--ros-success)">
                         <ShieldCheck class="h-5 w-5" />
                     </span>
-                    <h2 class="mt-4 text-base font-bold">Server-Side Integrity</h2>
+                    <h2 class="mt-4 text-base font-bold">{{ t('public.about_pillars.reliability_title') }}</h2>
                     <p class="mt-2 text-xs leading-relaxed text-(--ros-text-secondary)">
-                        Pricing, taxes, discounts, order state machines, and payment verifications execute strictly inside database transactions.
+                        {{ t('public.about_pillars.reliability_desc') }}
                     </p>
                 </div>
-                <div class="rounded-2xl border border-(--ros-border) bg-white p-6">
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-(--ros-info)">
+                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-50 text-(--ros-info)">
                         <Globe class="h-5 w-5" />
                     </span>
-                    <h2 class="mt-4 text-base font-bold">Built for AR / FR / EN</h2>
+                    <h2 class="mt-4 text-base font-bold">{{ t('public.about_pillars.languages_title') }}</h2>
                     <p class="mt-2 text-xs leading-relaxed text-(--ros-text-secondary)">
-                        Full right-to-left Arabic typography and logical layouts alongside French and English across web and Android apps.
+                        {{ t('public.about_pillars.languages_desc') }}
                     </p>
                 </div>
             </div>
         </section>
 
         <DeveloperProfileCard />
-        <AppDownloadSection />
+        <div class="w-full px-6 py-12 sm:px-10 lg:px-16">
+            <AppDownloadSection />
+        </div>
     </PublicLayout>
 </template>

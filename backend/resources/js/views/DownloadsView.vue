@@ -6,7 +6,9 @@ import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 
 <template>
     <PublicLayout>
-        <AppDownloadSection />
+        <div class="w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
+            <AppDownloadSection />
+        </div>
         <DeveloperProfileCard />
     </PublicLayout>
 </template>

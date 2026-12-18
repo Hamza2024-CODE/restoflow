@@ -44,8 +44,8 @@ async function submit(): Promise<void> {
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-            <div class="rounded-2xl border border-(--ros-border) bg-white p-6 sm:p-8">
+        <section class="mx-auto max-w-4xl px-6 pt-28 pb-16 sm:px-10">
+            <div class="rounded-3xl border border-(--ros-border) bg-white p-6 shadow-sm sm:p-10">
                 <div class="flex items-center gap-3">
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-(--ros-primary)">
                         <Mail class="h-5 w-5" />

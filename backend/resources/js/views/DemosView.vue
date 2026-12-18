@@ -66,7 +66,7 @@ onMounted(async () => {
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <section class="w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('public.demos_title') }}</h1>

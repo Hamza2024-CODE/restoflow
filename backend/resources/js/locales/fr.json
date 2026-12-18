@@ -10,6 +10,7 @@
     "pricing": "Tarifs",
     "downloads": "Apps & APK",
     "about": "A Propos",
+    "explore_menu": "Plateforme & Demos",
     "contact": "Contact",
     "restaurant_login": "Connexion",
     "register": "Inscrire un Restaurant",
@@ -55,12 +56,30 @@
     }
   },
   "public": {
-    "features_title": "Concu pour la Restauration Moderne",
-    "features_subtitle": "Chaque interface partage un noyau multi-locataires isole avec validation cote serveur.",
+    "features_title": "Tout ce dont Votre Restaurant a Besoin",
+    "features_subtitle": "Des menus QR sur table et commandes clients jusqu a la cuisine et la facturation — concu pour un service fluide.",
     "demos_title": "Demonstrations Interactives de Menus",
-    "demos_subtitle": "Testez des catalogues reels issus de la base de donnees sur mobile et bureau.",
+    "demos_subtitle": "Parcourez des menus de restaurants sur mobile, tablette et ordinateur.",
     "about_title": "A Propos de Restaurant OS",
-    "about_subtitle": "Fiabilite technique, isolation stricte des locataires et fluidite operationnelle.",
+    "about_subtitle": "Operations quotidiennes fiables, espaces dedies par etablissement et experience client rapide en trois langues.",
+    "features_items": [
+      { "title": "Studio de Menu Visuel", "desc": "Personnalisez couleurs, polices, photos et collections en quelques minutes avec apercu direct." },
+      { "title": "Commande par QR & A Emporter", "desc": "Vos clients scannent a table, personnalisent leurs plats et suivent la preparation en direct." },
+      { "title": "Ecran Cuisine Intelligent", "desc": "Synchronisez la salle et les chefs grace aux priorites visuelles et minuteurs clairs." },
+      { "title": "Factures & Tickets Thermiques", "desc": "Imprimez vos tickets 58/80mm et factures A4 en Arabe, Francais et Anglais." },
+      { "title": "Prets sur Mobile & Tablette", "desc": "Gerez salle, caisse et cuisine sur smartphones, tablettes et iPad." },
+      { "title": "Ecrans TV 4K en Salle", "desc": "Affichez vos plats signatures, offres du jour et numeros prets sur grands ecrans." },
+      { "title": "Analyses des Ventes", "desc": "Suivez les plats populaires, heures de pointe et modes de paiement en un coup d oeil." },
+      { "title": "Roles d Equipe & Controle", "desc": "Acces dedies pour proprietaires, gerants, caissiers, serveurs et cuisiniers." }
+    ],
+    "about_pillars": {
+      "workspace_title": "Espace Dedie par Restaurant",
+      "workspace_desc": "Chaque etablissement gere librement ses menus, tables, equipes, factures et commandes clients.",
+      "reliability_title": "Fiabilite Operationnelle Continue",
+      "reliability_desc": "Calculs, taxes, remises, cuisine et facturation restent synchronises en permanence.",
+      "languages_title": "Concues pour AR / FR / EN",
+      "languages_desc": "Typographie arabe RTL fluide, francais et anglais sur web et tablettes."
+    },
     "contact_title": "Contacter Notre Equipe",
     "contact_subtitle": "Questions sur l integration entreprise ou l activation ? Envoyez-nous un message.",
     "contact_sent": "Votre demande a bien ete enregistree. Reference : {uuid}",
@@ -699,9 +718,9 @@
     "separate_domain_note": "La facturation SaaS plateforme utilise des sequences independantes strictement separees des factures clients POS."
   },
   "developer_card": {
-    "badge": "Architecte Plateforme & Mainteneur",
-    "role": "Architecte Full-Stack Senior & Ingenieur Systemes",
-    "bio": "Conception et developpement de Restaurant OS avec isolation multi-locataires stricte, facturation immuable, orchestration cuisine et support Arabe RTL / Francais / Anglais.",
+    "badge": "Createur de la Plateforme",
+    "role": "Fondateur & Concepteur Produit",
+    "bio": "RestoFlow a ete concu pour offrir aux restaurants, cafes et groupes d hotellerie en Algerie et ailleurs des menus digitaux rapides et un service fluide.",
     "connect_title": "Me Contacter"
   },
   "downloads": {

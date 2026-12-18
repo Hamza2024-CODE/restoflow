@@ -11,8 +11,8 @@ const isPrivacy = computed(() => route.path === '/privacy');
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-            <div class="rounded-2xl border border-(--ros-border) bg-white p-8">
+        <section class="mx-auto max-w-4xl px-6 pt-28 pb-16 sm:px-10">
+            <div class="rounded-3xl border border-(--ros-border) bg-white p-8">
                 <h1 class="text-2xl font-bold text-(--ros-text-primary)">
                     {{ isPrivacy ? t('public.privacy_title') : t('public.terms_title') }}
                 </h1>
