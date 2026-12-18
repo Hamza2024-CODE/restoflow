@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Clock, ExternalLink, MapPin, Monitor, Phone, Smartphone, Tablet, Utensils } from 'lucide-vue-next';
+import { Box, Camera, Clock, ExternalLink, MapPin, Monitor, Phone, Smartphone, Tablet, Utensils } from 'lucide-vue-next';
+import Dish3DViewer from '@/components/menu/Dish3DViewer.vue';
 import PublicLayout from '@/components/PublicLayout.vue';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
@@ -16,6 +17,12 @@ interface DemoProduct {
     base_price_minor: number;
     prep_time_minutes: number | null;
     tags: string[];
+    model_3d_path?: string | null;
+    model_3d_config?: {
+        auto_rotate?: boolean;
+        camera_orbit?: string;
+        scale?: number;
+    } | null;
     images?: Array<{ path: string; is_primary?: boolean }>;
     variations: Array<{ id: number; name: LocalizedText; price_minor: number }>;
     extras: Array<{ id: number; name: LocalizedText; price_minor: number }>;
@@ -52,6 +59,15 @@ const selectedRestaurantId = ref<number | null>(null);
 const selectedCategoryId = ref<number | null>(null);
 const viewportMode = ref<'mobile' | 'tablet' | 'desktop'>('desktop');
 const selectedProduct = ref<DemoProduct | null>(null);
+const modalViewMode = ref<'3d' | 'photo'>('photo');
+
+function openDemoProduct(product: DemoProduct, index: number): void {
+    selectedProduct.value = product;
+    modalViewMode.value = product.model_3d_path ? '3d' : 'photo';
+    selectedProductIndex.value = index;
+}
+
+const selectedProductIndex = ref(0);
 
 const activeRestaurant = computed(() =>
     restaurants.value.find((r) => r.id === selectedRestaurantId.value) ?? restaurants.value[0] ?? null
@@ -226,13 +242,21 @@ onMounted(async () => {
                                 :key="product.id"
                                 type="button"
                                 class="overflow-hidden rounded-xl border border-(--ros-border) bg-(--ros-bg-light) text-start transition hover:border-(--ros-primary)"
-                                @click="selectedProduct = product"
+                                @click="openDemoProduct(product, pIdx)"
                             >
-                                <img
-                                    :src="productPhotoUrl(product, pIdx)"
-                                    :alt="pick(product.name)"
-                                    class="aspect-video w-full object-cover"
-                                />
+                                <div class="relative">
+                                    <img
+                                        :src="productPhotoUrl(product, pIdx)"
+                                        :alt="pick(product.name)"
+                                        class="aspect-video w-full object-cover"
+                                    />
+                                    <span
+                                        v-if="product.model_3d_path"
+                                        class="absolute top-2.5 end-2.5 inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-2.5 py-1 text-[10px] font-bold text-teal-300 backdrop-blur-xs"
+                                    >
+                                        <Box class="h-3 w-3" /> {{ t('dish3d.badge_3d') }}
+                                    </span>
+                                </div>
                                 <div class="p-4">
                                     <div class="flex items-start justify-between gap-3">
                                         <h4 class="text-sm font-bold text-(--ros-text-primary)">{{ pick(product.name) }}</h4>
@@ -258,9 +282,52 @@ onMounted(async () => {
             </div>
 
             <div v-if="selectedProduct && activeRestaurant" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" @click.self="selectedProduct = null">
-                <div class="ros-glass w-full max-w-md rounded-3xl p-6">
-                    <h3 class="text-lg font-bold text-(--ros-text-primary)">{{ pick(selectedProduct.name) }}</h3>
-                    <p class="mt-2 text-xs text-(--ros-text-secondary)">{{ pick(selectedProduct.description) }}</p>
+                <div class="ros-glass max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6">
+                    <div class="flex items-start justify-between gap-3">
+                        <h3 class="text-lg font-bold text-(--ros-text-primary)">{{ pick(selectedProduct.name) }}</h3>
+                        <span
+                            v-if="selectedProduct.model_3d_path"
+                            class="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-500/15 px-2.5 py-1 text-[10px] font-bold text-teal-700"
+                        >
+                            <Box class="h-3 w-3" /> {{ t('dish3d.badge_3d') }}
+                        </span>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <button
+                            type="button"
+                            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition"
+                            :class="modalViewMode === '3d' ? 'bg-(--ros-primary) text-white' : 'border border-(--ros-border) bg-white text-(--ros-text-primary)'"
+                            @click="modalViewMode = '3d'"
+                        >
+                            <Box class="h-3.5 w-3.5" /> {{ t('dish3d.view_3d') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition"
+                            :class="modalViewMode === 'photo' ? 'bg-(--ros-primary) text-white' : 'border border-(--ros-border) bg-white text-(--ros-text-primary)'"
+                            @click="modalViewMode = 'photo'"
+                        >
+                            <Camera class="h-3.5 w-3.5" /> {{ t('dish3d.view_photo') }}
+                        </button>
+                    </div>
+
+                    <Dish3DViewer
+                        v-if="modalViewMode === '3d'"
+                        class="mt-3"
+                        :model-url="selectedProduct.model_3d_path"
+                        :poster-url="productPhotoUrl(selectedProduct, selectedProductIndex)"
+                        :title="pick(selectedProduct.name)"
+                        :auto-rotate="selectedProduct.model_3d_config?.auto_rotate ?? true"
+                    />
+                    <img
+                        v-else
+                        :src="productPhotoUrl(selectedProduct, selectedProductIndex)"
+                        :alt="pick(selectedProduct.name)"
+                        class="mt-3 aspect-video w-full rounded-2xl object-cover"
+                    />
+
+                    <p class="mt-3 text-xs text-(--ros-text-secondary)">{{ pick(selectedProduct.description) }}</p>
 
                     <div v-if="selectedProduct.variations.length" class="mt-4">
                         <h4 class="text-xs font-bold uppercase text-(--ros-text-secondary)">{{ t('public.variations') }}</h4>

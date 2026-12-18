@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Plus, Search, Star, Trash2, Upload } from 'lucide-vue-next';
+import { Box, Plus, Search, Star, Trash2, Upload } from 'lucide-vue-next';
+import Dish3DViewer from '@/components/menu/Dish3DViewer.vue';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
@@ -18,6 +19,7 @@ const filterCategoryId = ref('');
 const confirmDeleteTarget = ref<{ type: 'product' | 'category'; item: any } | null>(null);
 const message = ref<string | null>(null);
 const error = ref<string | null>(null);
+const uploading3d = ref(false);
 
 const catForm = reactive({ en: '', fr: '', ar: '' });
 const prodForm = reactive({
@@ -161,6 +163,36 @@ async function removeImage(imageId: number): Promise<void> {
     await load(page.value);
 }
 
+async function uploadProductModel3d(event: Event): Promise<void> {
+    if (!selectedProduct.value) return;
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    uploading3d.value = true;
+    error.value = null;
+    try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('auto_rotate', '1');
+        await api.post(`/restaurant/products/${selectedProduct.value.id}/model-3d`, fd, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        message.value = t('dish3d.glb_loaded');
+        await load(page.value);
+    } catch (err: any) {
+        error.value = err?.response?.data?.message || t('common.failed');
+    } finally {
+        uploading3d.value = false;
+        input.value = '';
+    }
+}
+
+async function removeProductModel3d(): Promise<void> {
+    if (!selectedProduct.value) return;
+    await api.delete(`/restaurant/products/${selectedProduct.value.id}/model-3d`);
+    await load(page.value);
+}
+
 async function executeDelete(): Promise<void> {
     if (!confirmDeleteTarget.value) return;
     const { type, item } = confirmDeleteTarget.value;
@@ -255,9 +287,14 @@ onMounted(() => load(1));
                     <tbody class="divide-y divide-(--ros-border)">
                         <tr v-for="p in products" :key="p.id">
                             <td class="px-4 py-3">
-                                <button type="button" class="text-start font-semibold text-(--ros-primary) hover:underline" @click="selectedProduct = p">
-                                    {{ p.name?.[locale] || p.name?.en }}
-                                </button>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" class="text-start font-semibold text-(--ros-primary) hover:underline" @click="selectedProduct = p">
+                                        {{ p.name?.[locale] || p.name?.en }}
+                                    </button>
+                                    <span v-if="p.model_3d_path" class="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-600">
+                                        <Box class="h-3 w-3" /> {{ t('dish3d.badge_3d') }}
+                                    </span>
+                                </div>
                                 <p class="text-[11px] text-(--ros-text-secondary)">{{ p.category?.name?.[locale] || p.category?.name?.en }}</p>
                             </td>
                             <td class="px-4 py-3 font-mono tabular-nums">{{ p.base_price_minor }}</td>
@@ -309,6 +346,39 @@ onMounted(() => load(1));
                         <Upload class="h-3.5 w-3.5 text-(--ros-primary)" />
                         <span>{{ t('rest.catalog.upload_photo') }}</span>
                         <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="uploadProductImage" />
+                    </label>
+                </div>
+                <div class="border-t border-(--ros-border) pt-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="inline-flex items-center gap-1.5 font-semibold">
+                            <Box class="h-3.5 w-3.5 text-(--ros-primary)" />
+                            <span>{{ t('dish3d.catalog_section') }}</span>
+                        </p>
+                        <button
+                            v-if="selectedProduct.model_3d_path"
+                            type="button"
+                            class="inline-flex items-center gap-1 text-[11px] font-semibold text-(--ros-danger) hover:underline"
+                            @click="removeProductModel3d"
+                        >
+                            <Trash2 class="h-3 w-3" /> {{ t('dish3d.remove_3d') }}
+                        </button>
+                    </div>
+                    <div v-if="selectedProduct.model_3d_path" class="mt-2">
+                        <Dish3DViewer
+                            height-class="h-52"
+                            :model-url="selectedProduct.model_3d_path"
+                            :poster-url="selectedProduct.images?.[0]?.path"
+                            :title="selectedProduct.name?.[locale] || selectedProduct.name?.en || ''"
+                            :auto-rotate="selectedProduct.model_3d_config?.auto_rotate ?? true"
+                        />
+                    </div>
+                    <p v-else class="mt-1.5 text-[11px] text-(--ros-text-secondary)">
+                        {{ t('dish3d.no_3d_uploaded') }}
+                    </p>
+                    <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-(--ros-border) px-3 py-1.5 font-semibold">
+                        <Upload class="h-3.5 w-3.5 text-(--ros-primary)" />
+                        <span>{{ uploading3d ? t('dish3d.uploading_3d') : t('dish3d.upload_3d') }}</span>
+                        <input type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" class="hidden" :disabled="uploading3d" @change="uploadProductModel3d" />
                     </label>
                 </div>
                 <div class="border-t border-(--ros-border) pt-3">

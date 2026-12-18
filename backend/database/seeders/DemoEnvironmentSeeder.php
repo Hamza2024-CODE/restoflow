@@ -279,6 +279,8 @@ class DemoEnvironmentSeeder extends Seeder
                 'prep_time_minutes' => 8,
                 'calories' => 420,
                 'tags' => json_encode(['signature', 'vegan']),
+                'model_3d_path' => '/models/les-jumelles-mezze.glb',
+                'model_3d_config' => json_encode(['auto_rotate' => true, 'scale' => 1.0]),
                 'is_available' => true,
                 'is_featured' => true,
                 'sort_order' => 1,
@@ -297,6 +299,8 @@ class DemoEnvironmentSeeder extends Seeder
                 'prep_time_minutes' => 22,
                 'calories' => 760,
                 'tags' => json_encode(['signature', 'halal']),
+                'model_3d_path' => '/models/dar-lamb-platter.glb',
+                'model_3d_config' => json_encode(['auto_rotate' => true, 'scale' => 1.0]),
                 'is_available' => true,
                 'is_featured' => true,
                 'sort_order' => 1,
@@ -1053,6 +1057,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 380,
                     'featured' => false,
                     'img' => '/images/dish-mezze-feast.jpg',
+                    'glb' => '/models/les-jumelles-mezze.glb',
                 ],
                 [
                     'cat' => $catStarters,
@@ -1065,6 +1070,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 310,
                     'featured' => false,
                     'img' => '/images/dish-mezze-feast.jpg',
+                    'glb' => '/models/les-jumelles-mezze.glb',
                 ],
                 [
                     'cat' => $catFish,
@@ -1077,6 +1083,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 620,
                     'featured' => true,
                     'img' => '/images/les-jumelles-seafood.jpg',
+                    'glb' => '/models/les-jumelles-seafood.glb',
                     'vars' => [
                         ['name' => ['en' => 'Solo Plate (500g)', 'fr' => 'Assiette Individuelle', 'ar' => 'طبق فردي'], 'price' => 240000, 'default' => true],
                         ['name' => ['en' => 'Shared Seafront Duo', 'fr' => 'Duo Front de Mer', 'ar' => 'طبق مزدوج لشخصين'], 'price' => 450000, 'default' => false],
@@ -1096,6 +1103,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 840,
                     'featured' => true,
                     'img' => '/images/les-jumelles-seafood.jpg',
+                    'glb' => '/models/les-jumelles-seafood.glb',
                 ],
                 [
                     'cat' => $catPaella,
@@ -1108,6 +1116,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 790,
                     'featured' => true,
                     'img' => '/images/les-jumelles-paella.jpg',
+                    'glb' => '/models/les-jumelles-paella.glb',
                     'vars' => [
                         ['name' => ['en' => 'Classic Pan (1 Person)', 'fr' => 'Poêle Individuelle', 'ar' => 'طبق فردي'], 'price' => 280000, 'default' => true],
                         ['name' => ['en' => 'Grand Duo Pan (2 Persons)', 'fr' => 'Grande Poêle Duo', 'ar' => 'طاجين بايلا لشخصين'], 'price' => 520000, 'default' => false],
@@ -1127,6 +1136,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 740,
                     'featured' => false,
                     'img' => '/images/dish-lamb-platter.jpg',
+                    'glb' => '/models/dar-lamb-platter.glb',
                 ],
                 [
                     'cat' => $catDrinks,
@@ -1139,6 +1149,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 450,
                     'featured' => false,
                     'img' => '/images/les-jumelles-banner.jpg',
+                    'glb' => '/models/les-jumelles-dessert.glb',
                 ],
                 [
                     'cat' => $catDrinks,
@@ -1151,6 +1162,7 @@ class DemoEnvironmentSeeder extends Seeder
                     'cal' => 110,
                     'featured' => false,
                     'img' => '/images/les-jumelles-banner.jpg',
+                    'glb' => '/models/les-jumelles-dessert.glb',
                 ],
             ];
 
@@ -1168,6 +1180,8 @@ class DemoEnvironmentSeeder extends Seeder
                     'prep_time_minutes' => $spec['prep'],
                     'calories' => $spec['cal'],
                     'tags' => json_encode(['halal', $spec['featured'] ? 'signature' : 'fresh']),
+                    'model_3d_path' => $spec['glb'],
+                    'model_3d_config' => json_encode(['auto_rotate' => true, 'scale' => 1.0]),
                     'is_available' => true,
                     'is_featured' => $spec['featured'],
                     'sort_order' => $idx + 1,
@@ -1386,6 +1400,29 @@ class DemoEnvironmentSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
+        }
+
+        // Backfill real 3D GLB model paths on existing demo dishes if not already set
+        $glbMap = [
+            'DEY-STR-01' => '/models/les-jumelles-mezze.glb',
+            'DEY-GRL-01' => '/models/dar-lamb-platter.glb',
+            'JUM-ENT-01' => '/models/les-jumelles-mezze.glb',
+            'JUM-ENT-02' => '/models/les-jumelles-mezze.glb',
+            'JUM-POI-01' => '/models/les-jumelles-seafood.glb',
+            'JUM-POI-02' => '/models/les-jumelles-seafood.glb',
+            'JUM-PAE-01' => '/models/les-jumelles-paella.glb',
+            'JUM-ALG-01' => '/models/dar-lamb-platter.glb',
+            'JUM-DRS-01' => '/models/les-jumelles-dessert.glb',
+            'JUM-DRK-01' => '/models/les-jumelles-dessert.glb',
+        ];
+        foreach ($glbMap as $sku => $glbPath) {
+            DB::table('products')
+                ->where('sku', $sku)
+                ->whereNull('model_3d_path')
+                ->update([
+                    'model_3d_path' => $glbPath,
+                    'model_3d_config' => json_encode(['auto_rotate' => true, 'scale' => 1.0]),
+                ]);
         }
 
         // Two live demo kitchen orders so KDS screen immediately shows realistic tickets to test

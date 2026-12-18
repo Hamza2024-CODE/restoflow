@@ -213,6 +213,9 @@ export interface PublicMenuProduct {
     calories: number | null;
     allergens: string[];
     tags: string[];
+    model_3d_path?: string | null;
+    model_3d_poster_path?: string | null;
+    model_3d_config?: { auto_rotate?: boolean; scale?: number } | null;
     is_available: boolean;
     is_featured: boolean;
     images: Array<{ path: string; alt_text: string | null; is_primary: boolean }>;

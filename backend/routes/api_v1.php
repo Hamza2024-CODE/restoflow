@@ -371,6 +371,12 @@ Route::prefix('restaurant')
         Route::delete('/products/{product}/images/{image}', [RestaurantCatalogController::class, 'deleteImage'])
             ->middleware('permission:catalog.manage')
             ->name('products.images.destroy');
+        Route::post('/products/{product}/model-3d', [RestaurantCatalogController::class, 'uploadModel3d'])
+            ->middleware(['tenant.operational', 'permission:catalog.manage'])
+            ->name('products.model-3d.store');
+        Route::delete('/products/{product}/model-3d', [RestaurantCatalogController::class, 'deleteModel3d'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.model-3d.destroy');
 
         Route::post('/products/{product}/variations', [RestaurantCatalogController::class, 'storeVariation'])
             ->middleware(['tenant.operational', 'permission:catalog.manage'])

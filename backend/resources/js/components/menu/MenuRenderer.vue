@@ -4,6 +4,8 @@ import gsap from 'gsap';
 import { useI18n } from 'vue-i18n';
 import {
     AlertCircle,
+    Box,
+    Camera,
     CheckCircle2,
     ChefHat,
     Clock,
@@ -23,6 +25,7 @@ import {
     X,
     XCircle,
 } from 'lucide-vue-next';
+import Dish3DViewer from '@/components/menu/Dish3DViewer.vue';
 import type {
     CartSelectionPayload,
     LocaleCode,
@@ -84,6 +87,7 @@ const rootRef = ref<HTMLElement | null>(null);
 const searchQuery = ref('');
 const activeCategoryId = ref<number | 'all'>('all');
 const selectedProduct = ref<PublicMenuProduct | null>(null);
+const modalViewMode = ref<'3d' | 'photo'>('photo');
 const selectedVariationId = ref<number | null>(null);
 const selectedExtraQty = ref<Record<number, number>>({});
 const modalQuantity = ref(1);
@@ -255,6 +259,7 @@ const showHoursPanel = ref(false);
 
 function openProduct(prod: PublicMenuProduct): void {
     selectedProduct.value = prod;
+    modalViewMode.value = prod.model_3d_path ? '3d' : 'photo';
     const defVar = prod.variations.find((v) => v.is_default) || prod.variations[0] || null;
     selectedVariationId.value = defVar ? defVar.id : null;
     selectedExtraQty.value = {};
@@ -615,7 +620,15 @@ watch(
                                 class="h-16 w-16 shrink-0 rounded-xl object-cover"
                             />
                             <div class="min-w-0 flex-1">
-                                <p class="truncate text-sm font-bold">{{ pickLocalized(prod.name) }}</p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="truncate text-sm font-bold">{{ pickLocalized(prod.name) }}</p>
+                                    <span
+                                        v-if="prod.model_3d_path"
+                                        class="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-600"
+                                    >
+                                        <Box class="h-3 w-3" /> {{ t('dish3d.badge_3d') }}
+                                    </span>
+                                </div>
                                 <p
                                     v-if="config.layout.show_prices !== false"
                                     class="mt-1 text-sm font-bold"
@@ -791,13 +804,21 @@ watch(
                                                         <h3 class="text-base font-bold leading-snug">
                                                             {{ pickLocalized(prod.name) }}
                                                         </h3>
-                                                        <span
-                                                            v-if="prod.is_featured"
-                                                            class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                                                            style="background-color: color-mix(in srgb, var(--menu-accent) 18%, transparent); color: var(--menu-accent)"
-                                                        >
-                                                            <Flame class="h-3 w-3" /> {{ t('studio.featured_badge') }}
-                                                        </span>
+                                                        <div class="flex shrink-0 items-center gap-1">
+                                                            <span
+                                                                v-if="prod.model_3d_path"
+                                                                class="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-600"
+                                                            >
+                                                                <Box class="h-3 w-3" /> {{ t('dish3d.badge_3d') }}
+                                                            </span>
+                                                            <span
+                                                                v-if="prod.is_featured"
+                                                                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                                                                style="background-color: color-mix(in srgb, var(--menu-accent) 18%, transparent); color: var(--menu-accent)"
+                                                            >
+                                                                <Flame class="h-3 w-3" /> {{ t('studio.featured_badge') }}
+                                                            </span>
+                                                        </div>
                                                     </div>
 
                                                     <p
@@ -939,11 +960,54 @@ watch(
                     </button>
                 </div>
 
+                <div
+                    v-if="selectedProduct.model_3d_path || selectedProduct.images[0]"
+                    class="mt-4 flex flex-wrap items-center gap-2"
+                >
+                    <button
+                        type="button"
+                        data-view-3d-toggle
+                        class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition"
+                        :style="
+                            modalViewMode === '3d'
+                                ? { backgroundColor: 'var(--menu-primary)', color: '#ffffff' }
+                                : { backgroundColor: 'color-mix(in srgb, var(--menu-muted) 12%, transparent)', color: 'var(--menu-text)' }
+                        "
+                        @click="modalViewMode = '3d'"
+                    >
+                        <Box class="h-3.5 w-3.5" />
+                        <span>{{ t('dish3d.view_3d') }}</span>
+                    </button>
+                    <button
+                        v-if="selectedProduct.images[0]"
+                        type="button"
+                        data-view-photo-toggle
+                        class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition"
+                        :style="
+                            modalViewMode === 'photo'
+                                ? { backgroundColor: 'var(--menu-primary)', color: '#ffffff' }
+                                : { backgroundColor: 'color-mix(in srgb, var(--menu-muted) 12%, transparent)', color: 'var(--menu-text)' }
+                        "
+                        @click="modalViewMode = 'photo'"
+                    >
+                        <Camera class="h-3.5 w-3.5" />
+                        <span>{{ t('dish3d.view_photo') }}</span>
+                    </button>
+                </div>
+
+                <Dish3DViewer
+                    v-if="modalViewMode === '3d'"
+                    class="mt-3"
+                    :model-url="selectedProduct.model_3d_path"
+                    :poster-url="selectedProduct.images[0]?.path"
+                    :title="pickLocalized(selectedProduct.name)"
+                    :auto-rotate="selectedProduct.model_3d_config?.auto_rotate ?? true"
+                />
                 <img
-                    v-if="selectedProduct.images[0]"
+                    v-else-if="selectedProduct.images[0]"
                     :src="safeAssetUrl(selectedProduct.images[0].path) || ''"
                     :alt="pickLocalized(selectedProduct.name)"
-                    class="mt-4 h-52 w-full rounded-xl object-cover"
+                    class="mt-3 h-52 w-full rounded-xl object-cover"
                 />
 
                 <p v-if="pickLocalized(selectedProduct.description)" class="mt-4 text-sm leading-relaxed" style="color: var(--menu-muted)">

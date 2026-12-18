@@ -1235,5 +1235,28 @@
     "billing_history": "سجل فواتير الاشتراك",
     "restaurant_command": "بوابة المطعم",
     "developer_command": "إدارة المنصة"
+  },
+  "dish3d": {
+    "badge_3d": "3D",
+    "view_3d": "عرض ثلاثي الأبعاد 360°",
+    "view_photo": "الصورة",
+    "loading": "جاري تحميل الطبق ثلاثي الأبعاد...",
+    "drag_hint": "اسحب للتدوير 360° · قرّب للتفاصيل",
+    "auto_rotate": "دوران تلقائي",
+    "reset_camera": "إعادة ضبط الزاوية",
+    "zoom_in": "تكبير",
+    "zoom_out": "تصغير",
+    "wireframe": "الشبكة الهندسية",
+    "lighting_studio": "إضاءة استوديو",
+    "lighting_warm": "إضاءة دافئة",
+    "lighting_evening": "أجواء مسائية",
+    "fallback_active": "منصة عرض 3D تفاعلية",
+    "glb_loaded": "مجسم ثلاثي الأبعاد glTF 2.0",
+    "catalog_section": "مجسم الطبق ثلاثي الأبعاد (.glb / .gltf)",
+    "upload_3d": "رفع مجسم 3D (.glb/.gltf)",
+    "remove_3d": "حذف مجسم 3D",
+    "uploading_3d": "جاري رفع المجسم ثلاثي الأبعاد...",
+    "no_3d_uploaded": "يتم عرض الطبق تلقائياً بتقنية 3D من صورته؛ يمكنك رفع ملف .glb مخصص.",
+    "preview_3d_card": "معاينة 3D تفاعلية"
   }
 }

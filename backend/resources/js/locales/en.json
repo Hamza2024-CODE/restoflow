@@ -1235,5 +1235,28 @@
     "billing_history": "Billing History",
     "restaurant_command": "Restaurant Portal",
     "developer_command": "Developer Command"
+  },
+  "dish3d": {
+    "badge_3d": "3D",
+    "view_3d": "3D 360° View",
+    "view_photo": "Photo View",
+    "loading": "Loading 3D dish...",
+    "drag_hint": "Drag to rotate 360° · Scroll to zoom",
+    "auto_rotate": "Auto Rotate",
+    "reset_camera": "Reset Angle",
+    "zoom_in": "Zoom In",
+    "zoom_out": "Zoom Out",
+    "wireframe": "Mesh View",
+    "lighting_studio": "Studio Light",
+    "lighting_warm": "Warm Dining",
+    "lighting_evening": "Evening Bistro",
+    "fallback_active": "Interactive 3D Stage Ready",
+    "glb_loaded": "glTF 2.0 3D Model",
+    "catalog_section": "3D Dish Model (.glb / .gltf)",
+    "upload_3d": "Upload 3D Model (.glb/.gltf)",
+    "remove_3d": "Remove 3D Model",
+    "uploading_3d": "Uploading 3D model...",
+    "no_3d_uploaded": "Using dynamic 3D platter from dish photo. Upload a custom .glb scan to override.",
+    "preview_3d_card": "Live 3D Preview"
   }
 }

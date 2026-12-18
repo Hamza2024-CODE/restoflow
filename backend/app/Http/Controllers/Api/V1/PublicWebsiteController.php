@@ -73,6 +73,8 @@ class PublicWebsiteController extends Controller
                             'prep_time_minutes' => $prod->prep_time_minutes,
                             'calories' => $prod->calories,
                             'tags' => $prod->tags ?? [],
+                            'model_3d_path' => $prod->model_3d_path,
+                            'model_3d_config' => $prod->model_3d_config,
                             'is_featured' => $prod->is_featured,
                             'images' => $prod->images->map(fn ($img) => [
                                 'path' => $img->path,

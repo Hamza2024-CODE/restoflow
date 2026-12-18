@@ -1235,5 +1235,28 @@
     "billing_history": "Historique Facturation",
     "restaurant_command": "Portail Restaurant",
     "developer_command": "Console Developpeur"
+  },
+  "dish3d": {
+    "badge_3d": "3D",
+    "view_3d": "Vue 3D 360°",
+    "view_photo": "Photo",
+    "loading": "Chargement du plat 3D...",
+    "drag_hint": "Glisser pour pivoter 360° · Molette pour zoomer",
+    "auto_rotate": "Rotation Auto",
+    "reset_camera": "Reinitialiser",
+    "zoom_in": "Zoom +",
+    "zoom_out": "Zoom -",
+    "wireframe": "Maillage 3D",
+    "lighting_studio": "Studio Clair",
+    "lighting_warm": "Ambiance Chaude",
+    "lighting_evening": "Soiree Bistro",
+    "fallback_active": "Scene 3D Interactive",
+    "glb_loaded": "Modele 3D glTF 2.0",
+    "catalog_section": "Modele 3D du Plat (.glb / .gltf)",
+    "upload_3d": "Importer Modele 3D (.glb/.gltf)",
+    "remove_3d": "Supprimer 3D",
+    "uploading_3d": "Importation du modele 3D...",
+    "no_3d_uploaded": "Plateau 3D genere depuis la photo. Importez un fichier .glb pour le remplacer.",
+    "preview_3d_card": "Apercu 3D Temps Reel"
   }
 }

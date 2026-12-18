@@ -228,6 +228,9 @@ class MenuRenderingService
             'calories' => $product->calories,
             'allergens' => $product->allergens ?? [],
             'tags' => $product->tags ?? [],
+            'model_3d_path' => $product->model_3d_path,
+            'model_3d_poster_path' => $product->model_3d_poster_path,
+            'model_3d_config' => $product->model_3d_config,
             'is_available' => (bool) $product->is_available,
             'is_featured' => $featuredInMenu,
             'images' => $product->images->map(fn ($img) => [

@@ -370,6 +370,73 @@ class RestaurantCatalogController extends Controller
         return response()->json(['message' => 'Image deleted.']);
     }
 
+    public function uploadModel3d(Product $product, Request $request): JsonResponse
+    {
+        Gate::authorize('update', $product);
+
+        $request->validate([
+            'file' => ['required', 'file', 'max:20480'],
+            'auto_rotate' => ['sometimes', 'boolean'],
+            'scale' => ['sometimes', 'numeric', 'min:0.25', 'max:3'],
+        ]);
+
+        $restaurant = $this->tenantContext->restaurant();
+        $path = $this->uploads->storeTenant3dModel($request->file('file'), $restaurant, $request->user(), $request);
+        $oldPath = $product->model_3d_path;
+
+        $product->forceFill([
+            'model_3d_path' => $path,
+            'model_3d_config' => [
+                'auto_rotate' => $request->boolean('auto_rotate', true),
+                'scale' => (float) $request->input('scale', 1.0),
+            ],
+        ])->save();
+
+        $this->uploads->deletePublicFile($oldPath, $restaurant);
+
+        $this->audit->recordAudit(
+            'product.model_3d_uploaded',
+            'restaurant_user',
+            $request->user(),
+            $restaurant->id,
+            Product::class,
+            $product->id,
+            ['model_3d_path' => $oldPath],
+            ['model_3d_path' => $path],
+            $request
+        );
+
+        return response()->json(['message' => '3D dish model uploaded.', 'data' => $product->fresh(['category', 'images', 'variations', 'extras'])], 201);
+    }
+
+    public function deleteModel3d(Product $product, Request $request): JsonResponse
+    {
+        Gate::authorize('update', $product);
+
+        $restaurant = $this->tenantContext->restaurant();
+        $oldPath = $product->model_3d_path;
+        $this->uploads->deletePublicFile($oldPath, $restaurant);
+
+        $product->forceFill([
+            'model_3d_path' => null,
+            'model_3d_config' => null,
+        ])->save();
+
+        $this->audit->recordAudit(
+            'product.model_3d_deleted',
+            'restaurant_user',
+            $request->user(),
+            $restaurant->id,
+            Product::class,
+            $product->id,
+            ['model_3d_path' => $oldPath],
+            null,
+            $request
+        );
+
+        return response()->json(['message' => '3D dish model removed.', 'data' => $product->fresh()]);
+    }
+
     public function storeVariation(Product $product, Request $request): JsonResponse
     {
         Gate::authorize('update', $product);
