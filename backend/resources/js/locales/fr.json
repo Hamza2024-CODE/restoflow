@@ -726,7 +726,13 @@
     "badge": "Createur de la Plateforme",
     "role": "Fondateur & Concepteur Produit",
     "bio": "RestoFlow a ete concu pour offrir aux restaurants, cafes et groupes d hotellerie en Algerie et ailleurs des menus digitaux rapides et un service fluide.",
-    "connect_title": "Me Contacter"
+    "connect_title": "Me Contacter",
+    "connect_subtitle": "Disponible pour partenariats, integration d etablissements et accompagnement.",
+    "highlights": [
+      { "value": "100%", "label": "Espaces Restaurants Isoles" },
+      { "value": "3 Langues", "label": "Arabe RTL · Francais · Anglais" },
+      { "value": "4 Ecrans", "label": "QR · Caisse · Cuisine · TV 4K" }
+    ]
   },
   "downloads": {
     "badge": "Distribution Mobile & Tablette",
@@ -769,5 +775,13 @@
     "hourly_peaks": "Distribution Horaire",
     "top_products": "Produits les Plus Vendus",
     "payment_methods": "Repartition Paiements"
+  },
+  "footer": {
+    "status_label": "Plateforme Cloud Active · AR / FR / EN",
+    "cta_title": "Pret a moderniser le service de votre restaurant ?",
+    "col_platform": "Plateforme",
+    "col_company": "Offres & Compte",
+    "col_legal": "Portail & Mentions",
+    "rights": "© 2026 Restaurant OS — RestoFlow. Tous droits reserves."
   }
 }

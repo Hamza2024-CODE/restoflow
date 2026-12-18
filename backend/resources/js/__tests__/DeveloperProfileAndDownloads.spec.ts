@@ -18,8 +18,10 @@ describe('DeveloperProfileCard & AppDownloadSection', () => {
             global: { plugins: [i18n] },
         });
 
+        expect(wrapper.find('[data-developer-showcase]').exists()).toBe(true);
         expect(wrapper.text()).toContain('Hamza Boubakar Seddik');
         expect(wrapper.text()).toContain('Algeria · 2026');
+        expect(wrapper.text()).toContain('100%');
         expect(wrapper.html()).toContain('mailto:boubakarseddikh@gmail.com');
         expect(wrapper.html()).toContain('https://www.linkedin.com/in/hamza-boubakare-seddike');
         expect(wrapper.html()).toContain('https://github.com/Hamza2024-CODE/hamza-Portfolio');

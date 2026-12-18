@@ -724,9 +724,15 @@
   },
   "developer_card": {
     "badge": "Creator & Platform Owner",
-    "role": "Founder & Digital Product Designer",
+    "role": "Founder & Hospitality Product Architect",
     "bio": "Created RestoFlow to empower restaurants, cafes, and hospitality groups across Algeria and beyond with fast digital menus, seamless table service, and modern point-of-sale tools.",
-    "connect_title": "Connect With Me"
+    "connect_title": "Connect Directly",
+    "connect_subtitle": "Available for enterprise partnerships, restaurant onboarding, and platform inquiries.",
+    "highlights": [
+      { "value": "100%", "label": "Isolated Tenant Spaces" },
+      { "value": "3 Langs", "label": "Arabic RTL · French · English" },
+      { "value": "4 Screens", "label": "QR · POS · Kitchen · 4K TV" }
+    ]
   },
   "downloads": {
     "badge": "Mobile & Tablet Distribution",
@@ -769,5 +775,13 @@
     "hourly_peaks": "Hourly Demand Distribution",
     "top_products": "Top Performing Products",
     "payment_methods": "Payment Methods Breakdown"
+  },
+  "footer": {
+    "status_label": "Cloud Platform Active · AR / FR / EN",
+    "cta_title": "Ready to elevate your restaurant service?",
+    "col_platform": "Platform",
+    "col_company": "Plans & Accounts",
+    "col_legal": "Access & Legal",
+    "rights": "© 2026 Restaurant OS — RestoFlow. All rights reserved."
   }
 }

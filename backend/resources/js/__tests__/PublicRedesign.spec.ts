@@ -184,6 +184,12 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
         const home = mount(PublicShellView, { global: { plugins: [router, i18n] } });
         await flushPromises();
         expect(home.find('[data-scroll-progress]').exists()).toBe(true);
+        expect(home.find('[data-developer-showcase]').exists()).toBe(true);
+        const siteFooter = home.find('[data-site-footer]');
+        expect(siteFooter.exists()).toBe(true);
+        expect(siteFooter.text()).toContain('Hamza Boubakar Seddik');
+        expect(siteFooter.text()).toContain('Developer Portal');
+        expect(siteFooter.find('a[href*="linkedin.com"]').exists()).toBe(true);
         expect(home.find('.ros-glass-pill').exists()).toBe(true);
         expect(home.find('.ros-glass').exists()).toBe(true);
         expect(home.find('.ros-glass-dark').exists()).toBe(true);
