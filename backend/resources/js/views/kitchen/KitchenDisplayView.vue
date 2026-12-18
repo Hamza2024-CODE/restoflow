@@ -14,6 +14,7 @@ import {
     X,
 } from 'lucide-vue-next';
 import { api } from '@/services/api';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import {
     kitchenService,
     type KdsPriorityLevel,
@@ -638,14 +639,7 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- Loading State -->
-            <div v-if="initialLoading" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div
-                    v-for="n in 4"
-                    :key="n"
-                    class="h-80 animate-pulse rounded-2xl border"
-                    :class="darkMode ? 'border-slate-800 bg-slate-900/60' : 'border-slate-200 bg-white'"
-                />
-            </div>
+            <SkeletonLoader v-if="initialLoading" variant="kitchen" :dark="darkMode" />
 
             <!-- Main Kitchen Columns Board -->
             <KitchenBoard

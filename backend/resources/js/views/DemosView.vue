@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Clock, Monitor, Smartphone, Tablet, Utensils } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, LocalizedText } from '@/types';
@@ -33,6 +34,7 @@ const { t, locale } = useI18n();
 const demosRoot = ref<HTMLElement | null>(null);
 const { refresh } = useScrollEffects(demosRoot);
 const restaurants = ref<DemoRestaurant[]>([]);
+const loading = ref(true);
 const selectedRestaurantId = ref<number | null>(null);
 const selectedCategoryId = ref<number | null>(null);
 const viewportMode = ref<'mobile' | 'tablet' | 'desktop'>('desktop');
@@ -59,13 +61,19 @@ function formatPrice(minor: number, currency: string): string {
 }
 
 onMounted(async () => {
-    const { data } = await api.get<{ data: DemoRestaurant[] }>('/public/demos');
-    restaurants.value = data.data;
-    if (data.data.length > 0) {
-        selectedRestaurantId.value = data.data[0].id;
+    try {
+        const { data } = await api.get<{ data: DemoRestaurant[] }>('/public/demos');
+        restaurants.value = data.data;
+        if (data.data.length > 0) {
+            selectedRestaurantId.value = data.data[0].id;
+        }
+        await nextTick();
+        refresh();
+    } catch {
+        restaurants.value = [];
+    } finally {
+        loading.value = false;
     }
-    await nextTick();
-    refresh();
 });
 </script>
 
@@ -113,8 +121,10 @@ onMounted(async () => {
                 </div>
             </div>
 
+            <SkeletonLoader v-if="loading" variant="detail" class="mt-8" />
+
             <div
-                v-if="activeRestaurant"
+                v-else-if="activeRestaurant"
                 class="ros-glass scroll-reveal mx-auto mt-8 rounded-3xl p-6 transition-all"
                 :class="viewportMode === 'mobile' ? 'max-w-sm' : viewportMode === 'tablet' ? 'max-w-2xl' : 'w-full'"
             >

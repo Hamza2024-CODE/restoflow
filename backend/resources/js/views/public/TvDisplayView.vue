@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { ChefHat, Clock, Maximize2, Minimize2, QrCode, Tv } from 'lucide-vue-next';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { fetchPublicDisplay, type PublicDisplayPayload } from '@/services/signageService';
 import { formatMoney, pickLocalized } from '@/services/invoiceService';
 
@@ -91,8 +92,8 @@ onUnmounted(() => {
         :class="themeClasses"
         :dir="isRtl ? 'rtl' : 'ltr'"
     >
-        <div v-if="loading" class="flex min-h-screen items-center justify-center text-xl font-semibold">
-            Loading Display...
+        <div v-if="loading" class="mx-auto max-w-[3840px] p-6 lg:p-10">
+            <SkeletonLoader variant="detail" dark />
         </div>
         <div v-else-if="errorMsg || !payload" class="flex min-h-screen flex-col items-center justify-center gap-3 text-center">
             <Tv class="h-12 w-12 text-red-500" />

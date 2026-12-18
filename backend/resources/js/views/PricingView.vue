@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Check, Sparkles } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, PlanSummary } from '@/types';
@@ -12,6 +13,7 @@ const { t, locale } = useI18n();
 const pricingRoot = ref<HTMLElement | null>(null);
 const { refresh } = useScrollEffects(pricingRoot);
 const plans = ref<PlanSummary[]>([]);
+const plansLoading = ref(true);
 const billingCycle = ref<'monthly' | 'yearly'>('monthly');
 
 function pickLocalized(map: Record<string, string | undefined> | undefined): string {
@@ -21,10 +23,16 @@ function pickLocalized(map: Record<string, string | undefined> | undefined): str
 }
 
 onMounted(async () => {
-    const { data } = await api.get<{ data: PlanSummary[] }>('/public/plans');
-    plans.value = data.data;
-    await nextTick();
-    refresh();
+    try {
+        const { data } = await api.get<{ data: PlanSummary[] }>('/public/plans');
+        plans.value = data.data;
+        await nextTick();
+        refresh();
+    } catch {
+        plans.value = [];
+    } finally {
+        plansLoading.value = false;
+    }
 });
 </script>
 
@@ -60,7 +68,9 @@ onMounted(async () => {
                     </div>
                 </div>
 
-                <div class="scroll-stagger-group mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <SkeletonLoader v-if="plansLoading" variant="cards" :columns="4" :count="4" class="mt-8" />
+
+                <div v-else class="scroll-stagger-group mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     <article
                         v-for="plan in plans"
                         :key="plan.id"

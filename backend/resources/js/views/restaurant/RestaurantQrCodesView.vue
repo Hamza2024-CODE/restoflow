@@ -16,6 +16,7 @@ import {
     XCircle,
 } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
 import type { MenuSummary, QrCodeRecord, RestaurantTableRecord } from '@/types';
@@ -176,13 +177,7 @@ onMounted(load);
                 {{ error }}
             </div>
 
-            <div v-if="loading" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <div
-                    v-for="i in 3"
-                    :key="i"
-                    class="h-64 animate-pulse rounded-2xl border border-(--ros-border) bg-white dark:border-slate-800 dark:bg-slate-900"
-                />
-            </div>
+            <SkeletonLoader v-if="loading" variant="cards" :columns="3" :count="3" />
 
             <div
                 v-else-if="qrCodes.length === 0"

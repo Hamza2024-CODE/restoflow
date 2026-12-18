@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ExternalLink, Monitor, Plus, RefreshCw, Sparkles, Tv } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import {
     addSignageSlide,
     createSignageScreen,
@@ -117,7 +118,7 @@ onMounted(load);
 
             <p v-if="errorMsg" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ errorMsg }}</p>
 
-            <div v-if="loading" class="p-8 text-center text-sm text-(--ros-text-secondary)">Loading displays...</div>
+            <SkeletonLoader v-if="loading" variant="cards" :columns="2" :count="2" />
             <div v-else-if="screens.length === 0" class="rounded-2xl border border-(--ros-border) bg-white p-8 text-center text-sm text-(--ros-text-secondary)">
                 {{ t('signage.empty') }}
             </div>

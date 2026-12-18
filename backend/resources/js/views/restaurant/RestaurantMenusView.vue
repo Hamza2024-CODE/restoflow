@@ -19,6 +19,7 @@ import {
     X,
 } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
 import type { LocaleCode, MenuSummary, MenuThemeSummary } from '@/types';
@@ -178,13 +179,7 @@ onMounted(load);
                 {{ t('studio.quota_note') }}
             </div>
 
-            <div v-if="loading" class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div
-                    v-for="idx in 2"
-                    :key="idx"
-                    class="h-48 animate-pulse rounded-2xl border border-(--ros-border) bg-white dark:border-slate-800 dark:bg-slate-900"
-                />
-            </div>
+            <SkeletonLoader v-if="loading" variant="cards" :columns="2" :count="2" />
 
             <div
                 v-else-if="menus.length === 0"

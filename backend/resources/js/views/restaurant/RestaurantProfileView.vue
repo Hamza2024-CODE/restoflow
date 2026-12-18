@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { AlertCircle, CheckCircle2, Clock, Upload } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
 
 const { t } = useI18n();
@@ -127,9 +128,7 @@ onMounted(load);
             <span>{{ error }}</span>
         </div>
 
-        <div v-if="loading" class="mt-6 rounded-2xl border border-(--ros-border) bg-white p-8 text-center text-xs text-(--ros-text-secondary)">
-            {{ t('auth.loading') }}
-        </div>
+        <SkeletonLoader v-if="loading" variant="detail" class="mt-6" :dark="darkTheme" />
 
         <div v-else class="mt-6 grid gap-6 lg:grid-cols-3">
             <form class="space-y-6 rounded-2xl border p-6 lg:col-span-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="saveProfile">

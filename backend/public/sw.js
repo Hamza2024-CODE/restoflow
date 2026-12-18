@@ -1,4 +1,4 @@
-const CACHE_NAME = 'restoflow-os-v5';
+const CACHE_NAME = 'restoflow-os-v6';
 const STATIC_ASSETS = ['/', '/manifest.webmanifest', '/images/icon-192.png', '/images/icon-512.png'];
 
 self.addEventListener('install', (event) => {

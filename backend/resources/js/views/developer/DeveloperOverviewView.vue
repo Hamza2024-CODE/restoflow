@@ -16,6 +16,7 @@ import {
     ShieldAlert,
 } from 'lucide-vue-next';
 import DeveloperLayout from '@/components/DeveloperLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 
@@ -72,7 +73,9 @@ onMounted(load);
                 </div>
             </div>
 
-            <div v-if="dashboard" class="scroll-stagger-group grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <SkeletonLoader v-if="loading && !dashboard" variant="kpis" :count="8" />
+
+            <div v-else-if="dashboard" class="scroll-stagger-group grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.total_restaurants') }}</span>

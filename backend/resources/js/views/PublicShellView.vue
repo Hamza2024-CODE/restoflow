@@ -22,12 +22,14 @@ import {
 } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
 import AppDownloadSection from '@/components/AppDownloadSection.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, PlanSummary } from '@/types';
 
 const { t, tm, locale } = useI18n();
 const plans = ref<PlanSummary[]>([]);
+const plansLoading = ref(true);
 const billingCycle = ref<'monthly' | 'yearly'>('monthly');
 const heroRoot = ref<HTMLElement | null>(null);
 const scrollPageRoot = ref<HTMLElement | null>(null);
@@ -67,6 +69,8 @@ onMounted(async () => {
         refreshScrollEffects();
     } catch {
         plans.value = [];
+    } finally {
+        plansLoading.value = false;
     }
 
     slideTimer = window.setInterval(() => {
@@ -281,7 +285,9 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <div class="scroll-stagger-group mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <SkeletonLoader v-if="plansLoading" variant="cards" :columns="4" :count="4" class="mt-8" />
+
+            <div v-else class="scroll-stagger-group mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <article
                     v-for="plan in plans"
                     :key="plan.id"

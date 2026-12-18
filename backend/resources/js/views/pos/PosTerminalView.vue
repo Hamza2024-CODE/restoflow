@@ -18,6 +18,7 @@ import { useAuthStore } from '@/stores/auth';
 import PosNavBar from '@/components/pos/PosNavBar.vue';
 import PosCategoryNavigation from '@/components/pos/PosCategoryNavigation.vue';
 import PosProductGrid from '@/components/pos/PosProductGrid.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import PosCart from '@/components/pos/PosCart.vue';
 import PosCheckoutDialog from '@/components/pos/PosCheckoutDialog.vue';
 import PosReceiptPreview from '@/components/pos/PosReceiptPreview.vue';
@@ -369,14 +370,7 @@ onMounted(async () => {
                         @select="selectedCategoryId = $event"
                     />
 
-                    <div v-if="loading" class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-                        <div
-                            v-for="n in 8"
-                            :key="n"
-                            class="h-44 animate-pulse rounded-2xl border"
-                            :class="darkMode ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'"
-                        />
-                    </div>
+                    <SkeletonLoader v-if="loading" variant="pos" :count="8" :dark="darkMode" />
 
                     <PosProductGrid
                         v-else

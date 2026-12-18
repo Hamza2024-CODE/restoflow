@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
 
 const { t } = useI18n();
@@ -56,7 +57,7 @@ onMounted(load);
         <div v-if="feedback" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs text-emerald-800">{{ feedback }}</div>
         <div v-if="error" class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-xs text-red-800">{{ error }}</div>
 
-        <div v-if="loading" class="mt-6 rounded-2xl border border-(--ros-border) bg-white p-8 text-center text-xs text-(--ros-text-secondary)">{{ t('auth.loading') }}</div>
+        <SkeletonLoader v-if="loading" variant="detail" class="mt-6" :dark="darkTheme" />
 
         <form v-else class="mt-6 grid gap-4 rounded-2xl border p-6 text-xs sm:grid-cols-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="save">
             <div>

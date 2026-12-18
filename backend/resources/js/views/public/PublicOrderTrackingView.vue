@@ -9,12 +9,12 @@ import {
     CheckCircle2,
     Clock,
     Flame,
-    Loader2,
     PackageCheck,
     RefreshCw,
     XCircle,
 } from 'lucide-vue-next';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { ORDER_STATUS_SEMANTICS } from '@/theme/colors';
 import { api } from '@/services/api';
 import type { LocalizedText, PublicTrackedOrder } from '@/types';
@@ -120,8 +120,8 @@ onBeforeUnmount(() => {
             </div>
         </header>
 
-        <div v-if="loading" class="flex min-h-[60vh] items-center justify-center">
-            <Loader2 class="h-8 w-8 animate-spin text-(--ros-primary)" />
+        <div v-if="loading" class="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+            <SkeletonLoader variant="detail" />
         </div>
 
         <div v-else-if="notFound || !order" class="mx-auto max-w-md px-4 py-16 text-center">

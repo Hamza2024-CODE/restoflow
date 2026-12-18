@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { CreditCard, History, Layers, ShieldAlert } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import SubscriptionStatus from '@/components/billing/SubscriptionStatus.vue';
 import { cancelSubscription, fetchBillingOverview, type BillingOverviewPayload } from '@/services/billingService';
 import { formatMoney, pickLocalized } from '@/services/invoiceService';
@@ -62,7 +63,7 @@ onMounted(load);
             </div>
 
             <p v-if="errorMsg" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ errorMsg }}</p>
-            <div v-else-if="loading" class="p-8 text-center text-sm text-(--ros-text-secondary)">Loading...</div>
+            <SkeletonLoader v-else-if="loading" variant="kpis" :count="4" />
 
             <template v-else-if="overview">
                 <section v-if="overview.subscription" class="rounded-2xl border border-(--ros-border) bg-white p-6">

@@ -15,6 +15,7 @@ import {
     XCircle,
 } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { ORDER_STATUS_SEMANTICS } from '@/theme/colors';
 import { api } from '@/services/api';
 import type { LocalizedText, TenantOrderRecord } from '@/types';
@@ -161,7 +162,7 @@ onMounted(load);
                 </select>
             </div>
 
-            <div v-if="loading" class="h-64 animate-pulse rounded-2xl border border-(--ros-border) bg-white dark:border-slate-800 dark:bg-slate-900" />
+            <SkeletonLoader v-if="loading" variant="table" :count="6" />
 
             <div
                 v-else-if="orders.length === 0"

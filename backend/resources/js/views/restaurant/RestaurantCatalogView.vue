@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Plus, Search, Star, Trash2, Upload } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
 
 const { t, locale } = useI18n();
@@ -240,7 +241,7 @@ onMounted(() => load(1));
 
         <div class="mt-6 grid gap-6 lg:grid-cols-3">
             <div class="overflow-x-auto rounded-2xl border lg:col-span-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <div v-if="loading" class="p-8 text-center text-xs text-(--ros-text-secondary)">{{ t('auth.loading') }}</div>
+                <SkeletonLoader v-if="loading" variant="table" :count="6" :dark="darkTheme" />
                 <div v-else-if="products.length === 0" class="p-8 text-center text-xs text-(--ros-text-secondary)">{{ t('rest.empty_state') }}</div>
                 <table v-else class="min-w-full divide-y divide-(--ros-border) text-xs">
                     <thead>

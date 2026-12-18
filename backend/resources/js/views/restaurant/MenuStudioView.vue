@@ -28,6 +28,7 @@ import {
     Upload,
 } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import MenuRenderer from '@/components/menu/MenuRenderer.vue';
 import { api } from '@/services/api';
 import { useAuthStore } from '@/stores/auth';
@@ -546,7 +547,7 @@ onMounted(loadWorkspace);
                 {{ error }}
             </div>
 
-            <div v-if="loading" class="h-96 animate-pulse rounded-2xl border border-(--ros-border) bg-white dark:border-slate-800 dark:bg-slate-900" />
+            <SkeletonLoader v-if="loading" variant="detail" />
 
             <!-- STUDIO SPLIT WORKSPACE -->
             <div v-else-if="menu" class="grid grid-cols-1 gap-5 xl:grid-cols-12">

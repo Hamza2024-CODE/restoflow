@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Download, Eye, FilePlus2, FileText, Lock, Search } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import {
     downloadInvoicePdf,
     formatMoney,
@@ -101,7 +102,7 @@ onMounted(load);
             <p v-if="errorMsg" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ errorMsg }}</p>
 
             <div class="overflow-x-auto rounded-2xl border border-(--ros-border) bg-white">
-                <div v-if="loading" class="p-8 text-center text-sm text-(--ros-text-secondary)">Loading...</div>
+                <SkeletonLoader v-if="loading" variant="table" :count="6" />
                 <div v-else-if="invoices.length === 0" class="p-8 text-center text-sm text-(--ros-text-secondary)">
                     {{ t('invoices.empty') }}
                 </div>

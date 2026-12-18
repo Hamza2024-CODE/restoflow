@@ -2,9 +2,10 @@
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { AlertTriangle, ArrowLeft, Loader2 } from 'lucide-vue-next';
+import { AlertTriangle, ArrowLeft } from 'lucide-vue-next';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
 import CustomerOrderingExperience from '@/components/menu/CustomerOrderingExperience.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { applyDocumentLocale } from '@/i18n';
 import { api } from '@/services/api';
 import type { LocaleCode, PublicQrPayload } from '@/types';
@@ -74,8 +75,8 @@ watch(() => route.params.token, loadQr);
             <LocaleSwitcher />
         </div>
 
-        <div v-if="loading" class="flex min-h-[70vh] items-center justify-center p-6">
-            <Loader2 class="h-8 w-8 animate-spin text-(--ros-primary)" />
+        <div v-if="loading" class="mx-auto max-w-5xl p-4 sm:p-6">
+            <SkeletonLoader variant="detail" />
         </div>
 
         <div v-else-if="invalidQr || !payload" class="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center p-6 text-center">

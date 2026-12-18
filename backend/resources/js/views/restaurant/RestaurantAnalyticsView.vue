@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { BarChart3, Clock, CreditCard, Download, QrCode, ShoppingBag, TrendingUp } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { fetchAnalyticsOverview, type AnalyticsSummary } from '@/services/analyticsService';
 import { formatMoney, pickLocalized } from '@/services/invoiceService';
 
@@ -86,7 +87,7 @@ onMounted(load);
             </div>
 
             <p v-if="errorMsg" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ errorMsg }}</p>
-            <div v-else-if="loading" class="p-8 text-center text-sm text-(--ros-text-secondary)">Loading analytics...</div>
+            <SkeletonLoader v-else-if="loading" variant="kpis" :count="4" />
 
             <template v-else-if="summary">
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

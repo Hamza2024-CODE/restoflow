@@ -4,6 +4,7 @@ import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { ArrowLeft, Download, FileMinus2 } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import InvoiceFormatSelector from '@/components/invoices/InvoiceFormatSelector.vue';
 import InvoicePrintLayout from '@/components/invoices/InvoicePrintLayout.vue';
 import {
@@ -80,7 +81,7 @@ onMounted(load);
             </div>
 
             <p v-if="errorMsg" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ errorMsg }}</p>
-            <div v-else-if="loading" class="p-8 text-center text-sm text-(--ros-text-secondary)">Loading...</div>
+            <SkeletonLoader v-else-if="loading" variant="detail" />
 
             <template v-else-if="invoice">
                 <div class="print:hidden">

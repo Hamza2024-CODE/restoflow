@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { ChefHat, Download, Smartphone, Store } from 'lucide-vue-next';
 import { api } from '@/services/api';
 import { usePwaInstall } from '@/composables/usePwaInstall';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 
 interface AppArtifact {
     slug: string;
@@ -67,8 +68,8 @@ async function handleAppAction(appItem: AppArtifact): Promise<void> {
                 </h2>
             </div>
 
-            <div v-if="loading" class="relative z-10 mt-10 grid gap-6 md:grid-cols-2 lg:mx-auto lg:max-w-5xl">
-                <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-3xl bg-white/60" />
+            <div v-if="loading" class="relative z-10 mt-10 lg:mx-auto lg:max-w-5xl">
+                <SkeletonLoader variant="cards" :columns="2" :count="2" />
             </div>
 
             <div v-else class="relative z-10 mt-10 grid gap-6 md:grid-cols-2 lg:mx-auto lg:max-w-5xl">
