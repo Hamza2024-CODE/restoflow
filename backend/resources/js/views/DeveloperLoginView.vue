@@ -159,7 +159,7 @@ async function submitMfaVerify(): Promise<void> {
             </header>
 
             <main class="mx-auto my-auto w-full max-w-md py-10">
-                <div class="rounded-3xl border border-slate-800 bg-slate-900/95 p-7 shadow-2xl sm:p-9">
+                <div class="ros-glass-dark rounded-3xl p-7 sm:p-9">
                     <div class="flex items-center gap-3.5">
                         <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-(--ros-primary)/20 text-(--ros-primary)">
                             <ShieldCheck class="h-6 w-6" :stroke-width="1.9" />

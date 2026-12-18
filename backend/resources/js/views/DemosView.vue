@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Clock, Monitor, Smartphone, Tablet, Utensils } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
+import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, LocalizedText } from '@/types';
 
@@ -29,6 +30,8 @@ interface DemoRestaurant {
 }
 
 const { t, locale } = useI18n();
+const demosRoot = ref<HTMLElement | null>(null);
+const { refresh } = useScrollEffects(demosRoot);
 const restaurants = ref<DemoRestaurant[]>([]);
 const selectedRestaurantId = ref<number | null>(null);
 const selectedCategoryId = ref<number | null>(null);
@@ -61,19 +64,25 @@ onMounted(async () => {
     if (data.data.length > 0) {
         selectedRestaurantId.value = data.data[0].id;
     }
+    await nextTick();
+    refresh();
 });
 </script>
 
 <template>
     <PublicLayout>
-        <section class="w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('public.demos_title') }}</h1>
-                    <p class="mt-2 text-sm text-(--ros-text-secondary)">{{ t('public.demos_subtitle') }}</p>
-                </div>
+        <div ref="demosRoot" class="relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 start-1/4 h-96 w-96 rounded-full bg-blue-400/20 blur-3xl" />
+            <div class="pointer-events-none absolute top-72 end-1/6 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl" />
 
-                <div class="inline-flex items-center gap-1 rounded-xl border border-(--ros-border) bg-white p-1">
+            <section class="relative w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
+                <div class="scroll-reveal flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('public.demos_title') }}</h1>
+                        <p class="mt-2 text-sm text-(--ros-text-secondary)">{{ t('public.demos_subtitle') }}</p>
+                    </div>
+
+                    <div class="ros-glass-pill inline-flex items-center gap-1 rounded-full p-1">
                     <button
                         type="button"
                         class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold"
@@ -106,7 +115,7 @@ onMounted(async () => {
 
             <div
                 v-if="activeRestaurant"
-                class="mx-auto mt-8 rounded-2xl border border-(--ros-border) bg-white p-6 transition-all"
+                class="ros-glass scroll-reveal mx-auto mt-8 rounded-3xl p-6 transition-all"
                 :class="viewportMode === 'mobile' ? 'max-w-sm' : viewportMode === 'tablet' ? 'max-w-2xl' : 'w-full'"
             >
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-(--ros-border) pb-5">
@@ -191,8 +200,8 @@ onMounted(async () => {
                 </div>
             </div>
 
-            <div v-if="selectedProduct && activeRestaurant" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" @click.self="selectedProduct = null">
-                <div class="w-full max-w-md rounded-2xl border border-(--ros-border) bg-white p-6">
+            <div v-if="selectedProduct && activeRestaurant" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" @click.self="selectedProduct = null">
+                <div class="ros-glass w-full max-w-md rounded-3xl p-6">
                     <h3 class="text-lg font-bold text-(--ros-text-primary)">{{ pick(selectedProduct.name) }}</h3>
                     <p class="mt-2 text-xs text-(--ros-text-secondary)">{{ pick(selectedProduct.description) }}</p>
 
@@ -225,6 +234,7 @@ onMounted(async () => {
                     </button>
                 </div>
             </div>
-        </section>
+            </section>
+        </div>
     </PublicLayout>
 </template>

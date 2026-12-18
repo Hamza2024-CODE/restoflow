@@ -49,7 +49,7 @@ async function handleIosOrPwaInstall(): Promise<void> {
 
 <template>
     <section class="w-full">
-        <div class="w-full rounded-3xl border border-(--ros-border) bg-white p-6 sm:p-10">
+        <div class="ros-glass w-full rounded-3xl p-6 sm:p-10">
             <div class="flex flex-wrap items-end justify-between gap-4 border-b border-(--ros-border) pb-6">
                 <div>
                     <span class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold text-(--ros-primary)">

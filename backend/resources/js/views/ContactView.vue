@@ -3,9 +3,12 @@ import { reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { AlertCircle, CheckCircle2, Mail } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
+import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 
 const { t } = useI18n();
+const contactRoot = ref<HTMLElement | null>(null);
+useScrollEffects(contactRoot);
 
 const form = reactive({
     name: '',
@@ -44,8 +47,12 @@ async function submit(): Promise<void> {
 
 <template>
     <PublicLayout>
-        <section class="mx-auto max-w-4xl px-6 pt-28 pb-16 sm:px-10">
-            <div class="rounded-3xl border border-(--ros-border) bg-white p-6 shadow-sm sm:p-10">
+        <div ref="contactRoot" class="relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-20 start-1/4 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl" />
+            <div class="pointer-events-none absolute bottom-10 end-1/4 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
+
+            <section class="relative mx-auto max-w-4xl px-6 pt-28 pb-16 sm:px-10">
+                <div class="ros-glass scroll-reveal rounded-3xl p-6 sm:p-10">
                 <div class="flex items-center gap-3">
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-(--ros-primary)">
                         <Mail class="h-5 w-5" />
@@ -101,7 +108,8 @@ async function submit(): Promise<void> {
                         </button>
                     </div>
                 </form>
-            </div>
-        </section>
+                </div>
+            </section>
+        </div>
     </PublicLayout>
 </template>

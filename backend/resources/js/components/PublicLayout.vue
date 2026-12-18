@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
@@ -23,6 +23,24 @@ import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
 const { t } = useI18n();
 const route = useRoute();
 const exploreOpen = ref(false);
+const scrollProgress = ref(0);
+const isScrolled = ref(false);
+
+function handleWindowScroll(): void {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    isScrolled.value = scrollTop > 24;
+    scrollProgress.value = Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100)));
+}
+
+onMounted(() => {
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+    handleWindowScroll();
+});
+
+onUnmounted(() => {
+    window.removeEventListener('scroll', handleWindowScroll);
+});
 
 const primaryLinks = [
     { to: '/', key: 'nav.home', match: (p: string) => p === '/' },
@@ -56,9 +74,21 @@ const mobileDockItems = [
 
 <template>
     <div class="flex min-h-screen w-full flex-col bg-(--ros-bg-light) pb-24 text-(--ros-text-primary) lg:pb-0">
-        <!-- Floating Full-Width Pill Top Navbar -->
+        <!-- Live Scroll Progress Track -->
+        <div class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent">
+            <div
+                data-scroll-progress
+                class="h-full bg-gradient-to-r from-teal-500 via-(--ros-primary) to-emerald-400 transition-[width] duration-150 ease-out"
+                :style="{ width: `${scrollProgress}%` }"
+            />
+        </div>
+
+        <!-- Floating Glassmorphic Full-Width Pill Top Navbar -->
         <header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 lg:px-10">
-            <div class="mx-auto flex w-full items-center justify-between gap-3 rounded-full border border-slate-200/90 bg-white/95 px-3 py-2 shadow-lg shadow-slate-950/5 backdrop-blur-md sm:px-5">
+            <div
+                class="ros-glass-pill mx-auto flex w-full items-center justify-between gap-3 rounded-full px-3 py-2 transition-all duration-300 sm:px-5"
+                :class="isScrolled ? 'shadow-xl shadow-slate-950/10' : ''"
+            >
                 <RouterLink to="/" class="shrink-0 ps-1" @click="exploreOpen = false">
                     <BrandLogo />
                 </RouterLink>
@@ -97,7 +127,7 @@ const mobileDockItems = [
 
                         <div
                             v-if="exploreOpen"
-                            class="absolute start-0 top-full mt-2 w-60 rounded-2xl border border-(--ros-border) bg-white p-2 shadow-xl"
+                            class="ros-glass-pill absolute start-0 top-full mt-2 w-60 rounded-3xl p-2 shadow-2xl"
                         >
                             <RouterLink
                                 v-for="sub in dropdownLinks"
@@ -171,9 +201,9 @@ const mobileDockItems = [
             <slot />
         </main>
 
-        <!-- Mobile Bottom Floating Pill Dock (Restaurant Hospitality Icons + Labels) -->
+        <!-- Mobile Bottom Floating Glass Pill Dock -->
         <nav
-            class="fixed inset-x-0 bottom-3 z-50 mx-auto flex w-[94%] max-w-md items-center justify-between gap-1 rounded-full border border-slate-200/90 bg-white/95 px-2 py-1.5 shadow-2xl shadow-slate-950/15 backdrop-blur-md lg:hidden"
+            class="ros-glass-pill fixed inset-x-0 bottom-3 z-50 mx-auto flex w-[94%] max-w-md items-center justify-between gap-1 rounded-full px-2 py-1.5 shadow-2xl shadow-slate-950/20 lg:hidden"
             aria-label="Mobile Bottom Navigation"
         >
             <RouterLink

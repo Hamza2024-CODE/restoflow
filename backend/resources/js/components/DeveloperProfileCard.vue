@@ -41,8 +41,10 @@ const connectLinks = [
 </script>
 
 <template>
-    <section class="w-full bg-[#0F172A] px-6 py-16 text-white sm:px-10 lg:px-16">
-        <div class="grid w-full gap-10 lg:grid-cols-12 lg:items-center">
+    <section class="relative w-full overflow-hidden bg-[#0F172A] px-6 py-16 text-white sm:px-10 lg:px-16">
+        <div class="pointer-events-none absolute -top-20 start-1/3 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl" />
+        <div class="pointer-events-none absolute -bottom-24 end-1/4 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
+        <div class="ros-glass-dark relative z-10 grid w-full gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div class="space-y-5 lg:col-span-7">
                 <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
                     <Sparkles class="h-3.5 w-3.5" />

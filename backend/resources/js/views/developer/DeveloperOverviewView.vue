@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { nextTick, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
@@ -16,9 +16,12 @@ import {
     ShieldAlert,
 } from 'lucide-vue-next';
 import DeveloperLayout from '@/components/DeveloperLayout.vue';
+import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 
 const { t } = useI18n();
+const devRoot = ref<HTMLElement | null>(null);
+const { refresh } = useScrollEffects(devRoot);
 const loading = ref(true);
 const dashboard = ref<Record<string, any> | null>(null);
 const health = ref<Record<string, any> | null>(null);
@@ -32,6 +35,8 @@ async function load(): Promise<void> {
         ]);
         dashboard.value = dashRes.data;
         health.value = healthRes.data;
+        await nextTick();
+        refresh();
     } finally {
         loading.value = false;
     }
@@ -42,8 +47,8 @@ onMounted(load);
 
 <template>
     <DeveloperLayout>
-        <div class="space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#0F172A] p-6 text-white sm:p-8">
+        <div ref="devRoot" class="space-y-6">
+            <div class="ros-glass-dark scroll-reveal flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6 text-white sm:p-8">
                 <div>
                     <p class="font-mono text-xs text-emerald-400">Platform Governance Plane</p>
                     <h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{{ t('dev.nav.overview') }}</h2>
@@ -67,8 +72,8 @@ onMounted(load);
                 </div>
             </div>
 
-            <div v-if="dashboard" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+            <div v-if="dashboard" class="scroll-stagger-group grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.total_restaurants') }}</span>
                         <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-50 text-(--ros-primary)">
@@ -78,70 +83,70 @@ onMounted(load);
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-text-primary)">{{ dashboard.kpis.total_restaurants }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.pending_approvals') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-50 text-(--ros-warning)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-500/15 text-(--ros-warning)">
                             <Clock class="h-4 w-4" />
                         </span>
                     </div>
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-warning)">{{ dashboard.kpis.pending_approvals }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.pending_payments') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-cyan-50 text-(--ros-info)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-cyan-500/15 text-(--ros-info)">
                             <CreditCard class="h-4 w-4" />
                         </span>
                     </div>
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-primary)">{{ dashboard.kpis.pending_payments }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.estimated_mrr') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-50 text-(--ros-success)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-500/15 text-(--ros-success)">
                             <CheckCircle2 class="h-4 w-4" />
                         </span>
                     </div>
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-success)">{{ dashboard.kpis.estimated_mrr_formatted }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.active_subscriptions') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-50 text-(--ros-success)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-500/15 text-(--ros-success)">
                             <Activity class="h-4 w-4" />
                         </span>
                     </div>
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-text-primary)">{{ dashboard.kpis.active_subscriptions }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.open_tickets') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-50 text-(--ros-primary)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-500/15 text-(--ros-primary)">
                             <LifeBuoy class="h-4 w-4" />
                         </span>
                     </div>
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-text-primary)">{{ dashboard.kpis.open_support_tickets }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.new_inquiries') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-cyan-50 text-(--ros-info)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-cyan-500/15 text-(--ros-info)">
                             <LifeBuoy class="h-4 w-4" />
                         </span>
                     </div>
                     <p class="mt-3 font-mono text-3xl font-extrabold text-(--ros-text-primary)">{{ dashboard.kpis.new_contact_inquiries }}</p>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-(--ros-text-secondary)">{{ t('dev.kpis.security_alerts') }}</span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-red-50 text-(--ros-danger)">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-red-500/15 text-(--ros-danger)">
                             <AlertTriangle class="h-4 w-4" />
                         </span>
                     </div>
@@ -149,7 +154,7 @@ onMounted(load);
                 </div>
             </div>
 
-            <div v-if="health" class="rounded-3xl border border-(--ros-border) bg-white p-6">
+            <div v-if="health" class="ros-glass scroll-reveal rounded-3xl p-6">
                 <div class="flex items-center gap-2.5">
                     <Server class="h-5 w-5 text-(--ros-primary)" />
                     <h3 class="text-base font-bold text-(--ros-text-primary)">{{ t('dashboard.platform_metrics') }}</h3>
@@ -174,8 +179,8 @@ onMounted(load);
                 </dl>
             </div>
 
-            <div v-if="dashboard" class="grid gap-6 lg:grid-cols-2">
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+            <div v-if="dashboard" class="scroll-stagger-group grid gap-6 lg:grid-cols-2">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <h3 class="text-base font-bold text-(--ros-text-primary)">Recent Restaurants</h3>
                     <div class="mt-4 divide-y divide-(--ros-border)">
                         <div v-for="r in dashboard.recent_restaurants" :key="r.id" class="flex items-center justify-between py-3 text-xs">
@@ -188,7 +193,7 @@ onMounted(load);
                     </div>
                 </div>
 
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6">
+                <div class="ros-glass scroll-stagger-item rounded-3xl p-6">
                     <h3 class="flex items-center gap-2 text-base font-bold text-(--ros-text-primary)">
                         <ShieldAlert class="h-4 w-4 text-(--ros-primary)" />
                         Recent Audit Activity

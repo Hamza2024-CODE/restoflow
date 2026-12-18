@@ -135,7 +135,7 @@ async function handleLogout(): Promise<void> {
         <!-- Full-Width Developer Main Workspace -->
         <div class="flex min-w-0 flex-1 flex-col">
             <header class="sticky top-0 z-30 px-4 pt-3 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between gap-4 rounded-full border border-(--ros-border) bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-6">
+                <div class="ros-glass-pill flex items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-6">
                     <div class="flex items-center gap-3">
                         <button type="button" class="rounded-full border border-(--ros-border) p-2 lg:hidden" @click="sidebarOpen = true">
                             <Menu class="h-4 w-4" />

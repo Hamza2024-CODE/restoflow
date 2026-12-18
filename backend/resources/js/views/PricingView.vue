@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { nextTick, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Check, Sparkles } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
 import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
+import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, PlanSummary } from '@/types';
 
 const { t, locale } = useI18n();
+const pricingRoot = ref<HTMLElement | null>(null);
+const { refresh } = useScrollEffects(pricingRoot);
 const plans = ref<PlanSummary[]>([]);
 const billingCycle = ref<'monthly' | 'yearly'>('monthly');
 
@@ -21,44 +24,50 @@ function pickLocalized(map: Record<string, string | undefined> | undefined): str
 onMounted(async () => {
     const { data } = await api.get<{ data: PlanSummary[] }>('/public/plans');
     plans.value = data.data;
+    await nextTick();
+    refresh();
 });
 </script>
 
 <template>
     <PublicLayout>
-        <section class="w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary) sm:text-5xl">{{ t('home.plans_heading') }}</h1>
-                    <p class="mt-2 text-sm text-(--ros-text-secondary)">{{ t('public.features_subtitle') }}</p>
-                </div>
-                <div class="inline-flex rounded-full border border-(--ros-border) bg-white p-1">
-                    <button
-                        type="button"
-                        class="rounded-full px-5 py-2 text-xs font-semibold transition"
-                        :class="billingCycle === 'monthly' ? 'bg-[#0F172A] text-white' : 'text-(--ros-text-secondary)'"
-                        @click="billingCycle = 'monthly'"
-                    >
-                        {{ t('home.billing_monthly') }}
-                    </button>
-                    <button
-                        type="button"
-                        class="rounded-full px-5 py-2 text-xs font-semibold transition"
-                        :class="billingCycle === 'yearly' ? 'bg-[#0F172A] text-white' : 'text-(--ros-text-secondary)'"
-                        @click="billingCycle = 'yearly'"
-                    >
-                        {{ t('home.billing_yearly') }}
-                    </button>
-                </div>
-            </div>
+        <div ref="pricingRoot" class="relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 start-1/4 h-96 w-96 rounded-full bg-blue-400/20 blur-3xl" />
+            <div class="pointer-events-none absolute top-40 end-1/6 h-80 w-80 rounded-full bg-emerald-400/15 blur-3xl" />
 
-            <div class="mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <article
-                    v-for="plan in plans"
-                    :key="plan.id"
-                    class="flex flex-col justify-between rounded-2xl border bg-white p-6"
-                    :class="plan.is_featured ? 'border-(--ros-primary) ring-2 ring-blue-500/20' : 'border-(--ros-border)'"
-                >
+            <section class="relative w-full px-6 pt-28 pb-16 sm:px-10 lg:px-16">
+                <div class="scroll-reveal flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-(--ros-text-primary) sm:text-5xl">{{ t('home.plans_heading') }}</h1>
+                        <p class="mt-2 text-sm text-(--ros-text-secondary)">{{ t('public.features_subtitle') }}</p>
+                    </div>
+                    <div class="ros-glass-pill inline-flex rounded-full p-1">
+                        <button
+                            type="button"
+                            class="rounded-full px-5 py-2 text-xs font-semibold transition"
+                            :class="billingCycle === 'monthly' ? 'bg-[#0F172A] text-white' : 'text-(--ros-text-secondary)'"
+                            @click="billingCycle = 'monthly'"
+                        >
+                            {{ t('home.billing_monthly') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="rounded-full px-5 py-2 text-xs font-semibold transition"
+                            :class="billingCycle === 'yearly' ? 'bg-[#0F172A] text-white' : 'text-(--ros-text-secondary)'"
+                            @click="billingCycle = 'yearly'"
+                        >
+                            {{ t('home.billing_yearly') }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scroll-stagger-group mt-8 grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <article
+                        v-for="plan in plans"
+                        :key="plan.id"
+                        class="ros-glass scroll-stagger-item flex flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-1"
+                        :class="plan.is_featured ? 'ring-2 ring-blue-500/35' : ''"
+                    >
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <h2 class="text-lg font-bold text-(--ros-text-primary)">{{ pickLocalized(plan.name) }}</h2>
@@ -93,9 +102,12 @@ onMounted(async () => {
                         {{ t('home.cta_register') }}
                     </RouterLink>
                 </article>
-            </div>
-        </section>
+                </div>
+            </section>
 
-        <DeveloperProfileCard />
+            <div class="scroll-reveal">
+                <DeveloperProfileCard />
+            </div>
+        </div>
     </PublicLayout>
 </template>

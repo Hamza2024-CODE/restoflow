@@ -146,7 +146,7 @@ onUnmounted(() => regCtx?.revert());
             </header>
 
             <main class="reg-reveal mx-auto my-auto w-full max-w-2xl py-8">
-                <div class="rounded-3xl border border-(--ros-border) bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
+                <div class="ros-glass rounded-3xl p-6 sm:p-9">
                     <div class="flex items-center gap-3.5">
                         <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-md shadow-teal-600/20">
                             <Building2 class="h-6 w-6" :stroke-width="1.9" />
