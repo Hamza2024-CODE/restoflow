@@ -10,6 +10,9 @@ use App\Http\Controllers\Api\V1\PublicOrderingController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
 use App\Http\Controllers\Api\V1\Restaurant\KitchenController;
 use App\Http\Controllers\Api\V1\Restaurant\MenuStudioController;
+use App\Http\Controllers\Api\V1\Restaurant\PosRefundAndReportController;
+use App\Http\Controllers\Api\V1\Restaurant\PosRegisterController;
+use App\Http\Controllers\Api\V1\Restaurant\PosTerminalController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantAuditController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
@@ -409,6 +412,63 @@ Route::prefix('restaurant')
             Route::post('/items/{item}/reopen', [KitchenController::class, 'reopenItem'])
                 ->middleware('tenant.operational')
                 ->name('items.reopen');
+        });
+
+        // Phase 7: RestoFlow POS, Payments, Cash Registers & Refunds
+        Route::prefix('pos')->name('pos.')->group(function (): void {
+            Route::get('/catalog', [PosTerminalController::class, 'catalog'])->name('catalog');
+            Route::get('/customers', [PosTerminalController::class, 'customers'])->name('customers.index');
+            Route::post('/customers', [PosTerminalController::class, 'storeCustomer'])
+                ->middleware('tenant.operational')
+                ->name('customers.store');
+            Route::get('/tables', [PosTerminalController::class, 'tables'])->name('tables');
+            Route::post('/preview', [PosTerminalController::class, 'preview'])->name('preview');
+            Route::post('/checkout', [PosTerminalController::class, 'checkout'])
+                ->middleware('tenant.operational')
+                ->name('checkout');
+
+            Route::get('/held-carts', [PosTerminalController::class, 'heldCarts'])->name('held-carts.index');
+            Route::post('/held-carts', [PosTerminalController::class, 'holdCart'])
+                ->middleware('tenant.operational')
+                ->name('held-carts.store');
+            Route::delete('/held-carts/{heldCart}', [PosTerminalController::class, 'releaseHeldCart'])
+                ->name('held-carts.destroy');
+
+            Route::get('/orders', [PosTerminalController::class, 'orders'])->name('orders.index');
+            Route::get('/orders/{order}', [PosTerminalController::class, 'showOrder'])->name('orders.show');
+            Route::post('/orders/{order}/payments', [PosTerminalController::class, 'collectPayment'])
+                ->middleware('tenant.operational')
+                ->name('orders.payments.store');
+            Route::post('/orders/{order}/refunds', [PosRefundAndReportController::class, 'store'])
+                ->middleware('tenant.operational')
+                ->name('orders.refunds.store');
+
+            Route::get('/refunds', [PosRefundAndReportController::class, 'index'])->name('refunds.index');
+            Route::post('/refunds/{refund}/approve', [PosRefundAndReportController::class, 'approve'])
+                ->middleware('tenant.operational')
+                ->name('refunds.approve');
+
+            Route::get('/registers', [PosRegisterController::class, 'index'])->name('registers.index');
+            Route::post('/registers', [PosRegisterController::class, 'store'])
+                ->middleware('tenant.operational')
+                ->name('registers.store');
+            Route::post('/registers/{register}/open', [PosRegisterController::class, 'open'])
+                ->middleware('tenant.operational')
+                ->name('registers.open');
+            Route::post('/registers/{register}/close', [PosRegisterController::class, 'close'])
+                ->middleware('tenant.operational')
+                ->name('registers.close');
+
+            Route::get('/register-sessions', [PosRegisterController::class, 'sessions'])->name('sessions.index');
+            Route::post('/register-sessions/{session}/cash-in', [PosRegisterController::class, 'cashIn'])
+                ->middleware('tenant.operational')
+                ->name('sessions.cash-in');
+            Route::post('/register-sessions/{session}/cash-out', [PosRegisterController::class, 'cashOut'])
+                ->middleware('tenant.operational')
+                ->name('sessions.cash-out');
+            Route::get('/register-sessions/{session}/report', [PosRegisterController::class, 'report'])->name('sessions.report');
+
+            Route::get('/reports/daily', [PosRefundAndReportController::class, 'dailyReport'])->name('reports.daily');
         });
 
         // Phase 3: Discounts & Coupons

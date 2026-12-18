@@ -647,5 +647,60 @@ class DemoEnvironmentSeeder extends Seeder
                 'updated_at' => $now,
             ]);
         }
+
+        // Phase 7: Seed Demo Cash Registers & Cashier/Supervisor Accounts
+        $cashierRoleId = DB::table('roles')->where('name', 'cashier')->value('id');
+        if ($cashierRoleId && ! DB::table('users')->where('email', 'pos.cashier@elyasmine.local')->exists()) {
+            $cashierId = DB::table('users')->insertGetId([
+                'uuid' => (string) Str::uuid(),
+                'name' => 'Meriem Mansouri',
+                'email' => 'pos.cashier@elyasmine.local',
+                'phone' => '+213550445566',
+                'email_verified_at' => $now,
+                'password' => Hash::make('CashierStrong!2026#'),
+                'account_scope' => AccountScope::TENANT_MEMBER->value,
+                'status' => UserStatus::ACTIVE->value,
+                'locale' => 'fr',
+                'mfa_enabled' => false,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            DB::table('restaurant_memberships')->insert([
+                'restaurant_id' => $restaurantId,
+                'user_id' => $cashierId,
+                'role_id' => $cashierRoleId,
+                'status' => MembershipStatus::ACTIVE->value,
+                'joined_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
+
+        if (! DB::table('cash_registers')->where('restaurant_id', $restaurantId)->exists()) {
+            DB::table('cash_registers')->insert([
+                [
+                    'uuid' => (string) Str::uuid(),
+                    'restaurant_id' => $restaurantId,
+                    'code' => 'POS-01',
+                    'name' => json_encode(['en' => 'Main Counter Register', 'fr' => 'Caisse Principale', 'ar' => 'صندوق الاستقبال الرئيسي'], JSON_UNESCAPED_UNICODE),
+                    'location' => 'Front Desk',
+                    'is_active' => true,
+                    'requires_shift' => true,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    'uuid' => (string) Str::uuid(),
+                    'restaurant_id' => $restaurantId,
+                    'code' => 'POS-02',
+                    'name' => json_encode(['en' => 'Terrace Register', 'fr' => 'Caisse Terrasse', 'ar' => 'صندوق الشرفة'], JSON_UNESCAPED_UNICODE),
+                    'location' => 'Patio',
+                    'is_active' => true,
+                    'requires_shift' => true,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+            ]);
+        }
     }
 }

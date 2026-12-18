@@ -118,6 +118,11 @@ class RestaurantDashboardController extends Controller
             'invoice_footer_text' => ['nullable', 'array'],
             'online_payment_enabled' => ['sometimes', 'boolean'],
             'cash_payment_enabled' => ['sometimes', 'boolean'],
+            'pos_require_open_register' => ['sometimes', 'boolean'],
+            'pos_allow_partial_payment' => ['sometimes', 'boolean'],
+            'pos_allow_takeaway_anonymous' => ['sometimes', 'boolean'],
+            'pos_refund_requires_approval' => ['sometimes', 'boolean'],
+            'pos_max_cashier_discount_bps' => ['sometimes', 'integer', 'min:0', 'max:10000'],
         ]);
 
         $updated = $this->service->updateSettings($restaurant, $validated, $request->user(), $request);

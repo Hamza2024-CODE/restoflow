@@ -24,6 +24,11 @@ import RestaurantTablesView from '@/views/restaurant/RestaurantTablesView.vue';
 import RestaurantQrCodesView from '@/views/restaurant/RestaurantQrCodesView.vue';
 import RestaurantOrdersView from '@/views/restaurant/RestaurantOrdersView.vue';
 import KitchenDisplayView from '@/views/kitchen/KitchenDisplayView.vue';
+import PosTerminalView from '@/views/pos/PosTerminalView.vue';
+import PosRegisterView from '@/views/pos/PosRegisterView.vue';
+import PosShiftView from '@/views/pos/PosShiftView.vue';
+import PosSalesHistoryView from '@/views/pos/PosSalesHistoryView.vue';
+import PosRefundView from '@/views/pos/PosRefundView.vue';
 import PublicMenuView from '@/views/public/PublicMenuView.vue';
 import PublicQrResolveView from '@/views/public/PublicQrResolveView.vue';
 import PublicOrderTrackingView from '@/views/public/PublicOrderTrackingView.vue';
@@ -55,10 +60,15 @@ export const router = createRouter({
         { path: '/register', name: 'register', component: RegisterRestaurantView },
         { path: '/developer/login', name: 'developer.login', component: DeveloperLoginView },
 
-        // Restaurant Management Portal (Phase 3, 4 & 5)
+        // Restaurant Management Portal (Phase 3, 4, 5, 6 & 7)
         { path: '/app', name: 'app.dashboard', component: RestaurantDashboardView, meta: { requiresTenantAuth: true } },
         { path: '/app/orders', name: 'app.orders', component: RestaurantOrdersView, meta: { requiresTenantAuth: true } },
         { path: '/restaurant/kitchen', name: 'restaurant.kitchen', component: KitchenDisplayView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/pos', name: 'restaurant.pos', component: PosTerminalView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/pos/registers', name: 'restaurant.pos.registers', component: PosRegisterView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/pos/shifts/:sessionUuid?', name: 'restaurant.pos.shifts', component: PosShiftView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/pos/orders', name: 'restaurant.pos.orders', component: PosSalesHistoryView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/pos/refunds', name: 'restaurant.pos.refunds', component: PosRefundView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus', name: 'app.menus', component: RestaurantMenusView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus/:id/studio', name: 'app.menus.studio', component: MenuStudioView, meta: { requiresTenantAuth: true } },
         { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },

@@ -18,18 +18,24 @@ class Payment extends Model
         'restaurant_id',
         'order_id',
         'invoice_id',
+        'cash_register_session_id',
+        'cashier_id',
         'provider',
         'method',
         'status',
         'amount_minor',
+        'received_minor',
+        'change_due_minor',
         'refunded_minor',
         'currency_code',
         'idempotency_key',
         'provider_reference',
+        'external_reference',
         'checkout_url',
         'paid_at',
         'failed_at',
         'failure_reason',
+        'notes',
         'reconciled_at',
         'metadata',
     ];
@@ -58,5 +64,15 @@ class Payment extends Model
     public function transactions(): HasMany
     {
         return $this->hasMany(PaymentTransaction::class);
+    }
+
+    public function cashier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cashier_id');
+    }
+
+    public function cashRegisterSession(): BelongsTo
+    {
+        return $this->belongsTo(CashRegisterSession::class);
     }
 }

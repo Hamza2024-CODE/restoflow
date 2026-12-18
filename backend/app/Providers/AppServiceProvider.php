@@ -3,12 +3,15 @@
 namespace App\Providers;
 
 use App\Models\AuditLog;
+use App\Models\CashRegister;
+use App\Models\CashRegisterSession;
 use App\Models\Category;
 use App\Models\Discount;
 use App\Models\KitchenStation;
 use App\Models\Menu;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\PosRefund;
 use App\Models\Product;
 use App\Models\QrCode;
 use App\Models\Restaurant;
@@ -16,12 +19,15 @@ use App\Models\RestaurantMembership;
 use App\Models\RestaurantTable;
 use App\Models\SupportTicket;
 use App\Policies\AuditLogPolicy;
+use App\Policies\CashRegisterPolicy;
+use App\Policies\CashRegisterSessionPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\DiscountPolicy;
 use App\Policies\KitchenStationPolicy;
 use App\Policies\MenuPolicy;
 use App\Policies\OrderItemPolicy;
 use App\Policies\OrderPolicy;
+use App\Policies\PosRefundPolicy;
 use App\Policies\ProductPolicy;
 use App\Policies\QrCodePolicy;
 use App\Policies\RestaurantMembershipPolicy;
@@ -57,6 +63,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::policy(OrderItem::class, OrderItemPolicy::class);
         Gate::policy(KitchenStation::class, KitchenStationPolicy::class);
+        Gate::policy(CashRegister::class, CashRegisterPolicy::class);
+        Gate::policy(CashRegisterSession::class, CashRegisterSessionPolicy::class);
+        Gate::policy(PosRefund::class, PosRefundPolicy::class);
 
         RateLimiter::for('auth-login', function (Request $request) {
             $email = mb_strtolower((string) $request->input('email', ''));

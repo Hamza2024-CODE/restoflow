@@ -90,3 +90,18 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `POST /api/v1/restaurant/kitchen/items/{item}/start` — Start item timer and advance `pending`/`accepted` parent order once (`kitchen.items.update`).
 - `POST /api/v1/restaurant/kitchen/items/{item}/complete` — Record `completed_at`, `completed_by`, and `prep_duration_seconds`; blocks duplicate completion (`422`) without auto-finishing the parent order (`kitchen.items.update`).
 - `POST /api/v1/restaurant/kitchen/items/{item}/reopen` — Authorized reopen of completed item; reverts `ready` parent order back to `preparing` (`kitchen.manage`).
+
+### Restaurant Portal Endpoints (Phase 7 — RestoFlow POS, Payments, Registers & Refunds)
+- `GET /api/v1/restaurant/pos/catalog` — Categories, products (with variations/extras/images), currency config, and restaurant POS settings (`pos.view`). Supports `category_id`, `search` (name/SKU), `available_only`.
+- `GET|POST /api/v1/restaurant/pos/customers` — Tenant-scoped customer directory lookup & quick registration (`pos.view` / `pos.sell`).
+- `GET /api/v1/restaurant/pos/tables` — Active restaurant tables with open dine-in order summaries (`pos.view`).
+- `POST /api/v1/restaurant/pos/preview` — Server-side integer minor-unit cart totals preview (`pos.view`).
+- `POST /api/v1/restaurant/pos/checkout` — Idempotent transactional POS checkout (`pos.sell`, supports `Idempotency-Key`, split/cash/manual card/manual other tenders, `dine_in`/`takeaway`, KDS dispatch).
+- `GET|POST /api/v1/restaurant/pos/held-carts`, `DELETE /api/v1/restaurant/pos/held-carts/{heldCart}` — Hold, list, and resume/discard cashier-scoped carts.
+- `GET /api/v1/restaurant/pos/orders`, `GET /api/v1/restaurant/pos/orders/{order}` — Paginated POS & order sales history plus printable receipt payload (`pos.view`).
+- `POST /api/v1/restaurant/pos/orders/{order}/payments` — Collect full, partial, or split balance payment against an unpaid/partially-paid order (`pos.sell` / `payments.manage`).
+- `POST /api/v1/restaurant/pos/orders/{order}/refunds` — Initiate full, partial, or item-level refund (`pos.refunds.create`).
+- `GET /api/v1/restaurant/pos/refunds`, `POST /api/v1/restaurant/pos/refunds/{refund}/approve` — List and manager-approve pending refunds with ledger compensation (`pos.refunds.approve`).
+- `GET|POST /api/v1/restaurant/pos/registers`, `POST /api/v1/restaurant/pos/registers/{register}/open|close` — Cash register directory, shift opening with `Idempotency-Key`, and closing with variance reconciliation.
+- `GET /api/v1/restaurant/pos/register-sessions`, `POST /api/v1/restaurant/pos/register-sessions/{session}/cash-in|cash-out`, `GET /api/v1/restaurant/pos/register-sessions/{session}/report` — Shift history, drawer cash movements, and immutable Z-report breakdown.
+- `GET /api/v1/restaurant/pos/reports/daily` — Tenant-scoped daily POS sales report with explicit gross/net sales, discounts, refunds, tax totals, and cashier/register/method breakdowns (`pos.reports.view` / `reports.view`).

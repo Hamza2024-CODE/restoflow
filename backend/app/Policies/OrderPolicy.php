@@ -85,4 +85,43 @@ class OrderPolicy
 
         return $user->hasRestaurantPermission($order->restaurant_id, 'kitchen.manage');
     }
+
+    public function viewPos(User $user): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+
+        return $restaurant !== null && (
+            $user->hasRestaurantPermission($restaurant, 'pos.view')
+            || $user->hasRestaurantPermission($restaurant, 'pos.sell')
+            || $user->hasRestaurantPermission($restaurant, 'pos.payments.view')
+        );
+    }
+
+    public function sellPos(User $user): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+
+        return $restaurant !== null && $user->hasRestaurantPermission($restaurant, 'pos.sell');
+    }
+
+    public function collectPosPayment(User $user, Order $order): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+        if ($restaurant !== null && (int) $order->restaurant_id !== (int) $restaurant->id) {
+            return false;
+        }
+
+        return $user->hasRestaurantPermission($order->restaurant_id, 'pos.sell')
+            || $user->hasRestaurantPermission($order->restaurant_id, 'payments.manage');
+    }
+
+    public function viewPosReports(User $user): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+
+        return $restaurant !== null && (
+            $user->hasRestaurantPermission($restaurant, 'pos.reports.view')
+            || $user->hasRestaurantPermission($restaurant, 'reports.view')
+        );
+    }
 }

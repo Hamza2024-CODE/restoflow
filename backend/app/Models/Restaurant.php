@@ -133,6 +133,21 @@ class Restaurant extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function cashRegisters(): HasMany
+    {
+        return $this->hasMany(CashRegister::class);
+    }
+
+    public function cashRegisterSessions(): HasMany
+    {
+        return $this->hasMany(CashRegisterSession::class);
+    }
+
+    public function posRefunds(): HasMany
+    {
+        return $this->hasMany(PosRefund::class);
+    }
+
     public function supportTickets(): HasMany
     {
         return $this->hasMany(SupportTicket::class);

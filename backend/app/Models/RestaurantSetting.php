@@ -28,6 +28,11 @@ class RestaurantSetting extends Model
         'supported_locales',
         'online_payment_enabled',
         'cash_payment_enabled',
+        'pos_require_open_register',
+        'pos_allow_partial_payment',
+        'pos_allow_takeaway_anonymous',
+        'pos_refund_requires_approval',
+        'pos_max_cashier_discount_bps',
         'future_modules',
     ];
 
@@ -45,6 +50,10 @@ class RestaurantSetting extends Model
             'supported_locales' => 'array',
             'online_payment_enabled' => 'boolean',
             'cash_payment_enabled' => 'boolean',
+            'pos_require_open_register' => 'boolean',
+            'pos_allow_partial_payment' => 'boolean',
+            'pos_allow_takeaway_anonymous' => 'boolean',
+            'pos_refund_requires_approval' => 'boolean',
             'future_modules' => 'array',
         ];
     }

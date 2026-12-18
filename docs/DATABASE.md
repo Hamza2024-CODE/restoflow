@@ -114,9 +114,14 @@ erDiagram
 - `order_items`: Snapshot of ordered product, variation, extras, station (`kitchen_station_id`, `station_name_snapshot`), `kitchen_status` (`pending|preparing|completed`), `requires_kitchen`, `started_at`, `completed_at`, `prep_duration_seconds`, operator user FKs (`started_by`, `completed_by`), unit prices, and line totals indexed by `order_items_kds_station_idx`.
 - `order_status_history`: Full transition log for KDS metrics and public order tracking.
 
-### 6. Invoices, Payments, Support & Public Inquiries
+### 6. POS Cash Registers, Shifts, Refunds, Invoices & Support
+- `cash_registers`: Physical/logical POS drawers (`UNIQUE(restaurant_id, code)`, `requires_shift`).
+- `cash_register_sessions`: Shift lifecycle (`open`, `closed`, `reconciled`), opening/expected/actual/difference minor balances, closing snapshot JSON, and `UNIQUE(restaurant_id, idempotency_key)`.
+- `cash_register_transactions`: Immutable append-only ledger (`opening`, `cash_in`, `cash_out`, `sale`, `refund`, `adjustment`) with `balance_after_minor` running drawer totals; updates/deletes are blocked in ORM (`LogicException`).
+- `pos_refunds`: Compensating refund requests/settlements (`full`, `partial`, `item`), `tax_reversed_minor`, `service_reversed_minor`, `is_manual_settlement`, requester/approver audit FKs, and `UNIQUE(restaurant_id, idempotency_key)`.
+- `pos_held_carts`: Cashier-scoped parked carts awaiting resume.
 - `invoices` & `invoice_items`: Immutable fiscal snapshots (`UNIQUE(restaurant_id, invoice_number)`).
-- `payments` & `payment_transactions`: Idempotent payment adapter records (`UNIQUE(idempotency_key)`) and sanitized webhook logs.
+- `payments` & `payment_transactions`: Idempotent payment adapter records (`UNIQUE(idempotency_key)`), POS session/cashier linkage, `received_minor`, `change_due_minor`, and sanitized transaction logs.
 - `notifications`: Tenant-indexed Laravel notifications.
 - `support_tickets` & `support_ticket_messages`: Restaurant-to-developer support ticketing.
 - `contact_inquiries`: Public website contact form submissions persisted for developer triage.

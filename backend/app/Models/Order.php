@@ -30,6 +30,7 @@ class Order extends Model
         'idempotency_key',
         'idempotency_hash',
         'order_type',
+        'source',
         'status',
         'priority',
         'priority_score',
@@ -38,11 +39,18 @@ class Order extends Model
         'customer_phone',
         'table_label_snapshot',
         'currency_code',
+        'currency_minor_unit_snapshot',
+        'tax_inclusive_snapshot',
+        'tax_rate_bps_snapshot',
+        'service_charge_bps_snapshot',
         'subtotal_minor',
         'discount_minor',
         'tax_minor',
         'service_charge_minor',
         'total_minor',
+        'paid_minor',
+        'refunded_minor',
+        'change_due_minor',
         'payment_method',
         'payment_status',
         'customer_notes',
@@ -59,6 +67,9 @@ class Order extends Model
         'kds_updated_at',
         'cancelled_at',
         'handled_by',
+        'cashier_id',
+        'cash_register_id',
+        'cash_register_session_id',
         'locale',
     ];
 
@@ -68,6 +79,7 @@ class Order extends Model
             'order_type' => OrderType::class,
             'status' => OrderStatus::class,
             'payment_status' => PaymentStatus::class,
+            'tax_inclusive_snapshot' => 'boolean',
             'kitchen_received_at' => 'datetime',
             'accepted_at' => 'datetime',
             'preparing_at' => 'datetime',
@@ -117,6 +129,26 @@ class Order extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(PosRefund::class)->latest('id');
+    }
+
+    public function cashier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cashier_id');
+    }
+
+    public function cashRegister(): BelongsTo
+    {
+        return $this->belongsTo(CashRegister::class);
+    }
+
+    public function cashRegisterSession(): BelongsTo
+    {
+        return $this->belongsTo(CashRegisterSession::class);
     }
 
     public function resolveRouteBinding($value, $field = null): ?self
