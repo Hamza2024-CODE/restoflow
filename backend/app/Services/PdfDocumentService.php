@@ -271,10 +271,10 @@ class PdfDocumentService
             <table width="100%" style="border-collapse:collapse;font-size:9pt;">
                 <thead>
                     <tr style="background:#0F172A;color:#FFFFFF;">
-                        <th style="padding:8px;text-align:'.$alignStart.';">'.e($this->t($locale, 'item')).'</th>
-                        <th style="padding:8px;text-align:center;">'.e($this->t($locale, 'qty')).'</th>
-                        <th style="padding:8px;text-align:'.$alignEnd.';">'.e($this->t($locale, 'unit_price')).'</th>
-                        <th style="padding:8px;text-align:'.$alignEnd.';">'.e($this->t($locale, 'line_total')).'</th>
+                        <th style="padding:8px;background:#0F172A;color:#FFFFFF;text-align:'.$alignStart.';">'.e($this->t($locale, 'item')).'</th>
+                        <th style="padding:8px;background:#0F172A;color:#FFFFFF;text-align:center;">'.e($this->t($locale, 'qty')).'</th>
+                        <th style="padding:8px;background:#0F172A;color:#FFFFFF;text-align:'.$alignEnd.';">'.e($this->t($locale, 'unit_price')).'</th>
+                        <th style="padding:8px;background:#0F172A;color:#FFFFFF;text-align:'.$alignEnd.';">'.e($this->t($locale, 'line_total')).'</th>
                     </tr>
                 </thead>
                 <tbody>'.$rowsHtml.'</tbody>
@@ -380,7 +380,7 @@ class PdfDocumentService
                 <div><strong>'.e($this->t($locale, 'customer')).':</strong> '.e((string) ($cust['name'] ?? '')).'</div>
                 <div style="margin-top:3px;"><strong>'.e($this->t($locale, 'reason')).':</strong> '.e($note->reason).'</div>
             </div>
-            '.($rows !== '' ? '<table width="100%" style="border-collapse:collapse;font-size:9pt;margin-bottom:14px;"><thead><tr style="background:#0F172A;color:#FFFFFF;"><th style="padding:7px;text-align:'.$alignStart.';">'.e($this->t($locale, 'item')).'</th><th style="padding:7px;text-align:center;">'.e($this->t($locale, 'qty')).'</th><th style="padding:7px;text-align:'.$alignEnd.';">'.e($this->t($locale, 'line_total')).'</th></tr></thead><tbody>'.$rows.'</tbody></table>' : '').'
+            '.($rows !== '' ? '<table width="100%" style="border-collapse:collapse;font-size:9pt;margin-bottom:14px;"><thead><tr style="background:#0F172A;color:#FFFFFF;"><th style="padding:7px;background:#0F172A;color:#FFFFFF;text-align:'.$alignStart.';">'.e($this->t($locale, 'item')).'</th><th style="padding:7px;background:#0F172A;color:#FFFFFF;text-align:center;">'.e($this->t($locale, 'qty')).'</th><th style="padding:7px;background:#0F172A;color:#FFFFFF;text-align:'.$alignEnd.';">'.e($this->t($locale, 'line_total')).'</th></tr></thead><tbody>'.$rows.'</tbody></table>' : '').'
             <table width="100%" style="border-collapse:collapse;">
                 <tr>
                     <td style="width:35%;"><img src="data:image/png;base64,'.$qrPng.'" width="78" height="78" alt="QR" /></td>
@@ -432,8 +432,8 @@ class PdfDocumentService
             <table width="100%" style="border-collapse:collapse;font-size:9pt;margin-bottom:16px;">
                 <thead>
                     <tr style="background:#0F172A;color:#FFFFFF;">
-                        <th style="padding:8px;text-align:'.$alignStart.';">'.e($this->t($locale, 'item')).'</th>
-                        <th style="padding:8px;text-align:'.$alignEnd.';">'.e($this->t($locale, 'line_total')).'</th>
+                        <th style="padding:8px;background:#0F172A;color:#FFFFFF;text-align:'.$alignStart.';">'.e($this->t($locale, 'item')).'</th>
+                        <th style="padding:8px;background:#0F172A;color:#FFFFFF;text-align:'.$alignEnd.';">'.e($this->t($locale, 'line_total')).'</th>
                     </tr>
                 </thead>
                 <tbody>

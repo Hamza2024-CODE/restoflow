@@ -52,7 +52,7 @@ Generated locally in `/tmp/restoflow_pdf_inspect` using `PdfDocumentService` (ze
 | `80mm_en` | 59,042 | 1 | `%PDF-1.4` | `0 0 226.772 841.890` | `MPDFAA+DejaVuSans`, `MPDFAA+DejaVuSans-Bold`, `MPDFAA+XBRiyaz` |
 | `58mm_ar` | 41,156 | 1 | `%PDF-1.4` | `0 0 164.409 841.890` | `MPDFAA+XBRiyaz`, `MPDFAA+XBRiyaz-Bold` |
 
-*Note*: `pdftoppm` and `gs` are not installed on this machine, so visual rasterization was not executed; PDF container integrity, exact page geometry, font subset embedding, and `%PDF-1.4` headers were inspected directly.
+*Visual inspection*: Rendered `a4_ar.pdf` was inspected visually. Inspection identified an mPDF inheritance quirk where `color:#FFFFFF` on `<tr>` did not propagate to `<th>` cells, leaving dark table header text invisible. Fixed by setting explicit `background:#0F172A;color:#FFFFFF;` directly on every `<th>` element across A4, Credit Note, and Platform Invoice templates in `PdfDocumentService.php`, regenerated `a4_ar_fixed.pdf` (`47,048` bytes), and confirmed crisp white Arabic RTL column headers (`الصنف | الكمية | سعر الوحدة | المبلغ`), proper glyph shaping, QR rendering, and footer pagination (`صفحة 1 / 1`).
 
 ## 4. Documented Limitations & Honest Disclosures
 
