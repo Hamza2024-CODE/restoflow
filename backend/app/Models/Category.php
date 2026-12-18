@@ -17,6 +17,7 @@ class Category extends Model
         'restaurant_id',
         'menu_id',
         'parent_id',
+        'kitchen_station_id',
         'name',
         'description',
         'image_path',
@@ -53,5 +54,10 @@ class Category extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class)->orderBy('sort_order');
+    }
+
+    public function kitchenStation(): BelongsTo
+    {
+        return $this->belongsTo(KitchenStation::class, 'kitchen_station_id');
     }
 }

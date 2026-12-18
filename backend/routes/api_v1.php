@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PublicMenuController;
 use App\Http\Controllers\Api\V1\PublicOrderingController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
+use App\Http\Controllers\Api\V1\Restaurant\KitchenController;
 use App\Http\Controllers\Api\V1\Restaurant\MenuStudioController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantAuditController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
@@ -365,6 +366,50 @@ Route::prefix('restaurant')
         Route::patch('/orders/{order}/status', [RestaurantOrderController::class, 'updateStatus'])
             ->middleware('tenant.operational')
             ->name('orders.status');
+
+        // Phase 6: RestoFlow Kitchen Display System (KDS) & Kitchen Stations
+        Route::prefix('kitchen')->name('kitchen.')->group(function (): void {
+            Route::get('/board', [KitchenController::class, 'board'])->name('board');
+            Route::get('/statistics', [KitchenController::class, 'statistics'])->name('statistics');
+            Route::get('/metrics', [KitchenController::class, 'metrics'])->name('metrics');
+
+            Route::get('/stations', [KitchenController::class, 'stations'])->name('stations.index');
+            Route::post('/stations', [KitchenController::class, 'storeStation'])
+                ->middleware('tenant.operational')
+                ->name('stations.store');
+            Route::match(['put', 'patch'], '/stations/{station}', [KitchenController::class, 'updateStation'])
+                ->name('stations.update');
+            Route::delete('/stations/{station}', [KitchenController::class, 'destroyStation'])
+                ->name('stations.destroy');
+            Route::put('/stations/{station}/assignments', [KitchenController::class, 'assignStationItems'])
+                ->name('stations.assignments');
+
+            Route::post('/orders/{order}/confirm', [KitchenController::class, 'confirmOrder'])
+                ->middleware('tenant.operational')
+                ->name('orders.confirm');
+            Route::post('/orders/{order}/start', [KitchenController::class, 'startOrder'])
+                ->middleware('tenant.operational')
+                ->name('orders.start');
+            Route::post('/orders/{order}/ready', [KitchenController::class, 'readyOrder'])
+                ->middleware('tenant.operational')
+                ->name('orders.ready');
+            Route::post('/orders/{order}/deliver', [KitchenController::class, 'deliverOrder'])
+                ->middleware('tenant.operational')
+                ->name('orders.deliver');
+            Route::post('/orders/{order}/cancel', [KitchenController::class, 'cancelOrder'])
+                ->middleware('tenant.operational')
+                ->name('orders.cancel');
+
+            Route::post('/items/{item}/start', [KitchenController::class, 'startItem'])
+                ->middleware('tenant.operational')
+                ->name('items.start');
+            Route::post('/items/{item}/complete', [KitchenController::class, 'completeItem'])
+                ->middleware('tenant.operational')
+                ->name('items.complete');
+            Route::post('/items/{item}/reopen', [KitchenController::class, 'reopenItem'])
+                ->middleware('tenant.operational')
+                ->name('items.reopen');
+        });
 
         // Phase 3: Discounts & Coupons
         Route::get('/discounts', [RestaurantDiscountController::class, 'index'])

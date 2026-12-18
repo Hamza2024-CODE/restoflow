@@ -34,6 +34,7 @@ class OrderCalculationService
     public function __construct(
         private readonly MenuRenderingService $menuRenderer,
         private readonly OrderNotificationService $notifications,
+        private readonly KitchenStationService $stationService,
     ) {}
 
     /**
@@ -187,6 +188,9 @@ class OrderCalculationService
                 $tableLabelSnapshot = $table->code.' — '.$tName;
             }
 
+            $now = now();
+            $this->stationService->ensureDefaultStation($restaurant);
+
             $order = Order::create([
                 'restaurant_id' => $restaurant->id,
                 'customer_id' => $customerId,
@@ -201,6 +205,8 @@ class OrderCalculationService
                 'order_type' => $orderType,
                 'status' => $initialStatus,
                 'priority' => 'normal',
+                'priority_score' => $orderType === OrderType::DINE_IN ? 115 : 100,
+                'priority_reason' => 'standard',
                 'customer_name' => $customerName,
                 'customer_phone' => $customerPhone ?: null,
                 'table_label_snapshot' => $tableLabelSnapshot,
@@ -214,7 +220,9 @@ class OrderCalculationService
                 'payment_status' => PaymentStatus::UNPAID,
                 'customer_notes' => isset($input['customer_notes']) ? mb_substr(trim(strip_tags((string) $input['customer_notes'])), 0, 500) : null,
                 'estimated_prep_minutes' => $pricing['estimated_prep_minutes'],
-                'accepted_at' => $initialStatus === OrderStatus::ACCEPTED ? now() : null,
+                'kitchen_received_at' => $now,
+                'accepted_at' => $initialStatus === OrderStatus::ACCEPTED ? $now : null,
+                'kds_updated_at' => $now,
                 'locale' => $locale,
             ]);
 
@@ -224,14 +232,18 @@ class OrderCalculationService
                     'order_id' => $order->id,
                     'product_id' => $line['product_id'],
                     'product_variation_id' => $line['product_variation_id'],
+                    'kitchen_station_id' => $line['kitchen_station_id'],
                     'product_name_snapshot' => $line['product_name_snapshot'],
                     'variation_name_snapshot' => $line['variation_name_snapshot'],
+                    'station_name_snapshot' => $line['station_name_snapshot'],
                     'unit_price_minor' => $line['unit_price_minor'],
                     'extras_unit_minor' => $line['extras_unit_minor'],
                     'quantity' => $line['quantity'],
                     'line_total_minor' => $line['line_total_minor'],
                     'extras_snapshot' => $line['extras_snapshot'],
                     'notes' => $line['notes'],
+                    'kitchen_status' => 'pending',
+                    'requires_kitchen' => true,
                 ]);
             }
 
@@ -516,11 +528,15 @@ class OrderCalculationService
             $subtotalMinor += $lineTotalMinor;
             $maxPrepMinutes = max($maxPrepMinutes, (int) ($product->prep_time_minutes ?? 10));
 
+            $stationInfo = $this->stationService->resolveForProduct($restaurant, $product);
+
             $calculatedItems[] = [
                 'product_id' => $product->id,
                 'product_variation_id' => $variationId,
+                'kitchen_station_id' => $stationInfo['station_id'],
                 'product_name_snapshot' => $product->name,
                 'variation_name_snapshot' => $variationNameSnapshot,
+                'station_name_snapshot' => $stationInfo['station_name'],
                 'unit_price_minor' => $unitPriceMinor,
                 'extras_unit_minor' => $extrasUnitMinor,
                 'quantity' => $quantity,

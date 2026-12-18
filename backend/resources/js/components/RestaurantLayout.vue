@@ -6,6 +6,7 @@ import {
     AlertTriangle,
     Armchair,
     Building2,
+    ChefHat,
     ClipboardList,
     CreditCard,
     FileText,
@@ -36,6 +37,7 @@ const darkTheme = ref(localStorage.getItem('ros_rest_theme') === 'dark');
 const navItems = [
     { to: '/app', icon: LayoutDashboard, labelKey: 'rest.nav.dashboard' },
     { to: '/app/orders', icon: ClipboardList, labelKey: 'rest.nav.orders' },
+    { to: '/restaurant/kitchen', icon: ChefHat, labelKey: 'rest.nav.kitchen' },
     { to: '/app/menus', icon: Layers, labelKey: 'rest.nav.menus' },
     { to: '/app/catalog', icon: Utensils, labelKey: 'rest.nav.catalog' },
     { to: '/app/tables', icon: Armchair, labelKey: 'rest.nav.tables' },

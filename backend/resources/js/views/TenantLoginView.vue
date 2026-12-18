@@ -36,7 +36,11 @@ async function submit(): Promise<void> {
             memberships: data.memberships,
         });
 
-        await router.push('/app');
+        const perms: string[] = Array.isArray(data.permissions) ? data.permissions : [];
+        const hasDashboard = perms.includes('restaurant.dashboard.view');
+        const hasKitchen = perms.includes('kitchen.view') || perms.includes('kitchen.orders.view');
+
+        await router.push(!hasDashboard && hasKitchen ? '/restaurant/kitchen' : '/app');
     } catch (err: any) {
         error.value = err?.response?.data?.message || 'Unable to sign in.';
     } finally {

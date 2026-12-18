@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1\Restaurant;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\KitchenStation;
 use App\Models\Menu;
 use App\Models\Product;
 use App\Models\ProductExtra;
@@ -47,6 +48,7 @@ class RestaurantCatalogController extends Controller
 
         $validated = $request->validate([
             'menu_id' => ['nullable', 'integer'],
+            'kitchen_station_id' => ['nullable', 'integer', 'min:1'],
             'name' => ['required', 'array'],
             'name.en' => ['required', 'string', 'min:2', 'max:120'],
             'name.fr' => ['nullable', 'string', 'max:120'],
@@ -60,6 +62,13 @@ class RestaurantCatalogController extends Controller
             $menuExists = Menu::query()->where('id', $validated['menu_id'])->exists();
             if (! $menuExists) {
                 return response()->json(['message' => 'Menu does not belong to this restaurant.'], 422);
+            }
+        }
+
+        if (! empty($validated['kitchen_station_id'])) {
+            $stationExists = KitchenStation::query()->where('id', $validated['kitchen_station_id'])->exists();
+            if (! $stationExists) {
+                return response()->json(['message' => 'Kitchen station does not belong to this restaurant.'], 422);
             }
         }
 
@@ -89,6 +98,7 @@ class RestaurantCatalogController extends Controller
         Gate::authorize('update', $category);
 
         $validated = $request->validate([
+            'kitchen_station_id' => ['nullable', 'integer', 'min:1'],
             'name' => ['sometimes', 'array'],
             'name.en' => ['sometimes', 'string', 'min:2', 'max:120'],
             'name.fr' => ['nullable', 'string', 'max:120'],
@@ -97,6 +107,13 @@ class RestaurantCatalogController extends Controller
             'sort_order' => ['sometimes', 'integer', 'min:0'],
             'is_active' => ['sometimes', 'boolean'],
         ]);
+
+        if (! empty($validated['kitchen_station_id'])) {
+            $stationExists = KitchenStation::query()->where('id', $validated['kitchen_station_id'])->exists();
+            if (! $stationExists) {
+                return response()->json(['message' => 'Kitchen station does not belong to this restaurant.'], 422);
+            }
+        }
 
         $old = $category->only(array_keys($validated));
         $category->update($validated);
@@ -172,6 +189,7 @@ class RestaurantCatalogController extends Controller
 
         $validated = $request->validate([
             'category_id' => ['required', 'integer'],
+            'kitchen_station_id' => ['nullable', 'integer', 'min:1'],
             'sku' => ['nullable', 'string', 'max:64'],
             'name' => ['required', 'array'],
             'name.en' => ['required', 'string', 'min:2', 'max:160'],
@@ -214,6 +232,7 @@ class RestaurantCatalogController extends Controller
 
         $validated = $request->validate([
             'category_id' => ['sometimes', 'integer'],
+            'kitchen_station_id' => ['nullable', 'integer', 'min:1'],
             'sku' => ['nullable', 'string', 'max:64'],
             'name' => ['sometimes', 'array'],
             'description' => ['nullable', 'array'],
@@ -232,6 +251,13 @@ class RestaurantCatalogController extends Controller
             $categoryExists = Category::query()->where('id', $validated['category_id'])->exists();
             if (! $categoryExists) {
                 return response()->json(['message' => 'Category does not belong to this restaurant.'], 422);
+            }
+        }
+
+        if (! empty($validated['kitchen_station_id'])) {
+            $stationExists = KitchenStation::query()->where('id', $validated['kitchen_station_id'])->exists();
+            if (! $stationExists) {
+                return response()->json(['message' => 'Kitchen station does not belong to this restaurant.'], 422);
             }
         }
 

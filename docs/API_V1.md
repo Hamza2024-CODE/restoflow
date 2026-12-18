@@ -75,3 +75,18 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `GET|POST /api/v1/restaurant/tables`, `PATCH|DELETE /api/v1/restaurant/tables/{table}` — Tenant-isolated floor zone/table CRUD, occupancy status, active toggle, quota enforcement, and cascade QR revocation (`tables.view` / `tables.manage`).
 - `GET|POST /api/v1/restaurant/qr-codes`, `POST /api/v1/restaurant/qr-codes/{qrCode}/regenerate|revoke`, `GET /api/v1/restaurant/qr-codes/{qrCode}/download?format=svg|png` — Dynamic QR token generation, SVG/PNG downloads, token rotation, and revocation (`qr.view` / `qr.manage`).
 - `GET /api/v1/restaurant/orders`, `GET /api/v1/restaurant/orders/{order}`, `PATCH /api/v1/restaurant/orders/{order}/status` — Tenant-scoped order list, item snapshots, timeline history, and server-validated `OrderStatus` lifecycle transitions (`orders.view`, `orders.manage`, `kitchen.view`, `kitchen.update`).
+
+### Restaurant Portal Endpoints (Phase 6 — Kitchen Display System & Stations)
+- `GET /api/v1/restaurant/kitchen/board` — Bounded active KDS board sorted by `priority_score` and order age (`kitchen.view` / `kitchen.orders.view`). Query params: `station_uuid`, `order_type` (`dine_in|takeaway|pickup`), `priority` (`normal|high|urgent`), `status` (`pending|accepted|preparing|ready`), `limit` (`10..200`).
+- `GET /api/v1/restaurant/kitchen/statistics` — Lightweight board counters (`board_version`, `server_now`, `statistics`).
+- `GET /api/v1/restaurant/kitchen/metrics` — Aggregated daily order counts and average per-station item prep times (`kitchen.metrics.view` / `kitchen.manage` / `reports.view`).
+- `GET /api/v1/restaurant/kitchen/stations` — List tenant kitchen stations with assigned category/product relations (`kitchen.stations.view`).
+- `POST /api/v1/restaurant/kitchen/stations` — Create kitchen station (`kitchen.stations.manage`).
+- `PUT|PATCH /api/v1/restaurant/kitchen/stations/{station}` — Update station metadata or default flag by UUID or ID (`kitchen.stations.manage`).
+- `DELETE /api/v1/restaurant/kitchen/stations/{station}` — Soft-delete non-last station while safely clearing category/product foreign keys (`kitchen.stations.manage`).
+- `PUT /api/v1/restaurant/kitchen/stations/{station}/assignments` — Atomically assign deduplicated tenant-owned `category_ids` and `product_ids` to station (`kitchen.stations.manage`).
+- `POST /api/v1/restaurant/kitchen/orders/{order}/confirm|start|ready|deliver` — Transactional server-validated KDS order state transitions (`kitchen.orders.update`). `/ready` requires all `requires_kitchen` items to be `completed` unless `override_incomplete: true` with `kitchen.manage`.
+- `POST /api/v1/restaurant/kitchen/orders/{order}/cancel` — Manager-authorized KDS cancellation requiring `reason` (`kitchen.manage`).
+- `POST /api/v1/restaurant/kitchen/items/{item}/start` — Start item timer and advance `pending`/`accepted` parent order once (`kitchen.items.update`).
+- `POST /api/v1/restaurant/kitchen/items/{item}/complete` — Record `completed_at`, `completed_by`, and `prep_duration_seconds`; blocks duplicate completion (`422`) without auto-finishing the parent order (`kitchen.items.update`).
+- `POST /api/v1/restaurant/kitchen/items/{item}/reopen` — Authorized reopen of completed item; reverts `ready` parent order back to `preparing` (`kitchen.manage`).

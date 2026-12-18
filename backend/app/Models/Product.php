@@ -18,6 +18,7 @@ class Product extends Model
         'uuid',
         'restaurant_id',
         'category_id',
+        'kitchen_station_id',
         'sku',
         'name',
         'description',
@@ -64,5 +65,10 @@ class Product extends Model
     public function extras(): HasMany
     {
         return $this->hasMany(ProductExtra::class)->orderBy('sort_order');
+    }
+
+    public function kitchenStation(): BelongsTo
+    {
+        return $this->belongsTo(KitchenStation::class, 'kitchen_station_id');
     }
 }

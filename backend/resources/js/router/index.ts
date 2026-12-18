@@ -23,6 +23,7 @@ import MenuStudioView from '@/views/restaurant/MenuStudioView.vue';
 import RestaurantTablesView from '@/views/restaurant/RestaurantTablesView.vue';
 import RestaurantQrCodesView from '@/views/restaurant/RestaurantQrCodesView.vue';
 import RestaurantOrdersView from '@/views/restaurant/RestaurantOrdersView.vue';
+import KitchenDisplayView from '@/views/kitchen/KitchenDisplayView.vue';
 import PublicMenuView from '@/views/public/PublicMenuView.vue';
 import PublicQrResolveView from '@/views/public/PublicQrResolveView.vue';
 import PublicOrderTrackingView from '@/views/public/PublicOrderTrackingView.vue';
@@ -57,6 +58,7 @@ export const router = createRouter({
         // Restaurant Management Portal (Phase 3, 4 & 5)
         { path: '/app', name: 'app.dashboard', component: RestaurantDashboardView, meta: { requiresTenantAuth: true } },
         { path: '/app/orders', name: 'app.orders', component: RestaurantOrdersView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/kitchen', name: 'restaurant.kitchen', component: KitchenDisplayView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus', name: 'app.menus', component: RestaurantMenusView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus/:id/studio', name: 'app.menus.studio', component: MenuStudioView, meta: { requiresTenantAuth: true } },
         { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },

@@ -41,17 +41,19 @@ class OrderLifecycleService
         }
 
         return DB::transaction(function () use ($order, $currentStatus, $nextStatus, $actor, $note, $rejectionReason, $request, $actorType) {
+            $now = now();
             $updates = [
                 'status' => $nextStatus,
+                'kds_updated_at' => $now,
                 'handled_by' => $actor->id,
             ];
 
             match ($nextStatus) {
-                OrderStatus::ACCEPTED => $updates['accepted_at'] = now(),
-                OrderStatus::PREPARING => $updates['preparing_at'] = now(),
-                OrderStatus::READY => $updates['ready_at'] = now(),
-                OrderStatus::COMPLETED => $updates['completed_at'] = now(),
-                OrderStatus::CANCELLED => $updates['cancelled_at'] = now(),
+                OrderStatus::ACCEPTED => $updates['accepted_at'] = $order->accepted_at ?? $now,
+                OrderStatus::PREPARING => $updates['preparing_at'] = $order->preparing_at ?? $now,
+                OrderStatus::READY => $updates['ready_at'] = $order->ready_at ?? $now,
+                OrderStatus::COMPLETED => $updates['completed_at'] = $order->completed_at ?? $now,
+                OrderStatus::CANCELLED => $updates['cancelled_at'] = $order->cancelled_at ?? $now,
                 OrderStatus::REJECTED => $updates['rejection_reason'] = trim(strip_tags((string) $rejectionReason)),
                 default => null,
             };
@@ -114,6 +116,7 @@ class OrderLifecycleService
             $order->forceFill([
                 'status' => OrderStatus::CANCELLED,
                 'cancelled_at' => now(),
+                'kds_updated_at' => now(),
                 'rejection_reason' => $reason ? mb_substr(trim(strip_tags($reason)), 0, 250) : 'Cancelled by customer',
             ])->save();
 

@@ -32,6 +32,8 @@ class Order extends Model
         'order_type',
         'status',
         'priority',
+        'priority_score',
+        'priority_reason',
         'customer_name',
         'customer_phone',
         'table_label_snapshot',
@@ -47,10 +49,14 @@ class Order extends Model
         'kitchen_notes',
         'rejection_reason',
         'estimated_prep_minutes',
+        'kitchen_received_at',
         'accepted_at',
         'preparing_at',
         'ready_at',
         'completed_at',
+        'delay_minutes',
+        'is_delayed',
+        'kds_updated_at',
         'cancelled_at',
         'handled_by',
         'locale',
@@ -62,10 +68,13 @@ class Order extends Model
             'order_type' => OrderType::class,
             'status' => OrderStatus::class,
             'payment_status' => PaymentStatus::class,
+            'kitchen_received_at' => 'datetime',
             'accepted_at' => 'datetime',
             'preparing_at' => 'datetime',
             'ready_at' => 'datetime',
             'completed_at' => 'datetime',
+            'is_delayed' => 'boolean',
+            'kds_updated_at' => 'datetime',
             'cancelled_at' => 'datetime',
         ];
     }
@@ -108,5 +117,16 @@ class Order extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function resolveRouteBinding($value, $field = null): ?self
+    {
+        if ($field !== null) {
+            return $this->where($field, $value)->first();
+        }
+
+        return is_numeric($value)
+            ? $this->where('id', (int) $value)->first()
+            : $this->where('uuid', (string) $value)->first();
     }
 }

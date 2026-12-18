@@ -43,6 +43,13 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'orders.manage', 'module' => 'orders', 'guard_scope' => 'restaurant', 'description' => 'Accept, reject, cancel, and complete orders'],
             ['name' => 'kitchen.view', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Access Kitchen Display System board'],
             ['name' => 'kitchen.update', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Advance kitchen order preparation statuses and priority'],
+            ['name' => 'kitchen.manage', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Full KDS overrides, cancellations, item reopening, and configuration'],
+            ['name' => 'kitchen.orders.view', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'View active kitchen order tickets and queue'],
+            ['name' => 'kitchen.orders.update', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Confirm, start, and complete active kitchen orders'],
+            ['name' => 'kitchen.items.update', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Start and complete individual kitchen items'],
+            ['name' => 'kitchen.stations.view', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'View kitchen preparation stations'],
+            ['name' => 'kitchen.stations.manage', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Create, edit, delete, and assign kitchen stations'],
+            ['name' => 'kitchen.metrics.view', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'View kitchen preparation timing and delay metrics'],
             ['name' => 'customers.view', 'module' => 'customers', 'guard_scope' => 'restaurant', 'description' => 'View restaurant customer directory'],
             ['name' => 'customers.manage', 'module' => 'customers', 'guard_scope' => 'restaurant', 'description' => 'Edit customer records and notes'],
             ['name' => 'invoices.view', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'View invoices and history'],
@@ -99,7 +106,9 @@ class RolesAndPermissionsSeeder extends Seeder
                     'restaurant.dashboard.view', 'restaurant.profile.manage', 'restaurant.settings.manage',
                     'restaurant.staff.manage', 'menu.manage', 'menu.studio.edit', 'menu.publish',
                     'catalog.manage', 'tables.view', 'tables.manage', 'qr.view', 'qr.manage',
-                    'orders.view', 'orders.manage', 'kitchen.view', 'kitchen.update',
+                    'orders.view', 'orders.manage', 'kitchen.view', 'kitchen.update', 'kitchen.manage',
+                    'kitchen.orders.view', 'kitchen.orders.update', 'kitchen.items.update',
+                    'kitchen.stations.view', 'kitchen.stations.manage', 'kitchen.metrics.view',
                     'customers.view', 'customers.manage', 'invoices.view', 'invoices.print',
                     'payments.view', 'payments.manage', 'discounts.manage', 'reports.view',
                     'subscription.view', 'support.manage', 'restaurant.audit.view',
@@ -121,6 +130,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'permissions' => [
                     'restaurant.dashboard.view', 'orders.view', 'orders.manage',
                     'invoices.view', 'invoices.print', 'payments.view', 'payments.manage', 'tables.view',
+                    'kitchen.orders.view', 'kitchen.stations.view',
                 ],
             ],
             'waiter' => [
@@ -131,12 +141,23 @@ class RolesAndPermissionsSeeder extends Seeder
                     'orders.view', 'orders.manage', 'tables.view', 'tables.manage', 'qr.view',
                 ],
             ],
+            'kitchen_manager' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Kitchen Manager', 'fr' => 'Chef de Cuisine', 'ar' => 'رئيس المطبخ'],
+                'description' => 'Manages kitchen stations, priorities, item workflows, overrides, and KDS metrics',
+                'permissions' => [
+                    'restaurant.dashboard.view', 'orders.view', 'kitchen.view', 'kitchen.update', 'kitchen.manage',
+                    'kitchen.orders.view', 'kitchen.orders.update', 'kitchen.items.update',
+                    'kitchen.stations.view', 'kitchen.stations.manage', 'kitchen.metrics.view',
+                ],
+            ],
             'kitchen_staff' => [
                 'guard_scope' => 'restaurant',
                 'display_name' => ['en' => 'Kitchen Staff', 'fr' => 'Personnel de Cuisine', 'ar' => 'طاقم المطبخ'],
                 'description' => 'Dedicated Kitchen Display System preparation and status transitions',
                 'permissions' => [
                     'kitchen.view', 'kitchen.update', 'orders.view',
+                    'kitchen.orders.view', 'kitchen.orders.update', 'kitchen.items.update', 'kitchen.stations.view',
                 ],
             ],
         ];

@@ -456,6 +456,63 @@ class DemoEnvironmentSeeder extends Seeder
             }
         }
 
+        // 3c. Demo Kitchen Stations for Dar El Yasmine
+        if (! DB::table('kitchen_stations')->where('restaurant_id', $restaurantId)->exists()) {
+            $generalId = DB::table('kitchen_stations')->insertGetId([
+                'uuid' => (string) Str::uuid(),
+                'restaurant_id' => $restaurantId,
+                'code' => 'GENERAL',
+                'name' => json_encode(['en' => 'General Kitchen', 'fr' => 'Cuisine Generale', 'ar' => 'المطبخ العام'], JSON_UNESCAPED_UNICODE),
+                'color' => '#3B82F6',
+                'icon' => 'Utensils',
+                'is_default' => true,
+                'is_active' => true,
+                'sort_order' => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $grillId = DB::table('kitchen_stations')->insertGetId([
+                'uuid' => (string) Str::uuid(),
+                'restaurant_id' => $restaurantId,
+                'code' => 'GRILL',
+                'name' => json_encode(['en' => 'Wood-Fired Grill', 'fr' => 'Station Grill', 'ar' => 'محطة المشاوي'], JSON_UNESCAPED_UNICODE),
+                'color' => '#F59E0B',
+                'icon' => 'Flame',
+                'is_default' => false,
+                'is_active' => true,
+                'sort_order' => 2,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $coldId = DB::table('kitchen_stations')->insertGetId([
+                'uuid' => (string) Str::uuid(),
+                'restaurant_id' => $restaurantId,
+                'code' => 'COLD_KITCHEN',
+                'name' => json_encode(['en' => 'Cold & Garde-Manger', 'fr' => 'Cuisine Froide', 'ar' => 'المطبخ البارد'], JSON_UNESCAPED_UNICODE),
+                'color' => '#06B6D4',
+                'icon' => 'Snowflake',
+                'is_default' => false,
+                'is_active' => true,
+                'sort_order' => 3,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+
+            DB::table('categories')
+                ->where('restaurant_id', $restaurantId)
+                ->whereNull('kitchen_station_id')
+                ->where('sort_order', 1)
+                ->update(['kitchen_station_id' => $coldId]);
+
+            DB::table('categories')
+                ->where('restaurant_id', $restaurantId)
+                ->whereNull('kitchen_station_id')
+                ->where('sort_order', '>', 1)
+                ->update(['kitchen_station_id' => $grillId]);
+
+            unset($generalId);
+        }
+
         // 4. Pending restaurant + manual payment + support ticket + contact inquiry for Developer Portal queue
         $atlasOwnerId = DB::table('users')->where('email', 'founder@atlascoffee.local')->value('id');
         if (! $atlasOwnerId) {

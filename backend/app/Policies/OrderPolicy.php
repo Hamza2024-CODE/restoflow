@@ -41,4 +41,48 @@ class OrderPolicy
         return $user->hasRestaurantPermission($order->restaurant_id, 'orders.manage')
             || $user->hasRestaurantPermission($order->restaurant_id, 'kitchen.update');
     }
+
+    public function viewKitchen(User $user): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+
+        return $restaurant !== null && (
+            $user->hasRestaurantPermission($restaurant, 'kitchen.view')
+            || $user->hasRestaurantPermission($restaurant, 'kitchen.orders.view')
+            || $user->hasRestaurantPermission($restaurant, 'kitchen.manage')
+        );
+    }
+
+    public function viewMetrics(User $user): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+
+        return $restaurant !== null && (
+            $user->hasRestaurantPermission($restaurant, 'kitchen.metrics.view')
+            || $user->hasRestaurantPermission($restaurant, 'kitchen.manage')
+            || $user->hasRestaurantPermission($restaurant, 'reports.view')
+        );
+    }
+
+    public function updateKitchenOrder(User $user, Order $order): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+        if ($restaurant !== null && (int) $order->restaurant_id !== (int) $restaurant->id) {
+            return false;
+        }
+
+        return $user->hasRestaurantPermission($order->restaurant_id, 'kitchen.orders.update')
+            || $user->hasRestaurantPermission($order->restaurant_id, 'kitchen.update')
+            || $user->hasRestaurantPermission($order->restaurant_id, 'kitchen.manage');
+    }
+
+    public function cancelKitchenOrder(User $user, Order $order): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+        if ($restaurant !== null && (int) $order->restaurant_id !== (int) $restaurant->id) {
+            return false;
+        }
+
+        return $user->hasRestaurantPermission($order->restaurant_id, 'kitchen.manage');
+    }
 }

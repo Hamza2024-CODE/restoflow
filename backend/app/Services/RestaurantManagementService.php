@@ -8,6 +8,7 @@ use App\Enums\RoleScope;
 use App\Enums\UserStatus;
 use App\Models\Category;
 use App\Models\Discount;
+use App\Models\KitchenStation;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductExtra;
@@ -310,6 +311,16 @@ class RestaurantManagementService
 
         if (! $category) {
             throw ValidationException::withMessages(['category_id' => ['Category does not belong to this restaurant.']]);
+        }
+
+        if (! empty($data['kitchen_station_id'])) {
+            $stationOwned = KitchenStation::withoutGlobalScopes()
+                ->where('restaurant_id', $restaurant->id)
+                ->where('id', $data['kitchen_station_id'])
+                ->exists();
+            if (! $stationOwned) {
+                throw ValidationException::withMessages(['kitchen_station_id' => ['Kitchen station does not belong to this restaurant.']]);
+            }
         }
 
         $product = Product::create([

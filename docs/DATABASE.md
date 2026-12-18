@@ -96,8 +96,8 @@ erDiagram
 - `menu_versions`: Versioned snapshots of Menu Studio JSON configs (`UNIQUE(menu_id, version_number)`).
 - `menu_categories`: Tenant-scoped pivot (`restaurant_id`, `menu_id`, `category_id`, `sort_order`, `is_visible`) with `UNIQUE(menu_id, category_id)` enabling menu-specific category visibility and ordering without mutating `categories`.
 - `menu_products`: Tenant-scoped pivot (`restaurant_id`, `menu_id`, `category_id`, `product_id`, `sort_order`, `is_visible`, `is_featured`) with `UNIQUE(menu_id, product_id)` enabling menu-specific dish ordering, hiding, and featuring without mutating `products`.
-- `categories`: Ordered global menu categories with availability schedules.
-- `products`: Global menu items with minor-unit pricing, prep time, calories, allergens, tags, and availability flags.
+- `categories`: Ordered global menu categories with availability schedules and optional `kitchen_station_id` routing.
+- `products`: Global menu items with minor-unit pricing, prep time, calories, allergens, tags, availability flags, and optional `kitchen_station_id` override.
 - `product_images`, `product_variations`, `product_extras`: Normalized media, size pricing (`override`/`delta`), and modifiers.
 
 ### 4. Tables, QR Codes & Campaigns
@@ -109,8 +109,9 @@ erDiagram
 ### 5. Customers, Discounts, Orders & Kitchen Display
 - `customers`: Restaurant-scoped customer records keyed uniquely by `(restaurant_id, phone)`.
 - `discounts`: Percentage/fixed discounts and coupon codes (`UNIQUE(restaurant_id, code)`).
-- `orders`: Authoritative server-calculated orders with `UNIQUE(restaurant_id, order_number)`, unpredictable 64-char `tracking_token`, `menu_id` reference, `UNIQUE(restaurant_id, idempotency_key)` + `idempotency_hash` replay protection, `order_type`, `status`, `priority`, and lifecycle timestamps.
-- `order_items`: Snapshot of ordered product, variation, extras, unit prices, and line totals.
+- `kitchen_stations`: Tenant-scoped KDS prep lines (`UNIQUE(restaurant_id, code)`), color/icon metadata, default `GENERAL` fallback flag, and `(restaurant_id, is_active, sort_order)` index.
+- `orders`: Authoritative server-calculated orders with `UNIQUE(restaurant_id, order_number)`, unpredictable 64-char `tracking_token`, `menu_id` reference, `UNIQUE(restaurant_id, idempotency_key)` + `idempotency_hash` replay protection, `order_type`, `status`, server `priority`/`priority_score`/`priority_reason`, `kitchen_received_at`, `delay_minutes`, `is_delayed`, `kds_updated_at`, lifecycle timestamps, and `orders_kds_priority_idx`.
+- `order_items`: Snapshot of ordered product, variation, extras, station (`kitchen_station_id`, `station_name_snapshot`), `kitchen_status` (`pending|preparing|completed`), `requires_kitchen`, `started_at`, `completed_at`, `prep_duration_seconds`, operator user FKs (`started_by`, `completed_by`), unit prices, and line totals indexed by `order_items_kds_station_idx`.
 - `order_status_history`: Full transition log for KDS metrics and public order tracking.
 
 ### 6. Invoices, Payments, Support & Public Inquiries
