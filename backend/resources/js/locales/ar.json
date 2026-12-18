@@ -735,18 +735,14 @@
     ]
   },
   "downloads": {
-    "badge": "تطبيقات أندرويد و iOS",
-    "title": "تحميل تطبيق APK أو التثبيت على iOS وأندرويد",
-    "subtitle": "ثبت RestoFlow مباشرة كتطبيق ويب مستقل على شاشة iPhone/iPad و Android أو استخدم مشاريع Flutter لتطبيقات المدير والمطبخ.",
-    "install_ios_pwa": "تثبيت التطبيق على iOS / Android",
-    "installed": "مثبت على الجهاز",
-    "ios_guide_title": "طريقة التثبيت على iPhone و iPad (متصفح Safari)",
-    "ios_guide_steps": "اضغط على زر المشاركة (Share) في Safari ثم اختر 'إضافة إلى الشاشة الرئيسية' (Add to Home Screen) لتشغيل RestoFlow بملء الشاشة.",
-    "apk_ready": "ملف APK جاهز",
-    "apk_source_ready": "مشروع Flutter جاهز للبناء",
-    "download_apk": "تحميل APK",
-    "apk_pending_build": "يتطلب بناء APK عبر Flutter SDK",
-    "open_pwa": "تثبيت كتطبيق ويب"
+    "badge": "تطبيقات RestoFlow",
+    "title": "تحميل التطبيقات لنظامي Android و iOS",
+    "installed": "مثبت",
+    "ready_badge": "متاح الآن",
+    "android_btn": "تحميل Android",
+    "ios_btn": "تحميل iOS",
+    "manager_label": "تطبيق الإدارة والكاشير",
+    "kitchen_label": "شاشة طلبات المطبخ"
   },
   "signage": {
     "title": "شاشات العرض الكبيرة و 4K TV",

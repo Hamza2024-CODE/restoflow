@@ -735,18 +735,14 @@
     ]
   },
   "downloads": {
-    "badge": "Mobile & Tablet Distribution",
-    "title": "Download APK or Install on iOS & Android",
-    "subtitle": "Install RestoFlow directly as a standalone Home Screen Web App on iOS/Android or deploy the Flutter Android APKs for Manager and Kitchen terminals.",
-    "install_ios_pwa": "Install iOS / Android Web App",
-    "installed": "Installed on Device",
-    "ios_guide_title": "iPhone & iPad (Safari) Installation",
-    "ios_guide_steps": "Tap the Safari Share icon, then choose 'Add to Home Screen' to launch RestoFlow full-screen on iOS.",
-    "apk_ready": "APK Ready",
-    "apk_source_ready": "Flutter Source Ready",
-    "download_apk": "Download APK",
-    "apk_pending_build": "Compile APK via Flutter SDK",
-    "open_pwa": "Install Web App"
+    "badge": "RestoFlow Apps",
+    "title": "Download for Android & iOS",
+    "installed": "Installed",
+    "ready_badge": "Available",
+    "android_btn": "Android",
+    "ios_btn": "iOS",
+    "manager_label": "Restaurant & POS App",
+    "kitchen_label": "Kitchen Orders Screen"
   },
   "signage": {
     "title": "Large Display & 4K TV Signage",

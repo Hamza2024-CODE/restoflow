@@ -28,8 +28,15 @@ describe('DeveloperProfileCard & AppDownloadSection', () => {
         expect(wrapper.html()).toContain('https://hamza-boubakare-seddike.gt.tc/?i=1');
     });
 
-    it('displays APK status and iOS Home Screen installation support from /public/apps', async () => {
-        const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/downloads', component: { template: '<div />' } }] });
+    it('displays clean Android and iOS app download cards without developer jargon', async () => {
+        const router = createRouter({
+            history: createMemoryHistory(),
+            routes: [
+                { path: '/downloads', component: { template: '<div />' } },
+                { path: '/app', component: { template: '<div />' } },
+                { path: '/restaurant/kitchen', component: { template: '<div />' } },
+            ],
+        });
         await router.push('/downloads');
 
         vi.spyOn(api, 'get').mockResolvedValue({
@@ -74,9 +81,16 @@ describe('DeveloperProfileCard & AppDownloadSection', () => {
         const wrapper = mount(AppDownloadSection, { global: { plugins: [router, i18n] } });
         await flushPromises();
 
+        expect(wrapper.find('[data-app-downloads]').exists()).toBe(true);
         expect(wrapper.text()).toContain('RestoFlow Manager');
         expect(wrapper.text()).toContain('RestoFlow Kitchen');
-        expect(wrapper.text()).toContain('com.restaurantos.manager');
+        expect(wrapper.text()).toContain('Android');
+        expect(wrapper.text()).toContain('iOS');
+        expect(wrapper.text()).not.toContain('Flutter');
+        expect(wrapper.text()).not.toContain('SDK');
+        expect(wrapper.text()).not.toContain('com.restaurantos');
+        expect(wrapper.text()).not.toContain('kitchen_staff');
+        expect(wrapper.text()).not.toContain('restaurant_owner');
         expect(wrapper.find('a[href*="kitchen-display/download"]').exists()).toBe(true);
     });
 });

@@ -735,18 +735,14 @@
     ]
   },
   "downloads": {
-    "badge": "Distribution Mobile & Tablette",
-    "title": "Telecharger APK ou Installer sur iOS et Android",
-    "subtitle": "Installez RestoFlow en application autonome sur iOS/Android ou compilez les APK Flutter pour Gerant et Cuisine.",
-    "install_ios_pwa": "Installer App Web iOS / Android",
-    "installed": "Installe sur l appareil",
-    "ios_guide_title": "Installation iPhone & iPad (Safari)",
-    "ios_guide_steps": "Appuyez sur Partager dans Safari puis sur 'Sur l ecran d accueil' pour lancer RestoFlow en plein ecran sur iOS.",
-    "apk_ready": "APK Pret",
-    "apk_source_ready": "Code Flutter Pret",
-    "download_apk": "Telecharger APK",
-    "apk_pending_build": "Compiler APK via Flutter SDK",
-    "open_pwa": "Installer App Web"
+    "badge": "Applications RestoFlow",
+    "title": "Telecharger sur Android & iOS",
+    "installed": "Installe",
+    "ready_badge": "Disponible",
+    "android_btn": "Android",
+    "ios_btn": "iOS",
+    "manager_label": "Application Gerant & Caisse",
+    "kitchen_label": "Ecran Cuisine Direct"
   },
   "signage": {
     "title": "Affichage Grand Ecran & TV 4K",
