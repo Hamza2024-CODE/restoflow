@@ -98,7 +98,7 @@ onMounted(async () => {
                         @click="viewportMode = 'mobile'"
                     >
                         <Smartphone class="h-3.5 w-3.5" />
-                        <span>390px</span>
+                        <span>{{ t('public.viewport_mobile') }}</span>
                     </button>
                     <button
                         type="button"
@@ -107,7 +107,7 @@ onMounted(async () => {
                         @click="viewportMode = 'tablet'"
                     >
                         <Tablet class="h-3.5 w-3.5" />
-                        <span>768px</span>
+                        <span>{{ t('public.viewport_tablet') }}</span>
                     </button>
                     <button
                         type="button"
@@ -116,7 +116,7 @@ onMounted(async () => {
                         @click="viewportMode = 'desktop'"
                     >
                         <Monitor class="h-3.5 w-3.5" />
-                        <span>Full</span>
+                        <span>{{ t('public.viewport_full') }}</span>
                     </button>
                 </div>
             </div>
@@ -240,7 +240,7 @@ onMounted(async () => {
                         class="mt-6 w-full rounded-xl bg-(--ros-bg-dark) px-4 py-2.5 text-xs font-semibold text-white"
                         @click="selectedProduct = null"
                     >
-                        Close Preview
+                        {{ t('public.close_preview') }}
                     </button>
                 </div>
             </div>

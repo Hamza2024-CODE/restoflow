@@ -42,7 +42,7 @@ const { t } = useI18n();
         </div>
 
         <div class="rounded-2xl border p-4" :class="darkMode ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-            <h3 class="mb-3 text-sm font-extrabold">{{ t('pos.payment_method') }} Breakdown</h3>
+            <h3 class="mb-3 text-sm font-extrabold">{{ t('pos.payment_method') }} — {{ t('pos.breakdown') }}</h3>
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
                 <div class="flex justify-between rounded-xl border p-3" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
                     <span>{{ t('pos.method_cash') }}</span>
@@ -64,11 +64,11 @@ const { t } = useI18n();
             <table class="w-full text-start text-xs">
                 <thead class="border-b opacity-75" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
                     <tr>
-                        <th class="px-4 py-3 text-start">Type</th>
-                        <th class="px-4 py-3 text-start">Method</th>
-                        <th class="px-4 py-3 text-start">Reason</th>
-                        <th class="px-4 py-3 text-end">Amount</th>
-                        <th class="px-4 py-3 text-end">Drawer After</th>
+                        <th class="px-4 py-3 text-start">{{ t('pos.type_col') }}</th>
+                        <th class="px-4 py-3 text-start">{{ t('pos.method_col') }}</th>
+                        <th class="px-4 py-3 text-start">{{ t('pos.reason_col') }}</th>
+                        <th class="px-4 py-3 text-end">{{ t('pos.amount_col') }}</th>
+                        <th class="px-4 py-3 text-end">{{ t('pos.drawer_after_col') }}</th>
                     </tr>
                 </thead>
                 <tbody>

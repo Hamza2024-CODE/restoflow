@@ -71,10 +71,10 @@ async function createCategory(): Promise<void> {
         catForm.en = '';
         catForm.fr = '';
         catForm.ar = '';
-        message.value = 'Category added.';
+        message.value = t('rest.catalog.cat_added');
         await load(page.value);
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Unable to create category.';
+        error.value = err?.response?.data?.message || t('rest.catalog.cat_error');
     }
 }
 
@@ -90,10 +90,10 @@ async function createProduct(): Promise<void> {
         prodForm.en = '';
         prodForm.fr = '';
         prodForm.ar = '';
-        message.value = 'Product added.';
+        message.value = t('rest.catalog.prod_added');
         await load(page.value);
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Unable to create product.';
+        error.value = err?.response?.data?.message || t('rest.catalog.prod_error');
     }
 }
 
@@ -187,7 +187,7 @@ onMounted(() => load(1));
                     <input
                         v-model="search"
                         type="text"
-                        placeholder="Search products or SKU..."
+                        :placeholder="t('rest.catalog.search_placeholder')"
                         class="rounded-xl border py-2 ps-9 pe-3 focus:border-(--ros-primary) focus:outline-none"
                         :class="darkTheme ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white'"
                         @keyup.enter="load(1)"
@@ -199,7 +199,7 @@ onMounted(() => load(1));
                     :class="darkTheme ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white'"
                     @change="load(1)"
                 >
-                    <option value="">All Categories</option>
+                    <option value="">{{ t('rest.catalog.all_categories') }}</option>
                     <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name?.[locale] || c.name?.en }}</option>
                 </select>
             </div>
@@ -209,47 +209,47 @@ onMounted(() => load(1));
         <div v-if="error" class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-xs text-red-800">{{ error }}</div>
 
         <div class="mt-6 grid gap-6 lg:grid-cols-2">
-            <form class="rounded-2xl border p-5 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="createCategory">
-                <h3 class="text-sm font-bold">New Category</h3>
+            <form class="rounded-3xl p-5 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="createCategory">
+                <h3 class="text-sm font-bold">{{ t('rest.catalog.new_category') }}</h3>
                 <div class="mt-3 grid gap-2 sm:grid-cols-3">
-                    <input v-model="catForm.en" type="text" required placeholder="Name (EN)" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                    <input v-model="catForm.fr" type="text" placeholder="Name (FR)" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                    <input v-model="catForm.ar" type="text" placeholder="الاسم (AR)" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="catForm.en" type="text" required :placeholder="t('rest.catalog.name_en')" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="catForm.fr" type="text" :placeholder="t('rest.catalog.name_fr')" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="catForm.ar" type="text" :placeholder="t('rest.catalog.name_ar')" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                 </div>
                 <button type="submit" class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-(--ros-primary) px-4 py-2 font-semibold text-white">
                     <Plus class="h-3.5 w-3.5" />
-                    <span>Add Category</span>
+                    <span>{{ t('rest.catalog.add_category') }}</span>
                 </button>
             </form>
 
-            <form class="rounded-2xl border p-5 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="createProduct">
-                <h3 class="text-sm font-bold">New Product</h3>
+            <form class="rounded-3xl p-5 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="createProduct">
+                <h3 class="text-sm font-bold">{{ t('rest.catalog.new_product') }}</h3>
                 <div class="mt-3 grid gap-2 sm:grid-cols-2">
                     <select v-model="prodForm.category_id" required class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'">
                         <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name?.[locale] || c.name?.en }}</option>
                     </select>
-                    <input v-model="prodForm.base_price_minor" type="number" required min="0" placeholder="Price (minor units)" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                    <input v-model="prodForm.en" type="text" required placeholder="Product Name (EN)" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                    <input v-model="prodForm.ar" type="text" placeholder="اسم الطبق (AR)" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="prodForm.base_price_minor" type="number" required min="0" :placeholder="t('rest.catalog.price_minor')" class="rounded-xl border border-(--ros-border) px-3 py-2 tabular-nums" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="prodForm.en" type="text" required :placeholder="t('rest.catalog.product_name_en')" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="prodForm.ar" type="text" :placeholder="t('rest.catalog.product_name_ar')" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                 </div>
                 <button type="submit" class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-(--ros-primary) px-4 py-2 font-semibold text-white">
                     <Plus class="h-3.5 w-3.5" />
-                    <span>Add Product</span>
+                    <span>{{ t('rest.catalog.add_product') }}</span>
                 </button>
             </form>
         </div>
 
         <div class="mt-6 grid gap-6 lg:grid-cols-3">
-            <div class="overflow-x-auto rounded-2xl border lg:col-span-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
+            <div class="overflow-x-auto rounded-3xl lg:col-span-2" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
                 <SkeletonLoader v-if="loading" variant="table" :count="6" :dark="darkTheme" />
                 <div v-else-if="products.length === 0" class="p-8 text-center text-xs text-(--ros-text-secondary)">{{ t('rest.empty_state') }}</div>
                 <table v-else class="min-w-full divide-y divide-(--ros-border) text-xs">
                     <thead>
                         <tr>
-                            <th class="px-4 py-3 text-start font-semibold">Product</th>
-                            <th class="px-4 py-3 text-start font-semibold">Price (minor)</th>
-                            <th class="px-4 py-3 text-start font-semibold">Availability</th>
-                            <th class="px-4 py-3 text-end font-semibold">Actions</th>
+                            <th class="px-4 py-3 text-start font-semibold">{{ t('rest.catalog.product_col') }}</th>
+                            <th class="px-4 py-3 text-start font-semibold">{{ t('rest.catalog.price_minor') }}</th>
+                            <th class="px-4 py-3 text-start font-semibold">{{ t('rest.catalog.availability_col') }}</th>
+                            <th class="px-4 py-3 text-end font-semibold">{{ t('rest.catalog.actions_col') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-(--ros-border)">
@@ -258,9 +258,9 @@ onMounted(() => load(1));
                                 <button type="button" class="text-start font-semibold text-(--ros-primary) hover:underline" @click="selectedProduct = p">
                                     {{ p.name?.[locale] || p.name?.en }}
                                 </button>
-                                <p class="text-[11px] text-(--ros-text-secondary)">{{ p.category?.name?.en }}</p>
+                                <p class="text-[11px] text-(--ros-text-secondary)">{{ p.category?.name?.[locale] || p.category?.name?.en }}</p>
                             </td>
-                            <td class="px-4 py-3 font-mono">{{ p.base_price_minor }}</td>
+                            <td class="px-4 py-3 font-mono tabular-nums">{{ p.base_price_minor }}</td>
                             <td class="px-4 py-3">
                                 <button
                                     type="button"
@@ -268,13 +268,13 @@ onMounted(() => load(1));
                                     :class="p.is_available ? 'bg-emerald-50 text-(--ros-success)' : 'bg-red-50 text-(--ros-danger)'"
                                     @click="toggleAvailability(p)"
                                 >
-                                    {{ p.is_available ? 'available' : 'unavailable' }}
+                                    {{ p.is_available ? t('common.available') : t('common.unavailable') }}
                                 </button>
                             </td>
                             <td class="px-4 py-3 text-end">
                                 <button
                                     type="button"
-                                    aria-label="Delete product"
+                                    :aria-label="t('rest.catalog.delete_product_aria')"
                                     class="rounded-lg p-1 text-(--ros-danger) hover:bg-red-50"
                                     @click="confirmDeleteTarget = { type: 'product', item: p }"
                                 >
@@ -286,69 +286,69 @@ onMounted(() => load(1));
                 </table>
 
                 <div v-if="lastPage > 1" class="flex items-center justify-end gap-2 border-t border-(--ros-border) px-4 py-3 text-xs">
-                    <button type="button" :disabled="page <= 1" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page - 1)">Prev</button>
-                    <span class="font-mono">{{ page }} / {{ lastPage }}</span>
-                    <button type="button" :disabled="page >= lastPage" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page + 1)">Next</button>
+                    <button type="button" :disabled="page <= 1" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page - 1)">{{ t('common.prev') }}</button>
+                    <span class="font-mono tabular-nums">{{ page }} / {{ lastPage }}</span>
+                    <button type="button" :disabled="page >= lastPage" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page + 1)">{{ t('common.next') }}</button>
                 </div>
             </div>
 
-            <div v-if="selectedProduct" class="space-y-4 rounded-2xl border p-5 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <h3 class="text-sm font-bold">{{ selectedProduct.name?.en }} — Options</h3>
+            <div v-if="selectedProduct" class="space-y-4 rounded-3xl p-5 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
+                <h3 class="text-sm font-bold">{{ selectedProduct.name?.[locale] || selectedProduct.name?.en }} — {{ t('rest.catalog.options_label') }}</h3>
                 <div>
-                    <p class="font-semibold">Images ({{ selectedProduct.images?.length || 0 }})</p>
+                    <p class="font-semibold">{{ t('rest.catalog.images_count', { count: selectedProduct.images?.length || 0 }) }}</p>
                     <div class="mt-2 space-y-1.5">
                         <div v-for="img in selectedProduct.images" :key="img.id" class="flex items-center justify-between rounded-lg border border-(--ros-border) px-2.5 py-1.5">
-                            <span class="truncate font-mono text-[11px]">{{ img.is_primary ? 'PRIMARY' : 'GALLERY' }}</span>
+                            <span class="truncate font-mono text-[11px]">{{ img.is_primary ? t('rest.catalog.primary_badge') : t('rest.catalog.gallery_badge') }}</span>
                             <div class="flex items-center gap-1.5">
-                                <button v-if="!img.is_primary" type="button" aria-label="Set primary image" class="text-(--ros-warning)" @click="setPrimaryImage(img.id)"><Star class="h-3.5 w-3.5" /></button>
-                                <button type="button" aria-label="Delete image" class="text-(--ros-danger)" @click="removeImage(img.id)"><Trash2 class="h-3.5 w-3.5" /></button>
+                                <button v-if="!img.is_primary" type="button" :aria-label="t('rest.catalog.primary_badge')" class="text-(--ros-warning)" @click="setPrimaryImage(img.id)"><Star class="h-3.5 w-3.5" /></button>
+                                <button type="button" :aria-label="t('common.delete')" class="text-(--ros-danger)" @click="removeImage(img.id)"><Trash2 class="h-3.5 w-3.5" /></button>
                             </div>
                         </div>
                     </div>
                     <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-(--ros-border) px-3 py-1.5 font-semibold">
                         <Upload class="h-3.5 w-3.5 text-(--ros-primary)" />
-                        <span>Upload Photo</span>
+                        <span>{{ t('rest.catalog.upload_photo') }}</span>
                         <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="uploadProductImage" />
                     </label>
                 </div>
                 <div class="border-t border-(--ros-border) pt-3">
-                    <p class="font-semibold">Variations</p>
+                    <p class="font-semibold">{{ t('rest.catalog.variations') }}</p>
                     <ul class="mt-1 space-y-1">
-                        <li v-for="v in selectedProduct.variations" :key="v.id" class="flex items-center justify-between font-mono">
-                            <span>{{ v.name?.en }} ({{ v.price_minor }})</span>
-                            <button type="button" aria-label="Delete variation" class="text-(--ros-danger)" @click="removeVariation(v.id)"><Trash2 class="h-3.5 w-3.5" /></button>
+                        <li v-for="v in selectedProduct.variations" :key="v.id" class="flex items-center justify-between font-mono tabular-nums">
+                            <span>{{ v.name?.[locale] || v.name?.en }} ({{ v.price_minor }})</span>
+                            <button type="button" :aria-label="t('common.delete')" class="text-(--ros-danger)" @click="removeVariation(v.id)"><Trash2 class="h-3.5 w-3.5" /></button>
                         </li>
                     </ul>
                     <div class="mt-2 flex gap-1.5">
-                        <input v-model="varForm.en" type="text" placeholder="Size" class="w-full rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                        <input v-model="varForm.price_minor" type="number" placeholder="Price" class="w-24 rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                        <button type="button" class="rounded-lg bg-(--ros-primary) px-2.5 py-1 font-semibold text-white" @click="addVariation">Add</button>
+                        <input v-model="varForm.en" type="text" :placeholder="t('rest.catalog.size_placeholder')" class="w-full rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                        <input v-model="varForm.price_minor" type="number" :placeholder="t('common.price')" class="w-24 rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                        <button type="button" class="rounded-lg bg-(--ros-primary) px-2.5 py-1 font-semibold text-white" @click="addVariation">{{ t('common.add') }}</button>
                     </div>
                 </div>
                 <div class="border-t border-(--ros-border) pt-3">
-                    <p class="font-semibold">Extras</p>
+                    <p class="font-semibold">{{ t('rest.catalog.extras') }}</p>
                     <ul class="mt-1 space-y-1">
-                        <li v-for="ex in selectedProduct.extras" :key="ex.id" class="flex items-center justify-between font-mono">
-                            <span>{{ ex.name?.en }} (+{{ ex.price_minor }})</span>
-                            <button type="button" aria-label="Delete extra" class="text-(--ros-danger)" @click="removeExtra(ex.id)"><Trash2 class="h-3.5 w-3.5" /></button>
+                        <li v-for="ex in selectedProduct.extras" :key="ex.id" class="flex items-center justify-between font-mono tabular-nums">
+                            <span>{{ ex.name?.[locale] || ex.name?.en }} (+{{ ex.price_minor }})</span>
+                            <button type="button" :aria-label="t('common.delete')" class="text-(--ros-danger)" @click="removeExtra(ex.id)"><Trash2 class="h-3.5 w-3.5" /></button>
                         </li>
                     </ul>
                     <div class="mt-2 flex gap-1.5">
-                        <input v-model="extraForm.en" type="text" placeholder="Add-on" class="w-full rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                        <input v-model="extraForm.price_minor" type="number" placeholder="Price" class="w-24 rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                        <button type="button" class="rounded-lg bg-(--ros-primary) px-2.5 py-1 font-semibold text-white" @click="addExtra">Add</button>
+                        <input v-model="extraForm.en" type="text" :placeholder="t('rest.catalog.addon_placeholder')" class="w-full rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                        <input v-model="extraForm.price_minor" type="number" :placeholder="t('common.price')" class="w-24 rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                        <button type="button" class="rounded-lg bg-(--ros-primary) px-2.5 py-1 font-semibold text-white" @click="addExtra">{{ t('common.add') }}</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div v-if="confirmDeleteTarget" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-            <div class="w-full max-w-sm rounded-2xl border border-(--ros-border) bg-white p-6 text-xs text-(--ros-text-primary)">
+        <div v-if="confirmDeleteTarget" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+            <div class="w-full max-w-sm rounded-3xl border p-6 text-xs" :class="darkTheme ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white text-(--ros-text-primary)'">
                 <h3 class="text-sm font-bold">{{ t('rest.confirm_delete') }}</h3>
-                <p class="mt-2 text-(--ros-text-secondary)">Delete {{ confirmDeleteTarget.item.name?.en }}?</p>
+                <p class="mt-2 text-(--ros-text-secondary)">{{ t('rest.catalog.delete_item_prompt', { name: confirmDeleteTarget.item.name?.[locale] || confirmDeleteTarget.item.name?.en || '' }) }}</p>
                 <div class="mt-5 flex justify-end gap-2">
-                    <button type="button" class="rounded-xl border border-(--ros-border) px-4 py-2 font-semibold" @click="confirmDeleteTarget = null">Cancel</button>
-                    <button type="button" class="rounded-xl bg-(--ros-danger) px-4 py-2 font-semibold text-white" @click="executeDelete">Delete</button>
+                    <button type="button" class="rounded-xl border border-(--ros-border) px-4 py-2 font-semibold" @click="confirmDeleteTarget = null">{{ t('common.cancel') }}</button>
+                    <button type="button" class="rounded-xl bg-(--ros-danger) px-4 py-2 font-semibold text-white" @click="executeDelete">{{ t('common.delete') }}</button>
                 </div>
             </div>
         </div>

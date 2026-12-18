@@ -92,7 +92,7 @@ onMounted(load);
                     class="rounded-xl border border-(--ros-border) bg-white px-3 py-2 text-sm"
                     @change="load"
                 >
-                    <option value="">{{ t('invoices.status') }}: All</option>
+                    <option value="">{{ t('invoices.status') }}: {{ t('invoices.all_filter') }}</option>
                     <option value="issued">{{ t('invoices.status_issued') }}</option>
                     <option value="partially_credited">{{ t('invoices.status_partially_credited') }}</option>
                     <option value="fully_credited">{{ t('invoices.status_fully_credited') }}</option>

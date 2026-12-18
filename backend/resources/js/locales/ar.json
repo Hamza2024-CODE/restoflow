@@ -1,7 +1,8 @@
 {
   "brand": {
     "name": "Restaurant OS",
-    "tagline": "منصة سحابية متعددة المطاعم لإدارة الأعمال"
+    "tagline": "منصة سحابية متعددة المطاعم لإدارة الأعمال",
+    "short_subtitle": "إدارة المطاعم"
   },
   "nav": {
     "home": "الرئيسية",
@@ -41,10 +42,22 @@
     "trial_days": "تجربة {days} يوما",
     "onboarding_title": "آلية الانضمام والبدء",
     "onboarding_steps": [
-      { "title": "1. إنشاء الحساب", "desc": "أدخل بيانات المطعم والمالك واختر الباقة المناسبة." },
-      { "title": "2. التحقق والتفعيل", "desc": "تراجع إدارة المنصة الطلب وتتحقق من مرجع الدفع." },
-      { "title": "3. تصميم القائمة", "desc": "خصص الألوان والخطوط والأصناف وانشر القائمة فورا." },
-      { "title": "4. تشغيل QR والمطبخ", "desc": "اطبع رموز الطاولات واستقبل الطلبات على شاشة المطبخ." }
+      {
+        "title": "1. إنشاء الحساب",
+        "desc": "أدخل بيانات المطعم والمالك واختر الباقة المناسبة."
+      },
+      {
+        "title": "2. التحقق والتفعيل",
+        "desc": "تراجع إدارة المنصة الطلب وتتحقق من مرجع الدفع."
+      },
+      {
+        "title": "3. تصميم القائمة",
+        "desc": "خصص الألوان والخطوط والأصناف وانشر القائمة فورا."
+      },
+      {
+        "title": "4. تشغيل QR والمطبخ",
+        "desc": "اطبع رموز الطاولات واستقبل الطلبات على شاشة المطبخ."
+      }
     ],
     "quotas": {
       "menus": "{count} قوائم",
@@ -59,7 +72,16 @@
       "dish_desc": "معارض صور جذابة للقوائم الرقمية وشاشات العرض.",
       "signage_title": "شاشات عرض 4K 16:9",
       "signage_desc": "لوحات قوائم أفقية وشريط مباشر للطلبات الجاهزة."
-    }
+    },
+    "hero_qr_title": "قوائم QR",
+    "hero_qr_sub": "عربي · فرنسي · إنجليزي",
+    "hero_kds_title": "المطبخ والكاشير",
+    "hero_kds_sub": "شاشات لمس و 4K",
+    "hero_web_title": "الويب والهاتف",
+    "hero_web_sub": "تطبيق قابل للتثبيت",
+    "saas_badge": "خطط الاشتراك",
+    "popular_badge": "الأكثر طلباً",
+    "pro_badge": "احترافي"
   },
   "public": {
     "features_title": "كل ما يحتاجه مطعمك في منصة واحدة",
@@ -69,14 +91,38 @@
     "about_title": "عن Restaurant OS",
     "about_subtitle": "إدارة يومية موثوقة، مساحة مستقلة لكل مطعم، وتجربة ضيافة سريعة بثلاث لغات.",
     "features_items": [
-      { "title": "مصمم القوائم المرئي", "desc": "خصص الألوان والخطوط والصور والأقسام في دقائق مع معاينة مباشرة وفورية." },
-      { "title": "الطلب عبر طاولات QR", "desc": "يمسح الزبون الرمز، يختار الوجبات والإضافات، ويتابع حالة طلبه لحظيا." },
-      { "title": "شاشة المطبخ الذكية", "desc": "تنسيق متكامل بين الصالة والطهاة مع مؤقتات التحضير وأولويات الطلبات." },
-      { "title": "الفواتير وإيصالات الكاشير", "desc": "طباعة إيصالات 58 و80 مم وفواتير A4 احترافية بالعربية والفرنسية والإنجليزية." },
-      { "title": "تعمل على الهواتف والأجهزة اللوحية", "desc": "أدر الصالة والمبيعات والمطبخ بمرونة على الهواتف وأجهزة iPad والتابلت." },
-      { "title": "شاشات التلفاز 4K في الصالة", "desc": "اعرض الأطباق المميزة والعروض اليومية وأرقام الطلبات الجاهزة على الشاشات الكبيرة." },
-      { "title": "تحليلات المبيعات والأداء", "desc": "راقب الأطباق الأكثر طلبا وساعات الذروة وملخصات الدفع بوضوح." },
-      { "title": "صلاحيات الفريق المتكاملة", "desc": "حسابات مخصصة للمالك والمدير وأمين الصندوق والنادل وطاقم المطبخ." }
+      {
+        "title": "مصمم القوائم المرئي",
+        "desc": "خصص الألوان والخطوط والصور والأقسام في دقائق مع معاينة مباشرة وفورية."
+      },
+      {
+        "title": "الطلب عبر طاولات QR",
+        "desc": "يمسح الزبون الرمز، يختار الوجبات والإضافات، ويتابع حالة طلبه لحظيا."
+      },
+      {
+        "title": "شاشة المطبخ الذكية",
+        "desc": "تنسيق متكامل بين الصالة والطهاة مع مؤقتات التحضير وأولويات الطلبات."
+      },
+      {
+        "title": "الفواتير وإيصالات الكاشير",
+        "desc": "طباعة إيصالات 58 و80 مم وفواتير A4 احترافية بالعربية والفرنسية والإنجليزية."
+      },
+      {
+        "title": "تعمل على الهواتف والأجهزة اللوحية",
+        "desc": "أدر الصالة والمبيعات والمطبخ بمرونة على الهواتف وأجهزة iPad والتابلت."
+      },
+      {
+        "title": "شاشات التلفاز 4K في الصالة",
+        "desc": "اعرض الأطباق المميزة والعروض اليومية وأرقام الطلبات الجاهزة على الشاشات الكبيرة."
+      },
+      {
+        "title": "تحليلات المبيعات والأداء",
+        "desc": "راقب الأطباق الأكثر طلبا وساعات الذروة وملخصات الدفع بوضوح."
+      },
+      {
+        "title": "صلاحيات الفريق المتكاملة",
+        "desc": "حسابات مخصصة للمالك والمدير وأمين الصندوق والنادل وطاقم المطبخ."
+      }
     ],
     "about_pillars": {
       "workspace_title": "مساحة مستقلة لكل مطعم",
@@ -96,7 +142,25 @@
     "select_restaurant": "المطعم التجريبي",
     "prep_time": "{min} دقيقة",
     "variations": "الأحجام",
-    "extras": "الإضافات"
+    "extras": "الإضافات",
+    "viewport_mobile": "هاتف 390px",
+    "viewport_tablet": "جهاز لوحي 768px",
+    "viewport_full": "شاشة كاملة",
+    "close_preview": "إغلاق المعاينة",
+    "dev_mfa_badge": "محمي بالتحقق الثنائي",
+    "dev_step_1": "1. بيانات مسؤول المنصة",
+    "dev_step_2": "2. رمز التحقق الثنائي",
+    "dev_recovery_title": "رموز الاسترداد الاحتياطية (احفظها الآن):",
+    "dev_footer_note": "بوابة إدارة محمية · التحقق الثنائي إلزامي",
+    "tenant_portal_badge": "بوابة RestoFlow",
+    "tenant_feat_1": "استوديو القوائم وطاولات QR",
+    "tenant_feat_2": "الكاشير وشاشة المطبخ والفواتير",
+    "privacy_p1": "يعالج نظام Restaurant OS بيانات ملاك المطاعم والموظفين وطلبات الزبائن ضمن حدود معزولة تماما لكل مطعم.",
+    "privacy_p2": "تجمع طلبات رمز الاستجابة السريعة فقط بيانات التواصل اللازمة لتنفيذ الطلب وتتبعه، وتُحفظ عناوين IP الخاصة بمسح الرموز بصيغة مشفرة غير قابلة للاسترجاع.",
+    "privacy_p3": "لا يتم تخزين أي بيانات أو أرقام بطاقات بنكية داخل قواعد بيانات Restaurant OS إطلاقاً.",
+    "terms_p1": "يتحمل كل مطعم المسؤولية الكاملة عن دقة قائمته المنشورة وأسعاره ومكوناته ومعرفاته الجبائية والتجارية.",
+    "terms_p2": "يخضع استخدام المنصة لحالة الاشتراك النشط والالتزام بضوابط الأمان، وأي محاولة اختراق أو وصول غير مصرح به لبيانات مطاعم أخرى يؤدي إلى التعليق الفوري.",
+    "terms_p3": "تبقى الفواتير الصادرة سجلات تاريخية غير قابلة للتعديل التزاماً بالضوابط المحاسبية."
   },
   "auth": {
     "tenant_title": "تسجيل دخول بوابة المطعم",
@@ -131,7 +195,10 @@
     "role": "الدور المعين",
     "status": "الحالة",
     "permissions": "الصلاحيات الممنوحة",
-    "platform_metrics": "مؤشرات صحة المنصة"
+    "platform_metrics": "مؤشرات صحة المنصة",
+    "quick_modules": "جميع أقسام ووحدات المنصة",
+    "quick_modules_desc": "وصول مباشر وفوري لجميع أدوات الطلبات، المطبخ، الكاشير، القوائم، QR، والفواتير.",
+    "quota_overview": "استهلاك حدود الباقة"
   },
   "dev": {
     "nav": {
@@ -163,6 +230,101 @@
       "save": "حفظ التغييرات",
       "refresh": "تحديث",
       "reply": "إرسال الرد"
+    },
+    "overview": {
+      "governance_badge": "مركز إدارة المنصة والتحكم",
+      "php_runtime": "إصدار PHP",
+      "laravel_core": "نواة النظام",
+      "database_engine": "محرك قاعدة البيانات",
+      "total_audit_entries": "إجمالي سجلات التدقيق",
+      "recent_restaurants": "أحدث المطاعم المسجلة",
+      "recent_audit_activity": "أحدث نشاطات التدقيق",
+      "quick_governance": "أقسام إدارة المطور",
+      "quick_governance_subtitle": "انتقل مباشرة إلى مراجعة المطاعم، الاشتراكات، تأكيد التحويلات، الحسابات، والأمان."
+    },
+    "restaurants_view": {
+      "search_placeholder": "ابحث بالاسم أو المدينة...",
+      "all_statuses": "جميع الحالات",
+      "pending_approval": "بانتظار الموافقة",
+      "active": "نشط",
+      "suspended": "معلّق",
+      "rejected": "مرفوض",
+      "col_restaurant": "المطعم",
+      "col_contact": "التواصل",
+      "col_plan": "الباقة",
+      "col_status": "الحالة",
+      "col_actions": "الإجراءات",
+      "reject_title": "رفض طلب التسجيل",
+      "suspend_title": "تعليق حساب المطعم",
+      "reason_placeholder": "أدخل سببا واضحا للتوثيق (5 أحرف على الأقل)...",
+      "approved_msg": "تمت الموافقة على المطعم وتفعيله.",
+      "reactivated_msg": "تمت إعادة تفعيل المطعم.",
+      "rejected_msg": "تم رفض طلب المطعم.",
+      "suspended_msg": "تم تعليق حساب المطعم."
+    },
+    "subscriptions_view": {
+      "select_restaurant": "اختر المطعم...",
+      "select_plan": "اختر الباقة...",
+      "cycle_trial": "تجريبي",
+      "cycle_monthly": "شهري",
+      "cycle_yearly": "سنوي",
+      "assign_plan": "تعيين الباقة",
+      "col_restaurant": "المطعم",
+      "col_plan": "الباقة",
+      "col_cycle": "الدورة",
+      "col_status": "الحالة",
+      "col_ends_at": "تاريخ الانتهاء",
+      "quotas_heading": "حدود الباقات والأسعار (بالوحدة الفرعية)",
+      "monthly_minor": "الاشتراك الشهري (وحدة فرعية)",
+      "max_products": "الحد الأقصى للمنتجات",
+      "assigned_msg": "تم تعيين الاشتراك بنجاح.",
+      "plan_updated_msg": "تم تحديث الباقة {code}."
+    },
+    "payments_view": {
+      "col_restaurant": "المطعم",
+      "col_plan": "الباقة",
+      "col_reference": "المرجع",
+      "col_amount": "المبلغ",
+      "col_status": "الحالة",
+      "col_action": "الإجراء",
+      "verified_msg": "تم تأكيد الدفع وتفعيل الاشتراك.",
+      "rejected_msg": "تم رفض طلب الدفع."
+    },
+    "users_view": {
+      "all_scopes": "جميع الحسابات",
+      "platform_devs": "مطورو المنصة",
+      "restaurant_members": "أعضاء المطاعم",
+      "col_user": "المستخدم",
+      "col_scope": "النطاق",
+      "col_mfa": "التحقق الثنائي",
+      "col_status": "الحالة",
+      "col_action": "الإجراء"
+    },
+    "audit_view": {
+      "tab_audit": "سجل العمليات",
+      "tab_security": "الأحداث الأمنية",
+      "tab_logins": "محاولات الدخول",
+      "col_action": "العملية",
+      "col_actor": "المنفذ",
+      "col_restaurant": "المطعم",
+      "col_ip": "عنوان IP",
+      "col_event": "الحدث",
+      "col_severity": "الخطورة",
+      "col_path": "المسار",
+      "col_email": "البريد الإلكتروني",
+      "col_context": "السياق",
+      "col_result": "النتيجة",
+      "col_reason": "السبب"
+    },
+    "support_view": {
+      "tickets_heading": "تذاكر دعم المطاعم",
+      "inquiries_heading": "رسائل التواصل العامة",
+      "reply_placeholder": "اكتب الرد هنا...",
+      "mark_resolved": "تحديد كمكتمل"
+    },
+    "settings_view": {
+      "group_label": "المجموعة",
+      "saved_msg": "تم حفظ {key}"
     }
   },
   "rest": {
@@ -191,7 +353,168 @@
     "theme_dark": "داكن",
     "opening_hours": "ساعات العمل",
     "empty_state": "لا توجد سجلات مطابقة للبحث.",
-    "confirm_delete": "تأكيد الحذف"
+    "confirm_delete": "تأكيد الحذف",
+    "dashboard_kpis": {
+      "products": "المنتجات",
+      "available_suffix": "{count} متاح حاليا",
+      "categories": "الفئات",
+      "menus_used": "القوائم: {used} / {max}",
+      "staff_members": "أفراد الطاقم",
+      "active_discounts": "العروض النشطة: {count}",
+      "today_orders": "طلبات اليوم",
+      "subscription_quotas": "الاشتراك وحدود الباقة",
+      "active_plan": "الباقة النشطة",
+      "subscription_status": "حالة الاشتراك",
+      "tables_used": "الطاولات المستخدمة",
+      "manage_billing": "إدارة الدفع والدعم",
+      "quick_shortcuts": "اختصارات سريعة",
+      "menus_quota": "القوائم الرقمية",
+      "categories_quota": "الفئات",
+      "products_quota": "المنتجات",
+      "tables_quota": "الطاولات",
+      "staff_quota": "الموظفون"
+    },
+    "catalog": {
+      "search_placeholder": "ابحث باسم المنتج أو الرمز...",
+      "all_categories": "جميع الفئات",
+      "new_category": "فئة جديدة",
+      "add_category": "إضافة فئة",
+      "new_product": "منتج جديد",
+      "add_product": "إضافة منتج",
+      "name_en": "الاسم (EN)",
+      "name_fr": "الاسم (FR)",
+      "name_ar": "الاسم (AR)",
+      "product_name_en": "اسم المنتج (EN)",
+      "product_name_ar": "اسم الطبق (AR)",
+      "price_minor": "السعر (وحدة فرعية)",
+      "product_col": "المنتج",
+      "availability_col": "التوفر",
+      "actions_col": "الإجراءات",
+      "options_label": "الخيارات",
+      "images_count": "الصور ({count})",
+      "primary_badge": "رئيسية",
+      "gallery_badge": "معرض",
+      "upload_photo": "رفع صورة",
+      "variations": "الأحجام والخيارات",
+      "size_placeholder": "الحجم",
+      "extras": "الإضافات",
+      "addon_placeholder": "إضافة",
+      "delete_item_prompt": "هل تريد حذف {name}؟",
+      "cat_added": "تمت إضافة الفئة.",
+      "cat_error": "تعذر إنشاء الفئة.",
+      "prod_added": "تمت إضافة المنتج.",
+      "prod_error": "تعذر إنشاء المنتج.",
+      "delete_product_aria": "حذف المنتج"
+    },
+    "staff": {
+      "full_name": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "temp_password": "كلمة مرور مؤقتة (8+ أحرف)",
+      "add_staff": "إضافة موظف",
+      "member_col": "الموظف",
+      "role_col": "الدور",
+      "status_col": "الحالة",
+      "action_col": "الإجراء",
+      "suspend": "تعليق",
+      "activate": "تفعيل",
+      "permissions_matrix": "مصفوفة صلاحيات الأدوار",
+      "suspend_title": "تعليق حساب {name}؟",
+      "suspend_desc": "سيتم إبطال جميع جلسات الدخول النشطة لهذا الموظف فورا.",
+      "confirm_suspend": "تأكيد التعليق",
+      "added_msg": "تمت إضافة الموظف بنجاح.",
+      "add_error": "تعذر إضافة الموظف.",
+      "role_updated": "تم تحديث دور {name}.",
+      "role_error": "تعذر تغيير الدور.",
+      "status_error": "تعذر تحديث حالة الموظف."
+    },
+    "discounts": {
+      "coupon_placeholder": "كود الخصم (اختياري)",
+      "offer_name": "اسم العرض",
+      "pct_option": "نسبة مئوية (bps، 1000=10%)",
+      "fixed_option": "مبلغ ثابت (وحدة فرعية)",
+      "code_name_col": "الكود / العرض",
+      "type_col": "النوع",
+      "value_col": "القيمة",
+      "actions_col": "الإجراءات",
+      "auto_label": "تلقائي",
+      "delete_prompt": "هل تريد حذف الخصم {name}؟"
+    },
+    "profile": {
+      "restaurant_name": "اسم المطعم",
+      "legal_name": "الاسم التجاري / القانوني",
+      "contact_email": "بريد التواصل",
+      "phone": "رقم الهاتف",
+      "address": "العنوان",
+      "city": "المدينة",
+      "commercial_register": "السجل التجاري (RC)",
+      "tax_id": "الرقم الجبائي (NIF)",
+      "currency_iso": "العملة (ISO)",
+      "default_lang": "اللغة الافتراضية",
+      "lang_en": "الإنجليزية",
+      "lang_fr": "الفرنسية",
+      "lang_ar": "العربية",
+      "brand_descriptions": "وصف العلامة التجارية باللغات الثلاث",
+      "name_loc": "الاسم ({loc})",
+      "tagline_loc": "الوصف المختصر ({loc})",
+      "closed": "مغلق",
+      "logo_cover_title": "الشعار وصورة الغلاف",
+      "logo_label": "الشعار",
+      "upload_logo": "رفع الشعار (PNG/JPG/WebP)",
+      "cover_label": "صورة الغلاف",
+      "upload_cover": "رفع الغلاف",
+      "saved_msg": "تم حفظ ملف المطعم وساعات العمل.",
+      "save_error": "تعذر تحديث الملف.",
+      "uploaded_msg": "تم رفع الصورة بنجاح.",
+      "upload_error": "فشل رفع الصورة.",
+      "days": {
+        "monday": "الإثنين",
+        "tuesday": "الثلاثاء",
+        "wednesday": "الأربعاء",
+        "thursday": "الخميس",
+        "friday": "الجمعة",
+        "saturday": "السبت",
+        "sunday": "الأحد"
+      }
+    },
+    "settings": {
+      "tax_rate_bps": "نسبة الضريبة (نقاط أساس، 1900 = 19%)",
+      "order_prefix": "بادئة رقم الطلب",
+      "paper_width": "عرض الورق الحراري (مم)",
+      "kds_refresh_sec": "تحديث شاشة المطبخ (ثوانٍ)",
+      "allow_dine_in": "السماح بطلبات الصالة",
+      "allow_takeaway": "السماح بطلبات السفري",
+      "allow_pickup": "السماح بالاستلام المباشر",
+      "kds_sound": "تفعيل التنبيه الصوتي للمطبخ",
+      "cash_enabled": "تفعيل الدفع نقداً",
+      "tax_inclusive": "الأسعار شاملة للضريبة",
+      "saved_msg": "تم حفظ الإعدادات.",
+      "save_error": "تعذر حفظ الإعدادات."
+    },
+    "billing_support": {
+      "manual_payment_title": "إرسال إثبات دفع اشتراك يدوي",
+      "ccp_baridimob": "بريد الجزائر CCP / بريدي موب",
+      "bank_transfer": "تحويل بنكي",
+      "cash": "نقداً",
+      "reference_placeholder": "الرقم المرجعي للتحويل",
+      "submit_payment_proof": "إرسال إثبات الدفع",
+      "payment_history": "سجل المدفوعات",
+      "open_ticket_title": "فتح تذكرة دعم فني",
+      "subject_placeholder": "الموضوع",
+      "describe_request": "اشرح طلبك هنا...",
+      "submit_ticket": "إرسال التذكرة",
+      "payment_submitted": "تم إرسال مرجع الدفع للمراجعة.",
+      "payment_error": "تعذر إرسال الدفع.",
+      "ticket_submitted": "تم إرسال تذكرة الدعم بنجاح.",
+      "ticket_error": "تعذر فتح تذكرة الدعم."
+    },
+    "audit": {
+      "filter_placeholder": "تصفية حسب العملية...",
+      "refresh_aria": "تحديث السجلات",
+      "action_col": "العملية",
+      "actor_col": "المنفذ",
+      "ip_col": "عنوان IP",
+      "timestamp_col": "التاريخ والوقت"
+    }
   },
   "studio": {
     "title": "استوديو القوائم",
@@ -624,7 +947,20 @@
     "refund_pending": "بانتظار الاعتماد",
     "refund_completed": "مكتمل",
     "collect_balance": "تحصيل المتبقي",
-    "item_notes": "ملاحظة الصنف"
+    "item_notes": "ملاحظة الصنف",
+    "cashier_label": "أمين الصندوق",
+    "customer_label": "الزبون",
+    "breakdown": "تفصيل الدفع",
+    "type_col": "النوع",
+    "method_col": "الطريقة",
+    "reason_col": "السبب",
+    "amount_col": "المبلغ",
+    "drawer_after_col": "الرصيد بعد العملية",
+    "shift_history": "سجل المناوبات",
+    "register_col": "الصندوق",
+    "refund_num": "مرتجع #",
+    "no_held_carts": "لا توجد سلال معلقة.",
+    "minor_suffix": "فرعي"
   },
   "invoices": {
     "title": "فواتير الزبائن",
@@ -674,7 +1010,18 @@
     "original_invoice": "الفاتورة الأصلية",
     "pending_approval": "بانتظار الاعتماد",
     "empty": "لم يتم إصدار أي فواتير زبائن بعد.",
-    "search_placeholder": "ابحث برقم الفاتورة..."
+    "search_placeholder": "ابحث برقم الفاتورة...",
+    "item_col": "الصنف",
+    "qty_col": "الكمية",
+    "format_label": "التنسيق",
+    "customer_tax_id": "الرقم الجبائي للعميل (اختياري)",
+    "customer_address": "عنوان العميل (اختياري)",
+    "all_filter": "الكل",
+    "max_qty": "الحد الأقصى {qty}",
+    "order_required": "يرجى إدخال رقم أو معرف الطلب.",
+    "issue_failed": "تعذر إصدار الفاتورة.",
+    "load_failed": "تعذر تحميل الفاتورة الأصلية.",
+    "credit_failed": "تعذر إصدار إشعار الدائن."
   },
   "billing": {
     "title": "الاشتراك وفوترة المنصة",
@@ -730,9 +1077,18 @@
     "connect_title": "روابط التواصل الرسمية",
     "connect_subtitle": "البريد الإلكتروني المباشر، LinkedIn، معرض المشاريع على GitHub، والموقع الرسمي.",
     "highlights": [
-      { "value": "AR · FR · EN", "label": "دعم كامل للعربية واللغات" },
-      { "value": "QR · POS · KDS", "label": "منظومة تشغيل متكاملة" },
-      { "value": "Algeria · 2026", "label": "تصميم وتطوير مستمر" }
+      {
+        "value": "AR · FR · EN",
+        "label": "دعم كامل للعربية واللغات"
+      },
+      {
+        "value": "QR · POS · KDS",
+        "label": "منظومة تشغيل متكاملة"
+      },
+      {
+        "value": "Algeria · 2026",
+        "label": "تصميم وتطوير مستمر"
+      }
     ]
   },
   "downloads": {
@@ -757,7 +1113,16 @@
     "launch_tv": "تشغيل وضع التلفاز",
     "rotate_token": "تجديد رمز العرض",
     "promo_placeholder": "عنوان العرض الترويجي...",
-    "add_slide": "إضافة شريحة"
+    "add_slide": "إضافة شريحة",
+    "res_fhd": "دقة Full HD 1920x1080",
+    "res_qhd": "دقة QHD 2560x1440",
+    "res_4k": "دقة 4K UHD 3840x2160",
+    "theme_dark_bistro": "داكن عالي التباين للتلفاز",
+    "theme_warm": "تحريري دافئ",
+    "theme_clean": "نهاري فاتح",
+    "theme_kds": "عرض طابور المطبخ",
+    "scan_qr_order": "امسح رمز QR للطلب",
+    "live_orders": "الطلبات المباشرة:"
   },
   "analytics": {
     "title": "التحليلات المتقدمة والتقارير",
@@ -782,5 +1147,49 @@
     "col_portal": "الحساب والتطبيقات",
     "col_legal": "المطور والقانونية",
     "rights": "© 2026 Restaurant OS — RestoFlow. جميع الحقوق محفوظة."
+  },
+  "common": {
+    "fullscreen_enter": "ملء الشاشة",
+    "fullscreen_exit": "إنهاء ملء الشاشة",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "add": "إضافة",
+    "create": "إنشاء",
+    "prev": "السابق",
+    "next": "التالي",
+    "close": "إغلاق",
+    "enabled": "مفعّل",
+    "off": "معطّل",
+    "active": "نشط",
+    "paused": "متوقف مؤقتاً",
+    "available": "متوفر",
+    "unavailable": "غير متوفر",
+    "success": "ناجح",
+    "failed": "فاشل",
+    "optional": "اختياري",
+    "site": "الموقع",
+    "price": "السعر",
+    "status": "الحالة",
+    "action": "الإجراء",
+    "actions": "الإجراءات",
+    "group": "المجموعة"
+  },
+  "sidebar": {
+    "developer_label": "مطور المنصة",
+    "expand": "توسيع القائمة الجانبية",
+    "collapse": "طي القائمة الجانبية",
+    "navigation_label": "التنقل الجانبي",
+    "group_operations": "الطلبات والكاشير والمطبخ",
+    "group_menu_dining": "القوائم والطاولات و TV",
+    "group_finance": "المالية والتقارير",
+    "group_workspace": "الفريق والإعدادات",
+    "pos_registers": "صناديق النقد",
+    "pos_history": "سجل مبيعات الكاشير",
+    "pos_refunds": "مرتجعات نقطة البيع",
+    "invoice_issue": "إصدار فاتورة",
+    "billing_history": "سجل فواتير الاشتراك",
+    "restaurant_command": "بوابة المطعم",
+    "developer_command": "إدارة المنصة"
   }
 }

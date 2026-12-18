@@ -466,7 +466,7 @@ onMounted(async () => {
                 </div>
 
                 <div class="mt-3 space-y-2">
-                    <p v-if="!heldCarts.length" class="py-6 text-center text-xs opacity-65">No held carts.</p>
+                    <p v-if="!heldCarts.length" class="py-6 text-center text-xs opacity-65">{{ t('pos.no_held_carts') }}</p>
                     <button
                         v-for="hc in heldCarts"
                         :key="hc.uuid"

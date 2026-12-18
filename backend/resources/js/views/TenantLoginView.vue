@@ -89,7 +89,7 @@ onUnmounted(() => loginCtx?.revert());
                 </RouterLink>
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-400/35 bg-teal-500/15 px-3.5 py-1.5 text-xs font-semibold text-teal-300">
                     <Sparkles class="h-3.5 w-3.5" />
-                    RestoFlow Portal
+                    {{ t('public.tenant_portal_badge') }}
                 </span>
             </div>
 
@@ -103,11 +103,11 @@ onUnmounted(() => loginCtx?.revert());
                 <div class="grid gap-3 pt-2 sm:grid-cols-2">
                     <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
                         <CheckCircle2 class="h-5 w-5 shrink-0 text-emerald-400" />
-                        <span class="text-xs font-medium text-slate-200">Menu Studio & QR Tables</span>
+                        <span class="text-xs font-medium text-slate-200">{{ t('public.tenant_feat_1') }}</span>
                     </div>
                     <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
                         <ShieldCheck class="h-5 w-5 shrink-0 text-sky-400" />
-                        <span class="text-xs font-medium text-slate-200">POS, KDS & Invoices</span>
+                        <span class="text-xs font-medium text-slate-200">{{ t('public.tenant_feat_2') }}</span>
                     </div>
                 </div>
             </div>

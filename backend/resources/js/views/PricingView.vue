@@ -85,7 +85,7 @@ onMounted(async () => {
                                 class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-(--ros-primary)"
                             >
                                 <Sparkles class="h-3 w-3" />
-                                Pro
+                                {{ t('home.pro_badge') }}
                             </span>
                         </div>
                         <p class="mt-2 text-xs text-(--ros-text-secondary)">{{ pickLocalized(plan.description) }}</p>

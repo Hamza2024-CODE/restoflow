@@ -1,93 +1,272 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { Layers, Percent, ShoppingBag, Users, Utensils } from 'lucide-vue-next';
+import {
+    Armchair,
+    ArrowUpRight,
+    BarChart3,
+    Building2,
+    Calculator,
+    ChefHat,
+    ClipboardList,
+    CreditCard,
+    FilePlus2,
+    FileText,
+    History,
+    Layers,
+    Percent,
+    QrCode,
+    Receipt,
+    RotateCcw,
+    ShoppingBag,
+    SlidersHorizontal,
+    Tv,
+    Users,
+    Utensils,
+    Vault,
+} from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
+import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
 
 const { t } = useI18n();
+const loading = ref(true);
 const data = ref<Record<string, any> | null>(null);
 
+function quotaPercent(used: number, limit: number): number {
+    if (!limit || limit <= 0) return 0;
+    return Math.min(100, Math.round((used / limit) * 100));
+}
+
+const quotaBars = computed(() => {
+    if (!data.value) return [];
+    const k = data.value.kpis;
+    const lim = data.value.quotas?.limits || {};
+    return [
+        { key: 'menus', labelKey: 'rest.dashboard_kpis.menus_quota', used: Number(k.menus || 0), limit: Number(lim.max_menus || 0) },
+        { key: 'categories', labelKey: 'rest.dashboard_kpis.categories_quota', used: Number(k.categories || 0), limit: Number(lim.max_categories || 0) },
+        { key: 'products', labelKey: 'rest.dashboard_kpis.products_quota', used: Number(k.products || 0), limit: Number(lim.max_products || 0) },
+        { key: 'tables', labelKey: 'rest.dashboard_kpis.tables_quota', used: Number(k.tables || 0), limit: Number(lim.max_tables || 0) },
+        { key: 'staff', labelKey: 'rest.dashboard_kpis.staff_quota', used: Number(k.staff || 0), limit: Number(lim.max_staff || 0) },
+    ];
+});
+
+const moduleCards = computed(() => {
+    const k = data.value?.kpis;
+    return [
+        { to: '/app/orders', icon: ClipboardList, labelKey: 'rest.nav.orders', stat: k?.orders_today, accent: 'bg-blue-500/15 text-(--ros-primary)' },
+        { to: '/restaurant/pos', icon: Calculator, labelKey: 'rest.nav.pos', stat: null, accent: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+        { to: '/restaurant/pos/registers', icon: Vault, labelKey: 'sidebar.pos_registers', stat: null, accent: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' },
+        { to: '/restaurant/pos/orders', icon: History, labelKey: 'sidebar.pos_history', stat: null, accent: 'bg-slate-500/15 text-slate-700 dark:text-slate-300' },
+        { to: '/restaurant/pos/refunds', icon: RotateCcw, labelKey: 'sidebar.pos_refunds', stat: null, accent: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' },
+        { to: '/restaurant/kitchen', icon: ChefHat, labelKey: 'rest.nav.kitchen', stat: null, accent: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' },
+        { to: '/app/menus', icon: Layers, labelKey: 'rest.nav.menus', stat: k?.menus, accent: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400' },
+        { to: '/app/catalog', icon: Utensils, labelKey: 'rest.nav.catalog', stat: k?.products, accent: 'bg-teal-500/15 text-teal-600 dark:text-teal-400' },
+        { to: '/app/tables', icon: Armchair, labelKey: 'rest.nav.tables', stat: k?.tables, accent: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' },
+        { to: '/app/qr-codes', icon: QrCode, labelKey: 'rest.nav.qr_codes', stat: null, accent: 'bg-blue-500/15 text-(--ros-primary)' },
+        { to: '/restaurant/signage', icon: Tv, labelKey: 'rest.nav.signage', stat: null, accent: 'bg-purple-500/15 text-purple-600 dark:text-purple-400' },
+        { to: '/restaurant/invoices', icon: Receipt, labelKey: 'rest.nav.invoices', stat: null, accent: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+        { to: '/restaurant/invoices/issue', icon: FilePlus2, labelKey: 'sidebar.invoice_issue', stat: null, accent: 'bg-teal-500/15 text-teal-600 dark:text-teal-400' },
+        { to: '/app/analytics', icon: BarChart3, labelKey: 'rest.nav.analytics', stat: null, accent: 'bg-blue-500/15 text-(--ros-primary)' },
+        { to: '/app/discounts', icon: Percent, labelKey: 'rest.nav.discounts', stat: k?.active_discounts, accent: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' },
+        { to: '/app/staff', icon: Users, labelKey: 'rest.nav.staff', stat: k?.staff, accent: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400' },
+        { to: '/app/profile', icon: Building2, labelKey: 'rest.nav.profile', stat: null, accent: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400' },
+        { to: '/app/settings', icon: SlidersHorizontal, labelKey: 'rest.nav.settings', stat: null, accent: 'bg-slate-500/15 text-slate-700 dark:text-slate-300' },
+        { to: '/restaurant/billing', icon: CreditCard, labelKey: 'rest.nav.subscription_plans', stat: null, accent: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+        { to: '/app/billing', icon: CreditCard, labelKey: 'rest.nav.billing', stat: null, accent: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' },
+        { to: '/app/audit-logs', icon: FileText, labelKey: 'rest.nav.audit', stat: null, accent: 'bg-slate-500/15 text-slate-700 dark:text-slate-300' },
+    ];
+});
+
 onMounted(async () => {
-    const res = await api.get('/restaurant/dashboard');
-    data.value = res.data;
+    loading.value = true;
+    try {
+        const res = await api.get('/restaurant/dashboard');
+        data.value = res.data;
+    } finally {
+        loading.value = false;
+    }
 });
 </script>
 
 <template>
     <RestaurantLayout v-slot="{ darkTheme }">
-        <h2 class="text-xl font-bold">{{ t('rest.nav.dashboard') }}</h2>
-
-        <div v-if="data" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-2xl border p-5" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <div class="flex items-center justify-between text-xs text-(--ros-text-secondary)">
-                    <span>Products</span>
-                    <Utensils class="h-4 w-4 text-(--ros-primary)" />
-                </div>
-                <p class="mt-2 text-2xl font-bold">{{ data.kpis.products }} <span class="text-xs font-normal text-(--ros-text-secondary)">/ {{ data.quotas.limits.max_products }}</span></p>
-                <p class="mt-1 text-[11px] text-(--ros-success)">{{ data.kpis.available_products }} available</p>
+        <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl font-extrabold tracking-tight">{{ t('rest.nav.dashboard') }}</h2>
             </div>
 
-            <div class="rounded-2xl border p-5" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <div class="flex items-center justify-between text-xs text-(--ros-text-secondary)">
-                    <span>Categories</span>
-                    <Layers class="h-4 w-4 text-(--ros-info)" />
-                </div>
-                <p class="mt-2 text-2xl font-bold">{{ data.kpis.categories }}</p>
-                <p class="mt-1 text-[11px] text-(--ros-text-secondary)">Menus: {{ data.kpis.menus }} / {{ data.quotas.limits.max_menus }}</p>
-            </div>
+            <SkeletonLoader v-if="loading" variant="kpis" :count="4" :dark="darkTheme" />
 
-            <div class="rounded-2xl border p-5" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <div class="flex items-center justify-between text-xs text-(--ros-text-secondary)">
-                    <span>Staff Members</span>
-                    <Users class="h-4 w-4 text-(--ros-warning)" />
-                </div>
-                <p class="mt-2 text-2xl font-bold">{{ data.kpis.staff }} <span class="text-xs font-normal text-(--ros-text-secondary)">/ {{ data.quotas.limits.max_staff }}</span></p>
-                <p class="mt-1 text-[11px] text-(--ros-text-secondary)">Active discounts: {{ data.kpis.active_discounts }}</p>
-            </div>
-
-            <div class="rounded-2xl border p-5" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <div class="flex items-center justify-between text-xs text-(--ros-text-secondary)">
-                    <span>Today Orders</span>
-                    <ShoppingBag class="h-4 w-4 text-(--ros-success)" />
-                </div>
-                <p class="mt-2 text-2xl font-bold">{{ data.kpis.orders_today }}</p>
-                <p class="mt-1 font-mono text-xs text-(--ros-success)">{{ data.kpis.revenue_today_formatted }}</p>
-            </div>
-        </div>
-
-        <div v-if="data" class="mt-6 grid gap-6 lg:grid-cols-2">
-            <div class="rounded-2xl border p-6" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <h3 class="text-sm font-bold">Subscription & Quotas</h3>
-                <div class="mt-4 space-y-2 text-xs">
-                    <div class="flex justify-between">
-                        <span class="text-(--ros-text-secondary)">Active Plan</span>
-                        <span class="font-mono font-bold text-(--ros-primary)">{{ data.subscription?.plan?.code || 'free_trial' }}</span>
+            <template v-else-if="data">
+                <!-- Primary Real KPIs -->
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div
+                        class="rounded-3xl p-5 transition hover:-translate-y-0.5"
+                        :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                    >
+                        <div class="flex items-center justify-between text-xs font-semibold text-(--ros-text-secondary)">
+                            <span>{{ t('rest.dashboard_kpis.products') }}</span>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-blue-500/15 text-(--ros-primary)">
+                                <Utensils class="h-4 w-4" />
+                            </span>
+                        </div>
+                        <p class="mt-3 text-2xl font-extrabold tabular-nums">
+                            {{ data.kpis.products }}
+                            <span class="text-xs font-normal text-(--ros-text-secondary)">/ {{ data.quotas.limits.max_products }}</span>
+                        </p>
+                        <p class="mt-1 text-xs font-medium text-(--ros-success)">
+                            {{ t('rest.dashboard_kpis.available_suffix', { count: data.kpis.available_products }) }}
+                        </p>
                     </div>
-                    <div class="flex justify-between">
-                        <span class="text-(--ros-text-secondary)">Subscription Status</span>
-                        <span class="font-mono font-semibold">{{ data.subscription?.status || 'pending' }}</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-(--ros-text-secondary)">Tables Used</span>
-                        <span class="font-mono">{{ data.kpis.tables }} / {{ data.quotas.limits.max_tables }}</span>
-                    </div>
-                </div>
-                <RouterLink to="/app/billing" class="mt-4 inline-block rounded-xl bg-(--ros-primary) px-4 py-2 text-xs font-semibold text-white">
-                    Manage Billing & Support
-                </RouterLink>
-            </div>
 
-            <div class="rounded-2xl border p-6" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <h3 class="text-sm font-bold">Quick Shortcuts</h3>
-                <div class="mt-4 grid grid-cols-2 gap-3 text-xs font-semibold">
-                    <RouterLink to="/app/catalog" class="rounded-xl border border-(--ros-border) p-3 text-center hover:border-(--ros-primary)">Manage Catalog</RouterLink>
-                    <RouterLink to="/app/staff" class="rounded-xl border border-(--ros-border) p-3 text-center hover:border-(--ros-primary)">Manage Staff</RouterLink>
-                    <RouterLink to="/app/discounts" class="rounded-xl border border-(--ros-border) p-3 text-center hover:border-(--ros-primary)">Coupons & Offers</RouterLink>
-                    <RouterLink to="/app/profile" class="rounded-xl border border-(--ros-border) p-3 text-center hover:border-(--ros-primary)">Brand & Hours</RouterLink>
+                    <div
+                        class="rounded-3xl p-5 transition hover:-translate-y-0.5"
+                        :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                    >
+                        <div class="flex items-center justify-between text-xs font-semibold text-(--ros-text-secondary)">
+                            <span>{{ t('rest.dashboard_kpis.categories') }}</span>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-cyan-500/15 text-(--ros-info)">
+                                <Layers class="h-4 w-4" />
+                            </span>
+                        </div>
+                        <p class="mt-3 text-2xl font-extrabold tabular-nums">{{ data.kpis.categories }}</p>
+                        <p class="mt-1 text-xs text-(--ros-text-secondary)">
+                            {{ t('rest.dashboard_kpis.menus_used', { used: data.kpis.menus, max: data.quotas.limits.max_menus }) }}
+                        </p>
+                    </div>
+
+                    <div
+                        class="rounded-3xl p-5 transition hover:-translate-y-0.5"
+                        :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                    >
+                        <div class="flex items-center justify-between text-xs font-semibold text-(--ros-text-secondary)">
+                            <span>{{ t('rest.dashboard_kpis.staff_members') }}</span>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-500/15 text-(--ros-warning)">
+                                <Users class="h-4 w-4" />
+                            </span>
+                        </div>
+                        <p class="mt-3 text-2xl font-extrabold tabular-nums">
+                            {{ data.kpis.staff }}
+                            <span class="text-xs font-normal text-(--ros-text-secondary)">/ {{ data.quotas.limits.max_staff }}</span>
+                        </p>
+                        <p class="mt-1 text-xs text-(--ros-text-secondary)">
+                            {{ t('rest.dashboard_kpis.active_discounts', { count: data.kpis.active_discounts }) }}
+                        </p>
+                    </div>
+
+                    <div
+                        class="rounded-3xl p-5 transition hover:-translate-y-0.5"
+                        :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                    >
+                        <div class="flex items-center justify-between text-xs font-semibold text-(--ros-text-secondary)">
+                            <span>{{ t('rest.dashboard_kpis.today_orders') }}</span>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-500/15 text-(--ros-success)">
+                                <ShoppingBag class="h-4 w-4" />
+                            </span>
+                        </div>
+                        <p class="mt-3 text-2xl font-extrabold tabular-nums">{{ data.kpis.orders_today }}</p>
+                        <p class="mt-1 text-xs font-bold tabular-nums text-(--ros-success)">{{ data.kpis.revenue_today_formatted }}</p>
+                    </div>
                 </div>
-            </div>
+
+                <!-- Subscription & Quota Progress Meters -->
+                <div class="grid gap-6 lg:grid-cols-12">
+                    <div
+                        class="rounded-3xl p-6 lg:col-span-5"
+                        :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                    >
+                        <h3 class="text-base font-bold">{{ t('rest.dashboard_kpis.subscription_quotas') }}</h3>
+                        <div class="mt-4 space-y-3 text-xs">
+                            <div class="flex items-center justify-between rounded-2xl px-3.5 py-2.5" :class="darkTheme ? 'bg-slate-950/70' : 'bg-slate-100/80'">
+                                <span class="text-(--ros-text-secondary)">{{ t('rest.dashboard_kpis.active_plan') }}</span>
+                                <span class="font-bold text-(--ros-primary)">{{ data.subscription?.plan?.code || 'free_trial' }}</span>
+                            </div>
+                            <div class="flex items-center justify-between rounded-2xl px-3.5 py-2.5" :class="darkTheme ? 'bg-slate-950/70' : 'bg-slate-100/80'">
+                                <span class="text-(--ros-text-secondary)">{{ t('rest.dashboard_kpis.subscription_status') }}</span>
+                                <span class="font-semibold">{{ data.subscription?.status || 'pending' }}</span>
+                            </div>
+                            <div class="flex items-center justify-between rounded-2xl px-3.5 py-2.5" :class="darkTheme ? 'bg-slate-950/70' : 'bg-slate-100/80'">
+                                <span class="text-(--ros-text-secondary)">{{ t('rest.dashboard_kpis.tables_used') }}</span>
+                                <span class="font-bold tabular-nums">{{ data.kpis.tables }} / {{ data.quotas.limits.max_tables }}</span>
+                            </div>
+                        </div>
+                        <div class="mt-5 flex flex-wrap gap-2.5">
+                            <RouterLink
+                                to="/restaurant/billing"
+                                class="inline-flex items-center gap-1.5 rounded-full bg-(--ros-primary) px-4 py-2 text-xs font-bold text-white transition hover:bg-(--ros-primary-hover)"
+                            >
+                                <span>{{ t('rest.nav.subscription_plans') }}</span>
+                                <ArrowUpRight class="h-3.5 w-3.5 rtl:-scale-x-100" />
+                            </RouterLink>
+                            <RouterLink
+                                to="/app/billing"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-(--ros-border) px-4 py-2 text-xs font-semibold transition hover:border-(--ros-primary) dark:border-slate-700"
+                            >
+                                <span>{{ t('rest.dashboard_kpis.manage_billing') }}</span>
+                            </RouterLink>
+                        </div>
+                    </div>
+
+                    <div
+                        class="rounded-3xl p-6 lg:col-span-7"
+                        :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                    >
+                        <h3 class="text-base font-bold">{{ t('dashboard.quota_overview') }}</h3>
+                        <div class="mt-4 space-y-3.5">
+                            <div v-for="q in quotaBars" :key="q.key" class="space-y-1.5 text-xs">
+                                <div class="flex items-center justify-between font-medium">
+                                    <span>{{ t(q.labelKey) }}</span>
+                                    <span class="font-bold tabular-nums">{{ q.used }} / {{ q.limit }}</span>
+                                </div>
+                                <div class="h-2 w-full overflow-hidden rounded-full" :class="darkTheme ? 'bg-slate-800' : 'bg-slate-200/80'">
+                                    <div
+                                        class="h-full rounded-full transition-all duration-300"
+                                        :class="quotaPercent(q.used, q.limit) >= 90 ? 'bg-(--ros-warning)' : 'bg-(--ros-primary)'"
+                                        :style="{ width: `${quotaPercent(q.used, q.limit)}%` }"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete All-Modules Command Hub -->
+                <section
+                    class="rounded-3xl p-6"
+                    :class="darkTheme ? 'border border-white/10 bg-slate-900/90' : 'ros-glass'"
+                >
+                    <div>
+                        <h3 class="text-lg font-extrabold">{{ t('dashboard.quick_modules') }}</h3>
+                        <p class="mt-1 text-xs text-(--ros-text-secondary)">{{ t('dashboard.quick_modules_desc') }}</p>
+                    </div>
+
+                    <div class="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+                        <RouterLink
+                            v-for="mod in moduleCards"
+                            :key="mod.to"
+                            :to="mod.to"
+                            class="group flex items-center justify-between gap-3 rounded-2xl border p-4 transition duration-150 hover:-translate-y-0.5 hover:border-(--ros-primary)"
+                            :class="darkTheme ? 'border-slate-800 bg-slate-950/60 hover:bg-slate-950' : 'border-slate-200/70 bg-white/75 hover:bg-white'"
+                        >
+                            <div class="flex min-w-0 items-center gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" :class="mod.accent">
+                                    <component :is="mod.icon" class="h-4.5 w-4.5" />
+                                </span>
+                                <span class="truncate text-xs font-bold">{{ t(mod.labelKey) }}</span>
+                            </div>
+                            <span
+                                v-if="mod.stat !== undefined && mod.stat !== null"
+                                class="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-(--ros-text-primary) dark:bg-slate-800 dark:text-slate-200"
+                            >
+                                {{ mod.stat }}
+                            </span>
+                            <ArrowUpRight v-else class="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-(--ros-primary) rtl:-scale-x-100" />
+                        </RouterLink>
+                    </div>
+                </section>
+            </template>
         </div>
     </RestaurantLayout>
 </template>

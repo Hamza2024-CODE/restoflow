@@ -53,10 +53,10 @@ async function submitPayment(): Promise<void> {
             amount_minor: Number(paymentForm.amount_minor),
         });
         paymentForm.reference_number = '';
-        message.value = 'Payment reference submitted for developer verification.';
+        message.value = t('rest.billing_support.payment_submitted');
         await load();
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Unable to submit payment.';
+        error.value = err?.response?.data?.message || t('rest.billing_support.payment_error');
     }
 }
 
@@ -66,10 +66,10 @@ async function openTicket(): Promise<void> {
         await api.post('/restaurant/support/tickets', ticketForm);
         ticketForm.subject = '';
         ticketForm.message = '';
-        message.value = 'Support ticket submitted.';
+        message.value = t('rest.billing_support.ticket_submitted');
         await load();
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Unable to create support ticket.';
+        error.value = err?.response?.data?.message || t('rest.billing_support.ticket_error');
     }
 }
 
@@ -85,26 +85,26 @@ onMounted(load);
         <SkeletonLoader v-if="loading" variant="detail" class="mt-6" :dark="darkTheme" />
 
         <div v-else class="mt-6 grid gap-6 lg:grid-cols-2">
-            <form v-if="billing" class="space-y-3 rounded-2xl border p-6 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="submitPayment">
-                <h3 class="text-sm font-bold">Submit Manual Subscription Payment</h3>
+            <form v-if="billing" class="space-y-3 rounded-3xl p-6 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="submitPayment">
+                <h3 class="text-sm font-bold">{{ t('rest.billing_support.manual_payment_title') }}</h3>
                 <select v-model="paymentForm.subscription_id" class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'">
                     <option v-for="s in billing.subscriptions" :key="s.id" :value="s.id">{{ s.plan?.code }} ({{ s.status }})</option>
                 </select>
                 <div class="grid grid-cols-2 gap-2">
-                    <input v-model="paymentForm.amount_minor" type="number" required min="1" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <input v-model="paymentForm.amount_minor" type="number" required min="1" class="rounded-xl border border-(--ros-border) px-3 py-2 tabular-nums" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     <select v-model="paymentForm.payment_method" class="rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'">
-                        <option value="ccp_baridimob">CCP / BaridiMob</option>
-                        <option value="manual_transfer">Bank Transfer</option>
-                        <option value="cash">Cash</option>
+                        <option value="ccp_baridimob">{{ t('rest.billing_support.ccp_baridimob') }}</option>
+                        <option value="manual_transfer">{{ t('rest.billing_support.bank_transfer') }}</option>
+                        <option value="cash">{{ t('rest.billing_support.cash') }}</option>
                     </select>
                 </div>
-                <input v-model="paymentForm.reference_number" type="text" required placeholder="Transfer Reference Number" class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                <button type="submit" class="rounded-xl bg-(--ros-primary) px-4 py-2 font-semibold text-white">Submit Payment Proof</button>
+                <input v-model="paymentForm.reference_number" type="text" required :placeholder="t('rest.billing_support.reference_placeholder')" class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                <button type="submit" class="rounded-xl bg-(--ros-primary) px-4 py-2 font-semibold text-white">{{ t('rest.billing_support.submit_payment_proof') }}</button>
 
                 <div class="border-t border-(--ros-border) pt-3">
-                    <p class="font-semibold">Payment History</p>
+                    <p class="font-semibold">{{ t('rest.billing_support.payment_history') }}</p>
                     <p v-if="!billing.payments?.length" class="mt-1 text-(--ros-text-secondary)">{{ t('rest.empty_state') }}</p>
-                    <div v-for="p in billing.payments" :key="p.id" class="mt-1.5 flex justify-between font-mono text-[11px]">
+                    <div v-for="p in billing.payments" :key="p.id" class="mt-1.5 flex justify-between font-mono text-[11px] tabular-nums">
                         <span>{{ p.reference_number }}</span>
                         <span>{{ p.status }}</span>
                     </div>
@@ -112,23 +112,23 @@ onMounted(load);
             </form>
 
             <div class="space-y-4">
-                <form class="space-y-3 rounded-2xl border p-6 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="openTicket">
-                    <h3 class="text-sm font-bold">Open Support Ticket</h3>
-                    <input v-model="ticketForm.subject" type="text" required placeholder="Subject" class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                    <textarea v-model="ticketForm.message" rows="3" required minlength="10" placeholder="Describe your request..." class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                    <button type="submit" class="rounded-xl bg-(--ros-bg-dark) px-4 py-2 font-semibold text-white">Submit Ticket</button>
+                <form class="space-y-3 rounded-3xl p-6 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="openTicket">
+                    <h3 class="text-sm font-bold">{{ t('rest.billing_support.open_ticket_title') }}</h3>
+                    <input v-model="ticketForm.subject" type="text" required :placeholder="t('rest.billing_support.subject_placeholder')" class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <textarea v-model="ticketForm.message" rows="3" required minlength="10" :placeholder="t('rest.billing_support.describe_request')" class="w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    <button type="submit" class="rounded-xl bg-(--ros-bg-dark) px-4 py-2 font-semibold text-white">{{ t('rest.billing_support.submit_ticket') }}</button>
                 </form>
 
-                <div v-if="tickets.length === 0" class="rounded-2xl border p-5 text-center text-xs text-(--ros-text-secondary)" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
+                <div v-if="tickets.length === 0" class="rounded-3xl p-5 text-center text-xs text-(--ros-text-secondary)" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
                     {{ t('rest.empty_state') }}
                 </div>
-                <div v-for="tkt in tickets" :key="tkt.id" class="rounded-2xl border p-5 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
+                <div v-for="tkt in tickets" :key="tkt.id" class="rounded-3xl p-5 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
                     <div class="flex justify-between font-mono">
                         <span class="font-bold text-(--ros-primary)">{{ tkt.ticket_number }}</span>
                         <span>{{ tkt.status }}</span>
                     </div>
                     <p class="mt-1 font-bold">{{ tkt.subject }}</p>
-                    <div v-for="msg in tkt.messages" :key="msg.id" class="mt-2 rounded-lg bg-slate-100/80 p-2 text-(--ros-text-primary)">
+                    <div v-for="msg in tkt.messages" :key="msg.id" class="mt-2 rounded-lg p-2" :class="darkTheme ? 'bg-slate-800/80 text-slate-200' : 'bg-slate-100/80 text-(--ros-text-primary)'">
                         <span class="font-semibold">{{ msg.sender?.name }}:</span> {{ msg.body }}
                     </div>
                 </div>

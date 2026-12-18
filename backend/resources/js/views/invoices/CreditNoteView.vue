@@ -31,7 +31,7 @@ async function load(): Promise<void> {
         invoice.value = data;
         amountMinor.value = Math.max(0, data.total_minor - data.credited_minor);
     } catch {
-        errorMsg.value = 'Unable to load original invoice.';
+        errorMsg.value = t('invoices.load_failed');
     }
 }
 
@@ -55,7 +55,7 @@ async function handleSubmit(): Promise<void> {
         await router.push(`/restaurant/invoices/${invoice.value.uuid}`);
     } catch (err: unknown) {
         const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-        errorMsg.value = msg || 'Failed to issue credit note.';
+        errorMsg.value = msg || t('invoices.credit_failed');
     } finally {
         submitting.value = false;
     }
@@ -113,7 +113,7 @@ onMounted(load);
                         :key="item.id"
                         class="flex items-center justify-between gap-3 rounded-xl border border-(--ros-border) px-3.5 py-2.5 text-sm"
                     >
-                        <span>{{ pickLocalized(item.product_name, locale) }} (max {{ item.quantity - item.credited_quantity }})</span>
+                        <span>{{ pickLocalized(item.product_name, locale) }} ({{ t('invoices.max_qty', { qty: item.quantity - item.credited_quantity }) }})</span>
                         <input
                             v-model.number="selectedQty[item.id]"
                             type="number"

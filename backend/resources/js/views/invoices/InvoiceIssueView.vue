@@ -21,7 +21,7 @@ const errorMsg = ref('');
 async function handleSubmit(): Promise<void> {
     const trimmed = orderIdentifier.value.trim();
     if (!trimmed) {
-        errorMsg.value = 'Please enter an order ID or UUID.';
+        errorMsg.value = t('invoices.order_required');
         return;
     }
 
@@ -40,7 +40,7 @@ async function handleSubmit(): Promise<void> {
         await router.push(`/restaurant/invoices/${created.uuid}`);
     } catch (err: unknown) {
         const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-        errorMsg.value = msg || 'Failed to issue invoice.';
+        errorMsg.value = msg || t('invoices.issue_failed');
     } finally {
         submitting.value = false;
     }
@@ -83,17 +83,17 @@ async function handleSubmit(): Promise<void> {
                 </div>
 
                 <div>
-                    <label class="mb-2 block text-sm font-medium text-(--ros-text-primary)">Format</label>
+                    <label class="mb-2 block text-sm font-medium text-(--ros-text-primary)">{{ t('invoices.format_label') }}</label>
                     <InvoiceFormatSelector v-model="formatTemplate" />
                 </div>
 
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label class="block text-sm font-medium text-(--ros-text-primary)">Customer Tax ID (optional)</label>
+                        <label class="block text-sm font-medium text-(--ros-text-primary)">{{ t('invoices.customer_tax_id') }}</label>
                         <input v-model="customerTaxId" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-sm" />
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-(--ros-text-primary)">Customer Address (optional)</label>
+                        <label class="block text-sm font-medium text-(--ros-text-primary)">{{ t('invoices.customer_address') }}</label>
                         <input v-model="customerAddress" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-sm" />
                     </div>
                 </div>

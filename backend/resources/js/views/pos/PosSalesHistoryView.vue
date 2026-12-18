@@ -116,7 +116,7 @@ onMounted(loadAll);
                             <th class="py-2.5 text-start">{{ t('orders.status') }}</th>
                             <th class="py-2.5 text-end">{{ t('pos.total') }}</th>
                             <th class="py-2.5 text-end">{{ t('pos.paid_amount') }}</th>
-                            <th class="py-2.5 text-end">Actions</th>
+                            <th class="py-2.5 text-end">{{ t('common.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>

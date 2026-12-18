@@ -62,8 +62,8 @@ const minorUnit = computed(() => props.invoice.currency_minor_unit || 2);
             <table class="w-full border-collapse">
                 <thead>
                     <tr class="border-b border-(--ros-border) text-xs font-semibold text-(--ros-text-secondary)">
-                        <th class="py-2 text-start">Item</th>
-                        <th class="py-2 text-center">Qty</th>
+                        <th class="py-2 text-start">{{ t('invoices.item_col') }}</th>
+                        <th class="py-2 text-center">{{ t('invoices.qty_col') }}</th>
                         <th class="py-2 text-end">{{ t('invoices.total') }}</th>
                     </tr>
                 </thead>

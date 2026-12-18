@@ -33,7 +33,7 @@ async function load(): Promise<void> {
         invoice.value = data;
         selectedFormat.value = data.format_template || 'a4';
     } catch {
-        errorMsg.value = 'Unable to load invoice record.';
+        errorMsg.value = t('invoices.load_failed');
     } finally {
         loading.value = false;
     }

@@ -42,9 +42,9 @@ async function save(): Promise<void> {
     error.value = null;
     try {
         await api.patch('/restaurant/settings', form);
-        feedback.value = 'Settings updated.';
+        feedback.value = t('rest.settings.saved_msg');
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Unable to save settings.';
+        error.value = err?.response?.data?.message || t('rest.settings.save_error');
     }
 }
 
@@ -59,35 +59,35 @@ onMounted(load);
 
         <SkeletonLoader v-if="loading" variant="detail" class="mt-6" :dark="darkTheme" />
 
-        <form v-else class="mt-6 grid gap-4 rounded-2xl border p-6 text-xs sm:grid-cols-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="save">
+        <form v-else class="mt-6 grid gap-4 rounded-3xl p-6 text-xs sm:grid-cols-2" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="save">
             <div>
-                <label class="block font-semibold">Tax Rate (Basis Points, 1900 = 19%)</label>
+                <label class="block font-semibold">{{ t('rest.settings.tax_rate_bps') }}</label>
                 <input v-model="form.tax_rate_bps" type="number" min="0" max="5000" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
             </div>
             <div>
-                <label class="block font-semibold">Order Prefix</label>
+                <label class="block font-semibold">{{ t('rest.settings.order_prefix') }}</label>
                 <input v-model="form.order_prefix" type="text" maxlength="12" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 uppercase" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
             </div>
             <div>
-                <label class="block font-semibold">Thermal Paper Width (mm)</label>
+                <label class="block font-semibold">{{ t('rest.settings.paper_width') }}</label>
                 <select v-model="form.printer_paper_width_mm" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'">
                     <option :value="80">80 mm</option>
                     <option :value="58">58 mm</option>
                 </select>
             </div>
             <div>
-                <label class="block font-semibold">KDS Auto-Refresh (Seconds)</label>
+                <label class="block font-semibold">{{ t('rest.settings.kds_refresh_sec') }}</label>
                 <input v-model="form.kds_auto_refresh_seconds" type="number" min="2" max="60" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
             </div>
-            <label class="flex items-center gap-2"><input v-model="form.allow_dine_in" type="checkbox" /> Allow Dine-in Orders</label>
-            <label class="flex items-center gap-2"><input v-model="form.allow_takeaway" type="checkbox" /> Allow Takeaway Orders</label>
-            <label class="flex items-center gap-2"><input v-model="form.allow_pickup" type="checkbox" /> Allow Pickup Orders</label>
-            <label class="flex items-center gap-2"><input v-model="form.kds_sound_enabled" type="checkbox" /> Enable KDS Sound Alerts</label>
-            <label class="flex items-center gap-2"><input v-model="form.cash_payment_enabled" type="checkbox" /> Cash Payments Enabled</label>
-            <label class="flex items-center gap-2"><input v-model="form.tax_inclusive" type="checkbox" /> Prices Include Tax</label>
+            <label class="flex items-center gap-2"><input v-model="form.allow_dine_in" type="checkbox" /> {{ t('rest.settings.allow_dine_in') }}</label>
+            <label class="flex items-center gap-2"><input v-model="form.allow_takeaway" type="checkbox" /> {{ t('rest.settings.allow_takeaway') }}</label>
+            <label class="flex items-center gap-2"><input v-model="form.allow_pickup" type="checkbox" /> {{ t('rest.settings.allow_pickup') }}</label>
+            <label class="flex items-center gap-2"><input v-model="form.kds_sound_enabled" type="checkbox" /> {{ t('rest.settings.kds_sound') }}</label>
+            <label class="flex items-center gap-2"><input v-model="form.cash_payment_enabled" type="checkbox" /> {{ t('rest.settings.cash_enabled') }}</label>
+            <label class="flex items-center gap-2"><input v-model="form.tax_inclusive" type="checkbox" /> {{ t('rest.settings.tax_inclusive') }}</label>
 
             <div class="sm:col-span-2">
-                <button type="submit" class="rounded-xl bg-(--ros-primary) px-5 py-2.5 font-semibold text-white">
+                <button type="submit" class="rounded-xl bg-(--ros-primary) px-5 py-2.5 font-semibold text-white shadow-sm hover:opacity-90">
                     {{ t('dev.actions.save') }}
                 </button>
             </div>

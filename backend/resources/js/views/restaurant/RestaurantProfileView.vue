@@ -83,9 +83,9 @@ async function saveProfile(): Promise<void> {
             translations: form.translations,
             opening_hours: form.opening_hours,
         });
-        feedback.value = 'Restaurant profile and opening hours saved.';
+        feedback.value = t('rest.profile.saved_msg');
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Unable to update profile.';
+        error.value = err?.response?.data?.message || t('rest.profile.save_error');
     } finally {
         saving.value = false;
     }
@@ -107,9 +107,9 @@ async function uploadMedia(type: 'logo' | 'cover', event: Event): Promise<void> 
         });
         form.logo_path = data.data.logo_path;
         form.cover_path = data.data.cover_path;
-        feedback.value = `${type} uploaded.`;
+        feedback.value = t('rest.profile.uploaded_msg');
     } catch (err: any) {
-        error.value = err?.response?.data?.message || 'Image upload failed.';
+        error.value = err?.response?.data?.message || t('rest.profile.upload_error');
     }
 }
 
@@ -131,61 +131,61 @@ onMounted(load);
         <SkeletonLoader v-if="loading" variant="detail" class="mt-6" :dark="darkTheme" />
 
         <div v-else class="mt-6 grid gap-6 lg:grid-cols-3">
-            <form class="space-y-6 rounded-2xl border p-6 lg:col-span-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="saveProfile">
+            <form class="space-y-6 rounded-3xl p-6 lg:col-span-2" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="saveProfile">
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label class="block text-xs font-semibold">Restaurant Name</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.restaurant_name') }}</label>
                         <input v-model="form.name" type="text" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Legal / Registered Name</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.legal_name') }}</label>
                         <input v-model="form.legal_name" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Contact Email</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.contact_email') }}</label>
                         <input v-model="form.email" type="email" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Phone</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.phone') }}</label>
                         <input v-model="form.phone" type="text" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Address</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.address') }}</label>
                         <input v-model="form.address_line" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">City</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.city') }}</label>
                         <input v-model="form.city" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Commercial Register (RC)</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.commercial_register') }}</label>
                         <input v-model="form.commercial_register_number" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Tax ID (NIF)</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.tax_id') }}</label>
                         <input v-model="form.tax_id_number" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Currency (ISO)</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.currency_iso') }}</label>
                         <input v-model="form.currency_code" type="text" maxlength="3" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs uppercase" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold">Default Language</label>
+                        <label class="block text-xs font-semibold">{{ t('rest.profile.default_lang') }}</label>
                         <select v-model="form.default_locale" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'">
-                            <option value="en">English</option>
-                            <option value="fr">Francais</option>
-                            <option value="ar">Arabic</option>
+                            <option value="en">{{ t('rest.profile.lang_en') }}</option>
+                            <option value="fr">{{ t('rest.profile.lang_fr') }}</option>
+                            <option value="ar">{{ t('rest.profile.lang_ar') }}</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="border-t border-(--ros-border) pt-5">
-                    <h3 class="text-xs font-bold uppercase text-(--ros-text-secondary)">Multilingual Brand Descriptions</h3>
+                    <h3 class="text-xs font-bold uppercase text-(--ros-text-secondary)">{{ t('rest.profile.brand_descriptions') }}</h3>
                     <div class="mt-3 grid gap-3 sm:grid-cols-3 text-xs">
                         <div v-for="loc in ['en', 'fr', 'ar']" :key="loc" class="space-y-2 rounded-xl border border-(--ros-border) p-3">
                             <span class="font-mono font-bold uppercase text-(--ros-primary)">{{ loc }}</span>
-                            <input v-model="form.translations[loc].name" type="text" :placeholder="`Name (${loc})`" class="w-full rounded-lg border border-(--ros-border) px-2.5 py-1.5" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
-                            <input v-model="form.translations[loc].description" type="text" :placeholder="`Tagline (${loc})`" class="w-full rounded-lg border border-(--ros-border) px-2.5 py-1.5" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                            <input v-model="form.translations[loc].name" type="text" :placeholder="t('rest.profile.name_loc', { loc })" class="w-full rounded-lg border border-(--ros-border) px-2.5 py-1.5" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                            <input v-model="form.translations[loc].description" type="text" :placeholder="t('rest.profile.tagline_loc', { loc })" class="w-full rounded-lg border border-(--ros-border) px-2.5 py-1.5" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
                         </div>
                     </div>
                 </div>
@@ -197,10 +197,10 @@ onMounted(load);
                     </div>
                     <div class="mt-3 space-y-2 text-xs">
                         <div v-for="day in weekdays" :key="day" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-(--ros-border) px-3 py-2">
-                            <span class="w-24 font-semibold capitalize">{{ day }}</span>
+                            <span class="w-24 font-semibold">{{ t(`rest.profile.days.${day}`) }}</span>
                             <label class="inline-flex items-center gap-1.5">
                                 <input v-model="form.opening_hours[day].closed" type="checkbox" />
-                                <span>Closed</span>
+                                <span>{{ t('rest.profile.closed') }}</span>
                             </label>
                             <div v-if="!form.opening_hours[day].closed" class="flex items-center gap-2">
                                 <input v-model="form.opening_hours[day].open" type="time" class="rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
@@ -216,23 +216,23 @@ onMounted(load);
                 </button>
             </form>
 
-            <div class="space-y-4 rounded-2xl border p-6 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <h3 class="text-sm font-bold">Logo & Cover Media</h3>
+            <div class="space-y-4 rounded-3xl p-6 text-xs" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
+                <h3 class="text-sm font-bold">{{ t('rest.profile.logo_cover_title') }}</h3>
                 <div>
-                    <p class="font-semibold">Logo</p>
-                    <img v-if="form.logo_path" :src="`/storage/${form.logo_path}`" alt="Logo" class="mt-2 h-20 w-20 rounded-xl border border-(--ros-border) object-cover" />
+                    <p class="font-semibold">{{ t('rest.profile.logo_label') }}</p>
+                    <img v-if="form.logo_path" :src="`/storage/${form.logo_path}`" :alt="t('rest.profile.logo_label')" class="mt-2 h-20 w-20 rounded-xl border border-(--ros-border) object-cover" />
                     <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-(--ros-border) px-3 py-2 font-semibold">
                         <Upload class="h-3.5 w-3.5 text-(--ros-primary)" />
-                        <span>Upload Logo (PNG/JPG/WebP)</span>
+                        <span>{{ t('rest.profile.upload_logo') }}</span>
                         <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="uploadMedia('logo', $event)" />
                     </label>
                 </div>
                 <div>
-                    <p class="font-semibold">Cover Banner</p>
-                    <img v-if="form.cover_path" :src="`/storage/${form.cover_path}`" alt="Cover" class="mt-2 h-24 w-full rounded-xl border border-(--ros-border) object-cover" />
+                    <p class="font-semibold">{{ t('rest.profile.cover_label') }}</p>
+                    <img v-if="form.cover_path" :src="`/storage/${form.cover_path}`" :alt="t('rest.profile.cover_label')" class="mt-2 h-24 w-full rounded-xl border border-(--ros-border) object-cover" />
                     <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-(--ros-border) px-3 py-2 font-semibold">
                         <Upload class="h-3.5 w-3.5 text-(--ros-primary)" />
-                        <span>Upload Cover</span>
+                        <span>{{ t('rest.profile.upload_cover') }}</span>
                         <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="uploadMedia('cover', $event)" />
                     </label>
                 </div>

@@ -199,13 +199,13 @@ onMounted(loadData);
 
             <!-- Recent Shift History -->
             <section class="overflow-x-auto rounded-2xl border p-4" :class="darkMode ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
-                <h2 class="mb-3 text-sm font-extrabold">Shift History</h2>
+                <h2 class="mb-3 text-sm font-extrabold">{{ t('pos.shift_history') }}</h2>
                 <table class="w-full text-xs">
                     <thead class="border-b opacity-75" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
                         <tr>
-                            <th class="py-2 text-start">Register</th>
-                            <th class="py-2 text-start">Cashier</th>
-                            <th class="py-2 text-start">Status</th>
+                            <th class="py-2 text-start">{{ t('pos.register_col') }}</th>
+                            <th class="py-2 text-start">{{ t('pos.cashier_label') }}</th>
+                            <th class="py-2 text-start">{{ t('common.status') }}</th>
                             <th class="py-2 text-end">{{ t('pos.expected_cash') }}</th>
                             <th class="py-2 text-end">{{ t('pos.cash_difference') }}</th>
                             <th class="py-2 text-end">{{ t('pos.view_shift_report') }}</th>

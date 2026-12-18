@@ -12,6 +12,8 @@ import {
     Home,
     LogIn,
     Mail,
+    Maximize2,
+    Minimize2,
     PlayCircle,
     Search,
     ShieldCheck,
@@ -24,8 +26,10 @@ import {
 } from 'lucide-vue-next';
 import BrandLogo from '@/components/BrandLogo.vue';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
+import { useFullscreen } from '@/composables/useFullscreen';
 
 const { t } = useI18n();
+const { isFullscreen, toggleFullscreen } = useFullscreen();
 const route = useRoute();
 const exploreOpen = ref(false);
 const scrollProgress = ref(0);
@@ -173,6 +177,18 @@ const mobileDockItems = [
                         <Search class="h-4 w-4" :stroke-width="2" />
                     </RouterLink>
 
+                    <button
+                        type="button"
+                        data-fullscreen-toggle
+                        :aria-label="isFullscreen ? t('common.fullscreen_exit') : t('common.fullscreen_enter')"
+                        :title="isFullscreen ? t('common.fullscreen_exit') : t('common.fullscreen_enter')"
+                        class="hidden h-10 w-10 items-center justify-center rounded-full border border-(--ros-border) bg-white text-(--ros-text-primary) transition hover:border-(--ros-primary) hover:text-(--ros-primary) sm:inline-flex"
+                        @click="toggleFullscreen"
+                    >
+                        <Minimize2 v-if="isFullscreen" class="h-4 w-4" :stroke-width="2" />
+                        <Maximize2 v-else class="h-4 w-4" :stroke-width="2" />
+                    </button>
+
                     <LocaleSwitcher />
 
                     <RouterLink
@@ -308,7 +324,19 @@ const mobileDockItems = [
                             {{ t('public.about_subtitle') }}
                         </p>
                         <div class="pt-1">
-                            <LocaleSwitcher />
+                            <button
+                        type="button"
+                        data-fullscreen-toggle
+                        :aria-label="isFullscreen ? t('common.fullscreen_exit') : t('common.fullscreen_enter')"
+                        :title="isFullscreen ? t('common.fullscreen_exit') : t('common.fullscreen_enter')"
+                        class="hidden h-10 w-10 items-center justify-center rounded-full border border-(--ros-border) bg-white text-(--ros-text-primary) transition hover:border-(--ros-primary) hover:text-(--ros-primary) sm:inline-flex"
+                        @click="toggleFullscreen"
+                    >
+                        <Minimize2 v-if="isFullscreen" class="h-4 w-4" :stroke-width="2" />
+                        <Maximize2 v-else class="h-4 w-4" :stroke-width="2" />
+                    </button>
+
+                    <LocaleSwitcher />
                         </div>
                     </div>
 

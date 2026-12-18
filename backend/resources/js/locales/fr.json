@@ -1,7 +1,8 @@
 {
   "brand": {
     "name": "Restaurant OS",
-    "tagline": "Plateforme SaaS Multi-Restaurants Entreprise"
+    "tagline": "Plateforme SaaS Multi-Restaurants Entreprise",
+    "short_subtitle": "Gestion Restaurant"
   },
   "nav": {
     "home": "Accueil",
@@ -41,10 +42,22 @@
     "trial_days": "Essai {days} jours",
     "onboarding_title": "Comment Demarrer",
     "onboarding_steps": [
-      { "title": "1. Creer un Compte", "desc": "Renseignez les informations du restaurant et choisissez votre formule." },
-      { "title": "2. Verification Plateforme", "desc": "L administration verifie votre dossier et reference de paiement." },
-      { "title": "3. Configurer Menu Studio", "desc": "Personnalisez couleurs, typographie, categories et publiez." },
-      { "title": "4. Lancer QR & Cuisine", "desc": "Imprimez vos QR tables et recevez les commandes en cuisine." }
+      {
+        "title": "1. Creer un Compte",
+        "desc": "Renseignez les informations du restaurant et choisissez votre formule."
+      },
+      {
+        "title": "2. Verification Plateforme",
+        "desc": "L administration verifie votre dossier et reference de paiement."
+      },
+      {
+        "title": "3. Configurer Menu Studio",
+        "desc": "Personnalisez couleurs, typographie, categories et publiez."
+      },
+      {
+        "title": "4. Lancer QR & Cuisine",
+        "desc": "Imprimez vos QR tables et recevez les commandes en cuisine."
+      }
     ],
     "quotas": {
       "menus": "{count} menus",
@@ -59,7 +72,16 @@
       "dish_desc": "Vitrines visuelles haute definition pour menus QR et ecrans muraux.",
       "signage_title": "Affichage TV 4K 16:9",
       "signage_desc": "Panneaux de menu paysage et suivi des commandes pretes."
-    }
+    },
+    "hero_qr_title": "Menus QR",
+    "hero_qr_sub": "AR · FR · EN",
+    "hero_kds_title": "Cuisine & Caisse",
+    "hero_kds_sub": "Tactile & 4K",
+    "hero_web_title": "Web & Mobile",
+    "hero_web_sub": "App Installable",
+    "saas_badge": "Plans d Abonnement",
+    "popular_badge": "Populaire",
+    "pro_badge": "Pro"
   },
   "public": {
     "features_title": "Tout ce dont Votre Restaurant a Besoin",
@@ -69,14 +91,38 @@
     "about_title": "A Propos de Restaurant OS",
     "about_subtitle": "Operations quotidiennes fiables, espaces dedies par etablissement et experience client rapide en trois langues.",
     "features_items": [
-      { "title": "Studio de Menu Visuel", "desc": "Personnalisez couleurs, polices, photos et collections en quelques minutes avec apercu direct." },
-      { "title": "Commande par QR & A Emporter", "desc": "Vos clients scannent a table, personnalisent leurs plats et suivent la preparation en direct." },
-      { "title": "Ecran Cuisine Intelligent", "desc": "Synchronisez la salle et les chefs grace aux priorites visuelles et minuteurs clairs." },
-      { "title": "Factures & Tickets Thermiques", "desc": "Imprimez vos tickets 58/80mm et factures A4 en Arabe, Francais et Anglais." },
-      { "title": "Prets sur Mobile & Tablette", "desc": "Gerez salle, caisse et cuisine sur smartphones, tablettes et iPad." },
-      { "title": "Ecrans TV 4K en Salle", "desc": "Affichez vos plats signatures, offres du jour et numeros prets sur grands ecrans." },
-      { "title": "Analyses des Ventes", "desc": "Suivez les plats populaires, heures de pointe et modes de paiement en un coup d oeil." },
-      { "title": "Roles d Equipe & Controle", "desc": "Acces dedies pour proprietaires, gerants, caissiers, serveurs et cuisiniers." }
+      {
+        "title": "Studio de Menu Visuel",
+        "desc": "Personnalisez couleurs, polices, photos et collections en quelques minutes avec apercu direct."
+      },
+      {
+        "title": "Commande par QR & A Emporter",
+        "desc": "Vos clients scannent a table, personnalisent leurs plats et suivent la preparation en direct."
+      },
+      {
+        "title": "Ecran Cuisine Intelligent",
+        "desc": "Synchronisez la salle et les chefs grace aux priorites visuelles et minuteurs clairs."
+      },
+      {
+        "title": "Factures & Tickets Thermiques",
+        "desc": "Imprimez vos tickets 58/80mm et factures A4 en Arabe, Francais et Anglais."
+      },
+      {
+        "title": "Prets sur Mobile & Tablette",
+        "desc": "Gerez salle, caisse et cuisine sur smartphones, tablettes et iPad."
+      },
+      {
+        "title": "Ecrans TV 4K en Salle",
+        "desc": "Affichez vos plats signatures, offres du jour et numeros prets sur grands ecrans."
+      },
+      {
+        "title": "Analyses des Ventes",
+        "desc": "Suivez les plats populaires, heures de pointe et modes de paiement en un coup d oeil."
+      },
+      {
+        "title": "Roles d Equipe & Controle",
+        "desc": "Acces dedies pour proprietaires, gerants, caissiers, serveurs et cuisiniers."
+      }
     ],
     "about_pillars": {
       "workspace_title": "Espace Dedie par Restaurant",
@@ -96,7 +142,25 @@
     "select_restaurant": "Restaurant Demo",
     "prep_time": "{min} min",
     "variations": "Formats",
-    "extras": "Supplements"
+    "extras": "Supplements",
+    "viewport_mobile": "390px",
+    "viewport_tablet": "768px",
+    "viewport_full": "Plein",
+    "close_preview": "Fermer l Apercu",
+    "dev_mfa_badge": "Protege MFA",
+    "dev_step_1": "1. Identifiants Administrateur",
+    "dev_step_2": "2. Verification Double Facteur",
+    "dev_recovery_title": "Codes de Recuperation (a conserver) :",
+    "dev_footer_note": "Gouvernance Plateforme Protegee · Double Facteur Requis",
+    "tenant_portal_badge": "Portail RestoFlow",
+    "tenant_feat_1": "Studio Menus & Tables QR",
+    "tenant_feat_2": "Caisse POS, Cuisine & Factures",
+    "privacy_p1": "Restaurant OS traite les donnees des gerants, employes et commandes clients dans des espaces strictement isoles par restaurant.",
+    "privacy_p2": "La commande par QR collecte uniquement les champs necessaires au suivi de commande. Les traces IP des scans QR sont hachees de maniere irreversible.",
+    "privacy_p3": "Aucune donnee de carte bancaire n est stockee dans les bases Restaurant OS ; les paiements en ligne passent directement par des prestataires verifies.",
+    "terms_p1": "Chaque restaurant est responsable de l exactitude de son catalogue, de ses tarifs, mentions allergenes et identifiants fiscaux.",
+    "terms_p2": "L acces a la plateforme depend d un abonnement actif et du respect des regles de securite. Toute tentative d acces inter-restaurants entraine une suspension.",
+    "terms_p3": "Les factures emises demeurent immuables pour la conformite comptable et fiscale."
   },
   "auth": {
     "tenant_title": "Connexion Portail Restaurant",
@@ -131,7 +195,10 @@
     "role": "Role Attribue",
     "status": "Statut",
     "permissions": "Permissions Accordees",
-    "platform_metrics": "Diagnostics Plateforme"
+    "platform_metrics": "Diagnostics Plateforme",
+    "quick_modules": "Tous les Modules Plateforme",
+    "quick_modules_desc": "Acces direct a la caisse, cuisine, studio menus, tables, QR, facturation et analytique.",
+    "quota_overview": "Quotas de l Abonnement"
   },
   "dev": {
     "nav": {
@@ -163,6 +230,101 @@
       "save": "Enregistrer",
       "refresh": "Actualiser",
       "reply": "Repondre"
+    },
+    "overview": {
+      "governance_badge": "Plan de Gouvernance Plateforme",
+      "php_runtime": "Version PHP",
+      "laravel_core": "Coeur Laravel",
+      "database_engine": "Base de Donnees",
+      "total_audit_entries": "Entrees d Audit",
+      "recent_restaurants": "Restaurants Recents",
+      "recent_audit_activity": "Activite d Audit Recente",
+      "quick_governance": "Espaces d Administration",
+      "quick_governance_subtitle": "Acces direct aux validations, abonnements, paiements manuels, comptes et securite."
+    },
+    "restaurants_view": {
+      "search_placeholder": "Rechercher nom, ville...",
+      "all_statuses": "Tous les Statuts",
+      "pending_approval": "En Attente Validation",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "rejected": "Rejete",
+      "col_restaurant": "Restaurant",
+      "col_contact": "Contact",
+      "col_plan": "Offre",
+      "col_status": "Statut",
+      "col_actions": "Actions",
+      "reject_title": "Rejeter le Dossier",
+      "suspend_title": "Suspendre le Restaurant",
+      "reason_placeholder": "Motif clair pour le journal (min 5 car.)...",
+      "approved_msg": "Restaurant approuve.",
+      "reactivated_msg": "Restaurant reactive.",
+      "rejected_msg": "Restaurant rejete.",
+      "suspended_msg": "Restaurant suspendu."
+    },
+    "subscriptions_view": {
+      "select_restaurant": "Choisir un restaurant...",
+      "select_plan": "Choisir une offre...",
+      "cycle_trial": "Essai",
+      "cycle_monthly": "Mensuel",
+      "cycle_yearly": "Annuel",
+      "assign_plan": "Attribuer Offre",
+      "col_restaurant": "Restaurant",
+      "col_plan": "Offre",
+      "col_cycle": "Cycle",
+      "col_status": "Statut",
+      "col_ends_at": "Echeance",
+      "quotas_heading": "Quotas & Tarifs (Unites Mineures)",
+      "monthly_minor": "Mensuel (mineur)",
+      "max_products": "Max Produits",
+      "assigned_msg": "Abonnement attribue.",
+      "plan_updated_msg": "Offre {code} mise a jour."
+    },
+    "payments_view": {
+      "col_restaurant": "Restaurant",
+      "col_plan": "Offre",
+      "col_reference": "Reference",
+      "col_amount": "Montant",
+      "col_status": "Statut",
+      "col_action": "Action",
+      "verified_msg": "Paiement verifie et abonnement active.",
+      "rejected_msg": "Paiement marque comme rejete."
+    },
+    "users_view": {
+      "all_scopes": "Tous les Profils",
+      "platform_devs": "Developpeurs Plateforme",
+      "restaurant_members": "Membres Restaurants",
+      "col_user": "Utilisateur",
+      "col_scope": "Portee",
+      "col_mfa": "MFA",
+      "col_status": "Statut",
+      "col_action": "Action"
+    },
+    "audit_view": {
+      "tab_audit": "Journaux Audit",
+      "tab_security": "Evenements Securite",
+      "tab_logins": "Tentatives Connexion",
+      "col_action": "Action",
+      "col_actor": "Acteur",
+      "col_restaurant": "Restaurant",
+      "col_ip": "IP",
+      "col_event": "Evenement",
+      "col_severity": "Gravite",
+      "col_path": "Chemin",
+      "col_email": "E-mail",
+      "col_context": "Contexte",
+      "col_result": "Resultat",
+      "col_reason": "Motif"
+    },
+    "support_view": {
+      "tickets_heading": "Tickets Support Restaurants",
+      "inquiries_heading": "Demandes de Contact Publiques",
+      "reply_placeholder": "Ecrire une reponse...",
+      "mark_resolved": "Marquer Resolu"
+    },
+    "settings_view": {
+      "group_label": "Groupe",
+      "saved_msg": "{key} enregistre"
     }
   },
   "rest": {
@@ -191,7 +353,168 @@
     "theme_dark": "Sombre",
     "opening_hours": "Horaires d Ouverture",
     "empty_state": "Aucun element trouve pour ce filtre.",
-    "confirm_delete": "Confirmer la Suppression"
+    "confirm_delete": "Confirmer la Suppression",
+    "dashboard_kpis": {
+      "products": "Produits",
+      "available_suffix": "{count} disponibles",
+      "categories": "Categories",
+      "menus_used": "Menus : {used} / {max}",
+      "staff_members": "Membres Equipe",
+      "active_discounts": "Promotions actives : {count}",
+      "today_orders": "Commandes du Jour",
+      "subscription_quotas": "Abonnement & Quotas",
+      "active_plan": "Formule Active",
+      "subscription_status": "Statut Abonnement",
+      "tables_used": "Tables Utilisees",
+      "manage_billing": "Gerer Paiement & Support",
+      "quick_shortcuts": "Raccourcis Rapides",
+      "menus_quota": "Menus Numeriques",
+      "categories_quota": "Categories",
+      "products_quota": "Produits",
+      "tables_quota": "Tables",
+      "staff_quota": "Employes"
+    },
+    "catalog": {
+      "search_placeholder": "Rechercher produit ou SKU...",
+      "all_categories": "Toutes Categories",
+      "new_category": "Nouvelle Categorie",
+      "add_category": "Ajouter Categorie",
+      "new_product": "Nouveau Produit",
+      "add_product": "Ajouter Produit",
+      "name_en": "Nom (EN)",
+      "name_fr": "Nom (FR)",
+      "name_ar": "Nom (AR)",
+      "product_name_en": "Nom Produit (EN)",
+      "product_name_ar": "Nom Produit (AR)",
+      "price_minor": "Prix (unites mineures)",
+      "product_col": "Produit",
+      "availability_col": "Disponibilite",
+      "actions_col": "Actions",
+      "options_label": "Options",
+      "images_count": "Images ({count})",
+      "primary_badge": "PRINCIPALE",
+      "gallery_badge": "GALERIE",
+      "upload_photo": "Importer Photo",
+      "variations": "Formats",
+      "size_placeholder": "Taille",
+      "extras": "Supplements",
+      "addon_placeholder": "Supplement",
+      "delete_item_prompt": "Supprimer {name} ?",
+      "cat_added": "Categorie ajoutee.",
+      "cat_error": "Impossible de creer la categorie.",
+      "prod_added": "Produit ajoute.",
+      "prod_error": "Impossible de creer le produit.",
+      "delete_product_aria": "Supprimer le produit"
+    },
+    "staff": {
+      "full_name": "Nom Complet",
+      "email": "E-mail",
+      "temp_password": "Mot de passe provisoire (8+ car.)",
+      "add_staff": "Ajouter Membre",
+      "member_col": "Membre",
+      "role_col": "Role",
+      "status_col": "Statut",
+      "action_col": "Action",
+      "suspend": "Suspendre",
+      "activate": "Activer",
+      "permissions_matrix": "Matrice des Permissions",
+      "suspend_title": "Suspendre {name} ?",
+      "suspend_desc": "Les sessions API actives de cet employe seront revoquees immediatement.",
+      "confirm_suspend": "Confirmer Suspension",
+      "added_msg": "Membre ajoute.",
+      "add_error": "Impossible d ajouter le membre.",
+      "role_updated": "Role mis a jour pour {name}.",
+      "role_error": "Impossible de modifier le role.",
+      "status_error": "Impossible de mettre a jour le statut."
+    },
+    "discounts": {
+      "coupon_placeholder": "CODE PROMO (optionnel)",
+      "offer_name": "Nom de l Offre",
+      "pct_option": "Pourcentage (bps, 1000=10%)",
+      "fixed_option": "Fixe (unites mineures)",
+      "code_name_col": "Code / Offre",
+      "type_col": "Type",
+      "value_col": "Valeur",
+      "actions_col": "Actions",
+      "auto_label": "AUTO",
+      "delete_prompt": "Supprimer la promotion {name} ?"
+    },
+    "profile": {
+      "restaurant_name": "Nom du Restaurant",
+      "legal_name": "Raison Sociale",
+      "contact_email": "E-mail de Contact",
+      "phone": "Telephone",
+      "address": "Adresse",
+      "city": "Ville",
+      "commercial_register": "Registre Commerce (RC)",
+      "tax_id": "Identifiant Fiscal (NIF)",
+      "currency_iso": "Devise (ISO)",
+      "default_lang": "Langue par Defaut",
+      "lang_en": "Anglais",
+      "lang_fr": "Francais",
+      "lang_ar": "Arabe",
+      "brand_descriptions": "Descriptions Multilingues",
+      "name_loc": "Nom ({loc})",
+      "tagline_loc": "Slogan ({loc})",
+      "closed": "Ferme",
+      "logo_cover_title": "Logo & Banniere",
+      "logo_label": "Logo",
+      "upload_logo": "Importer Logo (PNG/JPG/WebP)",
+      "cover_label": "Banniere Couverture",
+      "upload_cover": "Importer Couverture",
+      "saved_msg": "Profil et horaires enregistres.",
+      "save_error": "Mise a jour impossible.",
+      "uploaded_msg": "Media importe.",
+      "upload_error": "Echec envoi image.",
+      "days": {
+        "monday": "Lundi",
+        "tuesday": "Mardi",
+        "wednesday": "Mercredi",
+        "thursday": "Jeudi",
+        "friday": "Vendredi",
+        "saturday": "Samedi",
+        "sunday": "Dimanche"
+      }
+    },
+    "settings": {
+      "tax_rate_bps": "Taux TVA (points de base, 1900 = 19%)",
+      "order_prefix": "Prefixe Commande",
+      "paper_width": "Largeur Papier Thermique (mm)",
+      "kds_refresh_sec": "Actualisation Cuisine (Secondes)",
+      "allow_dine_in": "Autoriser Commandes Sur Place",
+      "allow_takeaway": "Autoriser Commandes A Emporter",
+      "allow_pickup": "Autoriser Retrait Comptoir",
+      "kds_sound": "Alertes Sonores Cuisine",
+      "cash_enabled": "Paiement Especes Active",
+      "tax_inclusive": "Prix TTC",
+      "saved_msg": "Parametres mis a jour.",
+      "save_error": "Enregistrement impossible."
+    },
+    "billing_support": {
+      "manual_payment_title": "Soumettre un Paiement d Abonnement",
+      "ccp_baridimob": "CCP / BaridiMob",
+      "bank_transfer": "Virement Bancaire",
+      "cash": "Especes",
+      "reference_placeholder": "Numero de Reference Virement",
+      "submit_payment_proof": "Envoyer Justificatif",
+      "payment_history": "Historique des Paiements",
+      "open_ticket_title": "Ouvrir un Ticket Support",
+      "subject_placeholder": "Sujet",
+      "describe_request": "Decrivez votre demande...",
+      "submit_ticket": "Envoyer Ticket",
+      "payment_submitted": "Reference envoyee pour verification.",
+      "payment_error": "Envoi paiement impossible.",
+      "ticket_submitted": "Ticket support envoye.",
+      "ticket_error": "Creation ticket impossible."
+    },
+    "audit": {
+      "filter_placeholder": "Filtrer action...",
+      "refresh_aria": "Actualiser journaux",
+      "action_col": "Action",
+      "actor_col": "Acteur",
+      "ip_col": "IP",
+      "timestamp_col": "Date et Heure"
+    }
   },
   "studio": {
     "title": "Studio Menus",
@@ -624,7 +947,20 @@
     "refund_pending": "En Attente d Approbation",
     "refund_completed": "Termine",
     "collect_balance": "Encaisser Solde",
-    "item_notes": "Note article"
+    "item_notes": "Note article",
+    "cashier_label": "Caissier",
+    "customer_label": "Client",
+    "breakdown": "Repartition",
+    "type_col": "Type",
+    "method_col": "Methode",
+    "reason_col": "Motif",
+    "amount_col": "Montant",
+    "drawer_after_col": "Solde Apres",
+    "shift_history": "Historique des Shifts",
+    "register_col": "Caisse",
+    "refund_num": "Remboursement #",
+    "no_held_carts": "Aucun panier en attente.",
+    "minor_suffix": "mineur"
   },
   "invoices": {
     "title": "Factures Clients",
@@ -674,7 +1010,18 @@
     "original_invoice": "Facture d Origine",
     "pending_approval": "En Attente",
     "empty": "Aucune facture client emise pour le moment.",
-    "search_placeholder": "Rechercher par numero..."
+    "search_placeholder": "Rechercher par numero...",
+    "item_col": "Article",
+    "qty_col": "Qte",
+    "format_label": "Format",
+    "customer_tax_id": "NIF Client (optionnel)",
+    "customer_address": "Adresse Client (optionnel)",
+    "all_filter": "Toutes",
+    "max_qty": "max {qty}",
+    "order_required": "Veuillez saisir un ID ou UUID de commande.",
+    "issue_failed": "Echec emission facture.",
+    "load_failed": "Impossible de charger la facture.",
+    "credit_failed": "Echec emission avoir."
   },
   "billing": {
     "title": "Abonnement & Facturation Plateforme",
@@ -730,9 +1077,18 @@
     "connect_title": "Liens Officiels",
     "connect_subtitle": "Email direct, LinkedIn, portfolio GitHub et site personnel.",
     "highlights": [
-      { "value": "AR · FR · EN", "label": "Support Complet RTL & LTR" },
-      { "value": "QR · POS · KDS", "label": "Suite Restaurant Unifiee" },
-      { "value": "Algeria · 2026", "label": "Concu & Maintenu" }
+      {
+        "value": "AR · FR · EN",
+        "label": "Support Complet RTL & LTR"
+      },
+      {
+        "value": "QR · POS · KDS",
+        "label": "Suite Restaurant Unifiee"
+      },
+      {
+        "value": "Algeria · 2026",
+        "label": "Concu & Maintenu"
+      }
     ]
   },
   "downloads": {
@@ -757,7 +1113,16 @@
     "launch_tv": "Ouvrir Ecran TV",
     "rotate_token": "Renouveler Jeton",
     "promo_placeholder": "Titre de promotion...",
-    "add_slide": "Ajouter Diapo"
+    "add_slide": "Ajouter Diapo",
+    "res_fhd": "Full HD 1920x1080",
+    "res_qhd": "QHD 2560x1440",
+    "res_4k": "4K UHD 3840x2160",
+    "theme_dark_bistro": "Bistro Sombre (Contraste TV)",
+    "theme_warm": "Editorial Chaleureux",
+    "theme_clean": "Jour Lumineux",
+    "theme_kds": "Contraste File Cuisine",
+    "scan_qr_order": "Scannez le QR pour commander",
+    "live_orders": "Commandes en direct :"
   },
   "analytics": {
     "title": "Analytique & Rapports Avances",
@@ -782,5 +1147,49 @@
     "col_portal": "Compte & Apps",
     "col_legal": "Createur & Mentions",
     "rights": "© 2026 Restaurant OS — RestoFlow. Tous droits reserves."
+  },
+  "common": {
+    "fullscreen_enter": "Plein Ecran",
+    "fullscreen_exit": "Quitter Plein Ecran",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "create": "Creer",
+    "prev": "Precedent",
+    "next": "Suivant",
+    "close": "Fermer",
+    "enabled": "active",
+    "off": "desactive",
+    "active": "actif",
+    "paused": "en pause",
+    "available": "disponible",
+    "unavailable": "indisponible",
+    "success": "succes",
+    "failed": "echec",
+    "optional": "optionnel",
+    "site": "Site",
+    "price": "Prix",
+    "status": "Statut",
+    "action": "Action",
+    "actions": "Actions",
+    "group": "Groupe"
+  },
+  "sidebar": {
+    "developer_label": "Developpeur Plateforme",
+    "expand": "Deplier le menu",
+    "collapse": "Reduire le menu",
+    "navigation_label": "Navigation Laterale",
+    "group_operations": "Commandes & Caisses",
+    "group_menu_dining": "Menu, Tables & TV",
+    "group_finance": "Finances & Croissance",
+    "group_workspace": "Equipe & Parametres",
+    "pos_registers": "Caisses Enregistreuses",
+    "pos_history": "Ventes POS",
+    "pos_refunds": "Remboursements POS",
+    "invoice_issue": "Emettre une Facture",
+    "billing_history": "Historique Facturation",
+    "restaurant_command": "Portail Restaurant",
+    "developer_command": "Console Developpeur"
   }
 }

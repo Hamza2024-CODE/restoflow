@@ -107,7 +107,7 @@ async function submitMfaVerify(): Promise<void> {
                 </RouterLink>
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
                     <Lock class="h-3.5 w-3.5" />
-                    MFA Protected
+                    {{ t('public.dev_mfa_badge') }}
                 </span>
             </div>
 
@@ -126,14 +126,14 @@ async function submitMfaVerify(): Promise<void> {
                         :class="step === 'credentials' ? 'border-blue-500/50 bg-blue-500/10 text-white' : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'"
                     >
                         <KeyRound class="h-4 w-4 shrink-0" />
-                        <span class="text-xs font-semibold">1. Platform Owner Credentials</span>
+                        <span class="text-xs font-semibold">{{ t('public.dev_step_1') }}</span>
                     </div>
                     <div
                         class="flex items-center gap-3 rounded-2xl border p-3.5"
                         :class="step !== 'credentials' ? 'border-blue-500/50 bg-blue-500/10 text-white' : 'border-slate-800 bg-slate-900/60 text-slate-400'"
                     >
                         <ShieldCheck class="h-4 w-4 shrink-0" />
-                        <span class="text-xs font-semibold">2. Two-Factor TOTP Verification</span>
+                        <span class="text-xs font-semibold">{{ t('public.dev_step_2') }}</span>
                     </div>
                 </div>
             </div>
@@ -244,7 +244,7 @@ async function submitMfaVerify(): Promise<void> {
                         <div v-if="recoveryCodes.length > 0" class="rounded-2xl border border-emerald-500/35 bg-emerald-950/60 p-4 text-xs text-emerald-200">
                             <p class="flex items-center gap-1.5 font-bold">
                                 <CheckCircle2 class="h-4 w-4 text-emerald-400" />
-                                Recovery Codes (save now):
+                                {{ t('public.dev_recovery_title') }}
                             </p>
                             <p class="mt-2 font-mono leading-relaxed">{{ recoveryCodes.join('  ') }}</p>
                         </div>
@@ -270,7 +270,7 @@ async function submitMfaVerify(): Promise<void> {
             </main>
 
             <footer class="text-center font-mono text-[11px] text-slate-500">
-                Protected Platform Plane · Two-Factor Authentication Enforced
+                {{ t('public.dev_footer_note') }}
             </footer>
         </div>
     </div>

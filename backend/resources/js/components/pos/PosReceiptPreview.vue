@@ -79,11 +79,11 @@ function triggerPrint(): void {
                         <span>{{ receipt.table_label }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span>Cashier</span>
+                        <span>{{ t('pos.cashier_label') }}</span>
                         <span>{{ receipt.cashier_name }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span>Customer</span>
+                        <span>{{ t('pos.customer_label') }}</span>
                         <span>{{ receipt.customer_name }}</span>
                     </div>
                 </div>

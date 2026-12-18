@@ -47,7 +47,7 @@ onMounted(() => load(1));
                     <input
                         v-model="actionFilter"
                         type="text"
-                        placeholder="Filter action..."
+                        :placeholder="t('rest.audit.filter_placeholder')"
                         class="rounded-xl border py-2 ps-9 pe-3 text-xs focus:border-(--ros-primary) focus:outline-none"
                         :class="darkTheme ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white text-(--ros-text-primary)'"
                         @keyup.enter="load(1)"
@@ -55,7 +55,7 @@ onMounted(() => load(1));
                 </div>
                 <button
                     type="button"
-                    aria-label="Refresh audit logs"
+                    :aria-label="t('rest.audit.refresh_aria')"
                     class="inline-flex items-center gap-1.5 rounded-xl border border-(--ros-border) px-3 py-2 text-xs font-semibold"
                     @click="load(page)"
                 >
@@ -65,16 +65,16 @@ onMounted(() => load(1));
             </div>
         </div>
 
-        <div class="mt-6 overflow-x-auto rounded-2xl border" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">
+        <div class="mt-6 overflow-x-auto rounded-3xl" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
             <SkeletonLoader v-if="loading" variant="table" :count="6" :dark="darkTheme" />
             <div v-else-if="logs.length === 0" class="p-8 text-center text-xs text-(--ros-text-secondary)">{{ t('rest.empty_state') }}</div>
             <table v-else class="min-w-full divide-y divide-(--ros-border) text-xs">
                 <thead>
                     <tr>
-                        <th class="px-4 py-3 text-start font-semibold">Action</th>
-                        <th class="px-4 py-3 text-start font-semibold">Actor</th>
-                        <th class="px-4 py-3 text-start font-semibold">IP</th>
-                        <th class="px-4 py-3 text-end font-semibold">Timestamp</th>
+                        <th class="px-4 py-3 text-start font-semibold">{{ t('rest.audit.action_col') }}</th>
+                        <th class="px-4 py-3 text-start font-semibold">{{ t('rest.audit.actor_col') }}</th>
+                        <th class="px-4 py-3 text-start font-semibold">{{ t('rest.audit.ip_col') }}</th>
+                        <th class="px-4 py-3 text-end font-semibold">{{ t('rest.audit.timestamp_col') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-(--ros-border)">
@@ -89,9 +89,9 @@ onMounted(() => load(1));
         </div>
 
         <div v-if="lastPage > 1" class="mt-4 flex items-center justify-end gap-2 text-xs">
-            <button type="button" :disabled="page <= 1" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page - 1)">Prev</button>
-            <span class="font-mono">{{ page }} / {{ lastPage }}</span>
-            <button type="button" :disabled="page >= lastPage" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page + 1)">Next</button>
+            <button type="button" :disabled="page <= 1" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page - 1)">{{ t('common.prev') }}</button>
+            <span class="font-mono tabular-nums">{{ page }} / {{ lastPage }}</span>
+            <button type="button" :disabled="page >= lastPage" class="rounded-lg border border-(--ros-border) px-3 py-1 disabled:opacity-50" @click="load(page + 1)">{{ t('common.next') }}</button>
         </div>
     </RestaurantLayout>
 </template>

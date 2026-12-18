@@ -23,14 +23,14 @@ const isPrivacy = computed(() => route.path === '/privacy');
                     </h1>
                     <div class="mt-6 space-y-4 text-sm leading-relaxed text-(--ros-text-secondary)">
                         <template v-if="isPrivacy">
-                            <p>Restaurant OS processes restaurant owner, employee, and customer order records strictly within isolated tenant boundaries.</p>
-                            <p>Public QR ordering collects only the contact fields required to fulfill and track your order. IP telemetry on QR scan logs is stored as a one-way cryptographic hash.</p>
-                            <p>Payment card credentials are never stored in Restaurant OS databases; online checkouts delegate directly to verified payment providers.</p>
+                            <p>{{ t('public.privacy_p1') }}</p>
+                            <p>{{ t('public.privacy_p2') }}</p>
+                            <p>{{ t('public.privacy_p3') }}</p>
                         </template>
                         <template v-else>
-                            <p>Each restaurant tenant is responsible for the accuracy of its published menu catalog, pricing, allergen disclosures, and tax registration identifiers.</p>
-                            <p>Platform access is governed by active subscription status and compliance with security controls. Abuse, unauthorized cross-tenant probing, or automated scraping may result in account suspension.</p>
-                            <p>Issued invoices remain immutable historical records for regulatory compliance.</p>
+                            <p>{{ t('public.terms_p1') }}</p>
+                            <p>{{ t('public.terms_p2') }}</p>
+                            <p>{{ t('public.terms_p3') }}</p>
                         </template>
                     </div>
                 </div>

@@ -82,29 +82,29 @@ onMounted(load);
 </script>
 
 <template>
-    <RestaurantLayout>
+    <RestaurantLayout v-slot="{ darkTheme }">
         <div class="space-y-6">
             <div>
-                <h1 class="flex items-center gap-2.5 text-2xl font-bold text-(--ros-text-primary)">
+                <h1 class="flex items-center gap-2.5 text-2xl font-bold" :class="darkTheme ? 'text-white' : 'text-(--ros-text-primary)'">
                     <Tv class="h-6 w-6 text-(--ros-primary)" />
                     {{ t('signage.title') }}
                 </h1>
                 <p class="mt-1 text-sm text-(--ros-text-secondary)">{{ t('signage.subtitle') }}</p>
             </div>
 
-            <form class="grid gap-4 rounded-2xl border border-(--ros-border) bg-white p-5 sm:grid-cols-2 lg:grid-cols-5" @submit.prevent="handleCreate">
-                <input v-model="form.name" type="text" required :placeholder="t('signage.screen_name')" class="rounded-xl border border-(--ros-border) px-3 py-2 text-sm" />
-                <input v-model="form.code" type="text" required :placeholder="t('signage.screen_code')" class="rounded-xl border border-(--ros-border) px-3 py-2 font-mono text-sm uppercase" />
-                <select v-model="form.resolution_preset" class="rounded-xl border border-(--ros-border) bg-white px-3 py-2 text-sm">
-                    <option value="1920x1080">Full HD 1920x1080</option>
-                    <option value="2560x1440">QHD 2560x1440</option>
-                    <option value="3840x2160">4K UHD 3840x2160</option>
+            <form class="grid gap-4 rounded-3xl p-5 sm:grid-cols-2 lg:grid-cols-5" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'" @submit.prevent="handleCreate">
+                <input v-model="form.name" type="text" required :placeholder="t('signage.screen_name')" class="rounded-xl border border-(--ros-border) px-3 py-2 text-sm" :class="darkTheme ? 'border-slate-700 bg-slate-950 text-slate-100' : 'bg-white'" />
+                <input v-model="form.code" type="text" required :placeholder="t('signage.screen_code')" class="rounded-xl border border-(--ros-border) px-3 py-2 font-mono text-sm uppercase" :class="darkTheme ? 'border-slate-700 bg-slate-950 text-slate-100' : 'bg-white'" />
+                <select v-model="form.resolution_preset" class="rounded-xl border border-(--ros-border) px-3 py-2 text-sm" :class="darkTheme ? 'border-slate-700 bg-slate-950 text-slate-100' : 'bg-white'">
+                    <option value="1920x1080">{{ t('signage.res_fhd') }}</option>
+                    <option value="2560x1440">{{ t('signage.res_qhd') }}</option>
+                    <option value="3840x2160">{{ t('signage.res_4k') }}</option>
                 </select>
-                <select v-model="form.theme_preset" class="rounded-xl border border-(--ros-border) bg-white px-3 py-2 text-sm">
-                    <option value="dark_bistro">Dark Bistro (TV High Contrast)</option>
-                    <option value="warm_editorial">Warm Editorial</option>
-                    <option value="clean_light">Clean Daylight</option>
-                    <option value="high_contrast_kds">Kitchen Queue Contrast</option>
+                <select v-model="form.theme_preset" class="rounded-xl border border-(--ros-border) px-3 py-2 text-sm" :class="darkTheme ? 'border-slate-700 bg-slate-950 text-slate-100' : 'bg-white'">
+                    <option value="dark_bistro">{{ t('signage.theme_dark_bistro') }}</option>
+                    <option value="warm_editorial">{{ t('signage.theme_warm') }}</option>
+                    <option value="clean_light">{{ t('signage.theme_clean') }}</option>
+                    <option value="high_contrast_kds">{{ t('signage.theme_kds') }}</option>
                 </select>
                 <button
                     type="submit"
@@ -118,8 +118,8 @@ onMounted(load);
 
             <p v-if="errorMsg" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ errorMsg }}</p>
 
-            <SkeletonLoader v-if="loading" variant="cards" :columns="2" :count="2" />
-            <div v-else-if="screens.length === 0" class="rounded-2xl border border-(--ros-border) bg-white p-8 text-center text-sm text-(--ros-text-secondary)">
+            <SkeletonLoader v-if="loading" variant="cards" :columns="2" :count="2" :dark="darkTheme" />
+            <div v-else-if="screens.length === 0" class="rounded-3xl p-8 text-center text-sm text-(--ros-text-secondary)" :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'">
                 {{ t('signage.empty') }}
             </div>
 
@@ -127,7 +127,8 @@ onMounted(load);
                 <article
                     v-for="scr in screens"
                     :key="scr.uuid"
-                    class="rounded-2xl border border-(--ros-border) bg-white p-5 space-y-4"
+                    class="rounded-3xl p-5 space-y-4"
+                    :class="darkTheme ? 'border border-slate-800 bg-slate-900/90' : 'ros-glass'"
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -135,7 +136,7 @@ onMounted(load);
                                 <Monitor class="h-5 w-5" />
                             </span>
                             <div>
-                                <h2 class="text-base font-bold text-(--ros-text-primary)">{{ scr.name }}</h2>
+                                <h2 class="text-base font-bold" :class="darkTheme ? 'text-white' : 'text-(--ros-text-primary)'">{{ scr.name }}</h2>
                                 <p class="font-mono text-xs text-(--ros-text-secondary)">
                                     {{ scr.code }} · {{ scr.resolution_preset }} · {{ scr.theme_preset }}
                                 </p>
@@ -151,7 +152,7 @@ onMounted(load);
                         </RouterLink>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-(--ros-bg-light) px-3.5 py-2.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-xs" :class="darkTheme ? 'bg-slate-800/80' : 'bg-(--ros-bg-light)'">
                         <span class="truncate font-mono text-(--ros-text-secondary)">/display/{{ scr.public_token }}</span>
                         <button
                             type="button"
@@ -169,6 +170,7 @@ onMounted(load);
                             type="text"
                             :placeholder="t('signage.promo_placeholder')"
                             class="flex-1 rounded-xl border border-(--ros-border) px-3 py-2 text-xs"
+                            :class="darkTheme ? 'border-slate-700 bg-slate-950 text-slate-100' : 'bg-white'"
                         />
                         <button
                             type="button"

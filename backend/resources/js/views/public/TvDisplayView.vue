@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { ChefHat, Clock, Maximize2, Minimize2, QrCode, Tv } from 'lucide-vue-next';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { fetchPublicDisplay, type PublicDisplayPayload } from '@/services/signageService';
 import { formatMoney, pickLocalized } from '@/services/invoiceService';
 
 const route = useRoute();
+const { t } = useI18n();
 const payload = ref<PublicDisplayPayload | null>(null);
 const loading = ref(true);
 const errorMsg = ref('');
@@ -125,7 +127,7 @@ onUnmounted(() => {
                     <button
                         type="button"
                         class="rounded-2xl border border-white/20 bg-white/10 p-3 hover:bg-white/20"
-                        aria-label="Toggle fullscreen"
+                        :aria-label="t('common.fullscreen_enter', {}, { locale: localeCode })"
                         @click="toggleFullscreen"
                     >
                         <Minimize2 v-if="isFullscreen" class="h-6 w-6" />
@@ -191,7 +193,7 @@ onUnmounted(() => {
 
                     <div v-if="payload.screen.show_qr_order_callout" class="flex items-center justify-between gap-4 rounded-3xl border border-blue-400/30 bg-(--ros-primary)/20 p-5">
                         <div>
-                            <p class="text-lg font-bold">Scan QR to Order</p>
+                            <p class="text-lg font-bold">{{ t('signage.scan_qr_order', {}, { locale: localeCode }) }}</p>
                             <p class="font-mono text-xs opacity-80">{{ payload.restaurant.qr_path }}</p>
                         </div>
                         <QrCode class="h-12 w-12 shrink-0 text-blue-300" />
@@ -206,7 +208,7 @@ onUnmounted(() => {
             >
                 <span class="inline-flex items-center gap-2 font-bold text-(--ros-success)">
                     <ChefHat class="h-5 w-5" />
-                    <span>Live Orders:</span>
+                    <span>{{ t('signage.live_orders', {}, { locale: localeCode }) }}</span>
                 </span>
                 <span
                     v-for="q in payload.kitchen_queue"

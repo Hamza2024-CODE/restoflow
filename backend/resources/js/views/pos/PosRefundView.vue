@@ -58,12 +58,12 @@ onMounted(loadRefunds);
                 <table class="w-full text-xs">
                     <thead class="border-b opacity-75" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
                         <tr>
-                            <th class="py-2.5 text-start">Refund #</th>
+                            <th class="py-2.5 text-start">{{ t('pos.refund_num') }}</th>
                             <th class="py-2.5 text-start">{{ t('orders.order_number') }}</th>
                             <th class="py-2.5 text-start">{{ t('pos.refund_reason') }}</th>
                             <th class="py-2.5 text-start">{{ t('orders.status') }}</th>
                             <th class="py-2.5 text-end">{{ t('pos.movement_amount') }}</th>
-                            <th class="py-2.5 text-end">Action</th>
+                            <th class="py-2.5 text-end">{{ t('common.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>

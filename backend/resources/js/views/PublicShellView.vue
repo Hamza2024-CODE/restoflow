@@ -177,16 +177,16 @@ onUnmounted(() => {
                         />
                         <div class="mt-3 grid grid-cols-3 gap-2.5 px-1 pb-1 text-center text-xs">
                             <div class="rounded-2xl border border-white/10 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                                <p class="font-bold text-teal-300">QR Menus</p>
-                                <p class="mt-0.5 text-[11px] text-slate-200">AR · FR · EN</p>
+                                <p class="font-bold text-teal-300">{{ t('home.hero_qr_title') }}</p>
+                                <p class="mt-0.5 text-[11px] text-slate-200">{{ t('home.hero_qr_sub') }}</p>
                             </div>
                             <div class="rounded-2xl border border-white/10 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                                <p class="font-bold text-sky-300">KDS & POS</p>
-                                <p class="mt-0.5 text-[11px] text-slate-200">Touch & 4K</p>
+                                <p class="font-bold text-sky-300">{{ t('home.hero_kds_title') }}</p>
+                                <p class="mt-0.5 text-[11px] text-slate-200">{{ t('home.hero_kds_sub') }}</p>
                             </div>
                             <div class="rounded-2xl border border-white/10 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                                <p class="font-bold text-emerald-300">Web & Mobile</p>
-                                <p class="mt-0.5 text-[11px] text-slate-200">Installable PWA</p>
+                                <p class="font-bold text-emerald-300">{{ t('home.hero_web_title') }}</p>
+                                <p class="mt-0.5 text-[11px] text-slate-200">{{ t('home.hero_web_sub') }}</p>
                             </div>
                         </div>
                     </div>
@@ -261,7 +261,7 @@ onUnmounted(() => {
                 <div>
                     <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
                         <CreditCard class="h-4 w-4" />
-                        <span>SaaS Subscriptions</span>
+                        <span>{{ t('home.saas_badge') }}</span>
                     </span>
                     <h2 class="mt-1 text-3xl font-bold tracking-tight text-(--ros-text-primary)">{{ t('home.plans_heading') }}</h2>
                 </div>
@@ -302,7 +302,7 @@ onUnmounted(() => {
                                 class="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700"
                             >
                                 <Sparkles class="h-3 w-3" />
-                                Popular
+                                {{ t('home.popular_badge') }}
                             </span>
                             <span v-else-if="plan.trial_days > 0" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-(--ros-success)">
                                 {{ t('home.trial_days', { days: plan.trial_days }) }}
