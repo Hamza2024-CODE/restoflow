@@ -36,6 +36,10 @@ import CreditNoteView from '@/views/invoices/CreditNoteView.vue';
 import SubscriptionOverviewView from '@/views/billing/SubscriptionOverviewView.vue';
 import SubscriptionPlansView from '@/views/billing/SubscriptionPlansView.vue';
 import BillingHistoryView from '@/views/billing/BillingHistoryView.vue';
+import DownloadsView from '@/views/DownloadsView.vue';
+import SignageManagementView from '@/views/signage/SignageManagementView.vue';
+import TvDisplayView from '@/views/public/TvDisplayView.vue';
+import RestaurantAnalyticsView from '@/views/restaurant/RestaurantAnalyticsView.vue';
 import PublicMenuView from '@/views/public/PublicMenuView.vue';
 import PublicQrResolveView from '@/views/public/PublicQrResolveView.vue';
 import PublicOrderTrackingView from '@/views/public/PublicOrderTrackingView.vue';
@@ -55,6 +59,7 @@ export const router = createRouter({
         { path: '/features', name: 'features', component: FeaturesView },
         { path: '/pricing', name: 'pricing', component: PricingView },
         { path: '/demos', name: 'demos', component: DemosView },
+        { path: '/downloads', name: 'downloads', component: DownloadsView },
         { path: '/about', name: 'about', component: AboutView },
         { path: '/contact', name: 'contact', component: ContactView },
         { path: '/terms', name: 'terms', component: LegalView },
@@ -62,6 +67,7 @@ export const router = createRouter({
         { path: '/m/:restaurantSlug/:menuSlug?', name: 'public.menu', component: PublicMenuView },
         { path: '/q/:token', name: 'public.qr', component: PublicQrResolveView },
         { path: '/track/:trackingToken', name: 'public.track', component: PublicOrderTrackingView },
+        { path: '/display/:token', name: 'public.display', component: TvDisplayView },
 
         { path: '/login', name: 'login', component: TenantLoginView },
         { path: '/register', name: 'register', component: RegisterRestaurantView },
@@ -83,6 +89,8 @@ export const router = createRouter({
         { path: '/restaurant/billing', name: 'restaurant.billing', component: SubscriptionOverviewView, meta: { requiresTenantAuth: true } },
         { path: '/restaurant/billing/plans', name: 'restaurant.billing.plans', component: SubscriptionPlansView, meta: { requiresTenantAuth: true } },
         { path: '/restaurant/billing/history', name: 'restaurant.billing.history', component: BillingHistoryView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/signage', name: 'restaurant.signage', component: SignageManagementView, meta: { requiresTenantAuth: true } },
+        { path: '/app/analytics', name: 'app.analytics', component: RestaurantAnalyticsView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus', name: 'app.menus', component: RestaurantMenusView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus/:id/studio', name: 'app.menus.studio', component: MenuStudioView, meta: { requiresTenantAuth: true } },
         { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },

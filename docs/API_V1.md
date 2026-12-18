@@ -127,3 +127,9 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `GET /api/v1/platform/billing/payments`, `GET /api/v1/platform/billing/cycles` — Subscription payments and billing cycles (`billing.payments.view`).
 - `POST /api/v1/webhooks/payments/{provider}` — Public HMAC-SHA256 signed webhook receiver with timestamp replay protection & atomic deduplication.
 - Developer Admin (`/api/v1/developer/billing/*`): `GET /invoices`, `POST /invoices/{platformInvoice}/mark-paid`, `GET /webhooks`, `POST /process-cycles` (`platform.billing.*`).
+
+### Phase 9 & 10: Mobile Distribution, 4K TV Signage & Executive Analytics
+- `GET /api/v1/public/apps`, `GET /api/v1/public/apps/{app}/download` — App distribution metadata (Android APK artifact status + SHA-256 + iOS/Android PWA install details) and binary APK download when uploaded.
+- `GET /api/v1/public/display/{token}` — Public 1080p/1440p/4K TV signage display payload resolving unguessable `tv_*` token cleanly (categories, dish imagery, slides, optional kitchen ready strip; zero PII).
+- `GET|POST /api/v1/restaurant/signage/screens`, `PATCH|DELETE /api/v1/restaurant/signage/screens/{screen}`, `POST /api/v1/restaurant/signage/screens/{screen}/rotate-token`, `POST /api/v1/restaurant/signage/screens/{screen}/slides`, `DELETE /api/v1/restaurant/signage/screens/{screen}/slides/{slide}` — Tenant-scoped signage management (`signage.view` / `signage.manage`).
+- `GET /api/v1/restaurant/analytics/overview?range=today|7d|30d|90d` — Tenant-scoped executive revenue, channel mix, payment breakdown, top products, hourly demand, KDS prep average, and QR conversion metrics (`reports.view` / `pos.reports.view`).

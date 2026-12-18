@@ -12,3 +12,7 @@ app.use(router);
 app.use(i18n);
 
 app.mount('#app');
+
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator && import.meta.env.PROD) {
+    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+}

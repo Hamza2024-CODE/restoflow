@@ -1,0 +1,2 @@
+# Production VPS Crontab Entry for RestoFlow Scheduler (runs billing:process-cycles hourly)
+* * * * * cd /var/www/restoflow/backend && php artisan schedule:run >> /dev/null 2>&1

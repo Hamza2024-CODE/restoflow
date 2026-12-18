@@ -1,0 +1,45 @@
+{
+  "name": "Restaurant OS — RestoFlow",
+  "short_name": "RestoFlow",
+  "description": "Multi-tenant digital restaurant menu, POS, KDS, invoicing, and subscription SaaS platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F172A",
+  "theme_color": "#3B82F6",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "RestoFlow POS",
+      "short_name": "POS",
+      "url": "/restaurant/pos",
+      "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "RestoFlow Kitchen",
+      "short_name": "Kitchen",
+      "url": "/restaurant/kitchen",
+      "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Restaurant Portal",
+      "short_name": "Manager",
+      "url": "/app",
+      "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

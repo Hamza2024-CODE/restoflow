@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\V1\DeveloperPortalController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PaymentWebhookController;
 use App\Http\Controllers\Api\V1\PlatformBillingController;
+use App\Http\Controllers\Api\V1\PublicAppController;
+use App\Http\Controllers\Api\V1\PublicDisplayController;
 use App\Http\Controllers\Api\V1\PublicMenuController;
 use App\Http\Controllers\Api\V1\PublicOrderingController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
@@ -15,6 +17,7 @@ use App\Http\Controllers\Api\V1\Restaurant\MenuStudioController;
 use App\Http\Controllers\Api\V1\Restaurant\PosRefundAndReportController;
 use App\Http\Controllers\Api\V1\Restaurant\PosRegisterController;
 use App\Http\Controllers\Api\V1\Restaurant\PosTerminalController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantAnalyticsController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantAuditController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
@@ -23,6 +26,7 @@ use App\Http\Controllers\Api\V1\Restaurant\RestaurantDiscountController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantInvoiceController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantOrderController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantQrCodeController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantSignageController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantStaffController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantTableController;
 use App\Http\Controllers\Api\V1\TenantContextController;
@@ -33,6 +37,11 @@ Route::get('/health', [HealthController::class, 'health'])->name('health');
 Route::prefix('public')->name('public.')->group(function (): void {
     Route::get('/plans', [PublicWebsiteController::class, 'plans'])->name('plans');
     Route::get('/demos', [PublicWebsiteController::class, 'demos'])->name('demos');
+    Route::get('/apps', [PublicAppController::class, 'catalog'])->name('apps.index');
+    Route::get('/apps/{app}/download', [PublicAppController::class, 'download'])->name('apps.download');
+    Route::get('/display/{token}', [PublicDisplayController::class, 'show'])
+        ->middleware('throttle:public-qr')
+        ->name('display.show');
     Route::get('/menus/{restaurantSlug}/{menuSlug?}', [PublicMenuController::class, 'show'])
         ->name('menus.show');
     Route::get('/qr/{token}', [PublicOrderingController::class, 'resolveQr'])
@@ -535,6 +544,22 @@ Route::prefix('restaurant')
             ->name('credit-notes.approve');
         Route::get('/credit-notes/{creditNote}/pdf', [RestaurantInvoiceController::class, 'creditNotePdf'])
             ->name('credit-notes.pdf');
+
+        // Phase 10: Large Display / 4K TV Signage & Executive Analytics
+        Route::prefix('signage')->name('signage.')->group(function (): void {
+            Route::get('/screens', [RestaurantSignageController::class, 'index'])->name('screens.index');
+            Route::post('/screens', [RestaurantSignageController::class, 'store'])
+                ->middleware('tenant.operational')
+                ->name('screens.store');
+            Route::patch('/screens/{screen}', [RestaurantSignageController::class, 'update'])->name('screens.update');
+            Route::post('/screens/{screen}/rotate-token', [RestaurantSignageController::class, 'rotateToken'])->name('screens.rotate-token');
+            Route::post('/screens/{screen}/slides', [RestaurantSignageController::class, 'storeSlide'])
+                ->middleware('tenant.operational')
+                ->name('slides.store');
+            Route::delete('/screens/{screen}/slides/{slide}', [RestaurantSignageController::class, 'destroySlide'])->name('slides.destroy');
+            Route::delete('/screens/{screen}', [RestaurantSignageController::class, 'destroy'])->name('screens.destroy');
+        });
+        Route::get('/analytics/overview', [RestaurantAnalyticsController::class, 'overview'])->name('analytics.overview');
 
         // Phase 3: Discounts & Coupons
         Route::get('/discounts', [RestaurantDiscountController::class, 'index'])

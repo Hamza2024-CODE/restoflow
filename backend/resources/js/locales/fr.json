@@ -8,6 +8,7 @@
     "features": "Fonctionnalites",
     "demos": "Demonstrations",
     "pricing": "Tarifs",
+    "downloads": "Apps & APK",
     "about": "A Propos",
     "contact": "Contact",
     "restaurant_login": "Connexion",
@@ -43,6 +44,14 @@
       "products": "{count} produits",
       "staff": "{count} employes",
       "tables": "{count} tables"
+    },
+    "gallery": {
+      "tablet_title": "Gestionnaire, POS & Cuisine Unifies",
+      "tablet_desc": "Interfaces tablette et mobile synchronisees en temps reel par restaurant.",
+      "dish_title": "Photographie Culinaire",
+      "dish_desc": "Vitrines visuelles haute definition pour menus QR et ecrans muraux.",
+      "signage_title": "Affichage TV 4K 16:9",
+      "signage_desc": "Panneaux de menu paysage et suivi des commandes pretes."
     }
   },
   "public": {
@@ -148,7 +157,9 @@
       "kitchen": "RestoFlow Kitchen",
       "pos": "RestoFlow POS",
       "invoices": "Factures Clients",
-      "subscription_plans": "Abonnement & Forfaits"
+      "subscription_plans": "Abonnement & Forfaits",
+      "signage": "Ecrans TV 4K",
+      "analytics": "Analytique"
     },
     "status_pending": "Votre restaurant est en attente de validation. La consultation reste ouverte et les operations seront activees des validation.",
     "theme_light": "Clair",
@@ -686,5 +697,53 @@
     "date": "Date",
     "provider": "Fournisseur",
     "separate_domain_note": "La facturation SaaS plateforme utilise des sequences independantes strictement separees des factures clients POS."
+  },
+  "developer_card": {
+    "badge": "Architecte Plateforme & Mainteneur",
+    "role": "Architecte Full-Stack Senior & Ingenieur Systemes",
+    "bio": "Conception et developpement de Restaurant OS avec isolation multi-locataires stricte, facturation immuable, orchestration cuisine et support Arabe RTL / Francais / Anglais.",
+    "connect_title": "Me Contacter"
+  },
+  "downloads": {
+    "badge": "Distribution Mobile & Tablette",
+    "title": "Telecharger APK ou Installer sur iOS et Android",
+    "subtitle": "Installez RestoFlow en application autonome sur iOS/Android ou compilez les APK Flutter pour Gerant et Cuisine.",
+    "install_ios_pwa": "Installer App Web iOS / Android",
+    "installed": "Installe sur l appareil",
+    "ios_guide_title": "Installation iPhone & iPad (Safari)",
+    "ios_guide_steps": "Appuyez sur Partager dans Safari puis sur 'Sur l ecran d accueil' pour lancer RestoFlow en plein ecran sur iOS.",
+    "apk_ready": "APK Pret",
+    "apk_source_ready": "Code Flutter Pret",
+    "download_apk": "Telecharger APK",
+    "apk_pending_build": "Compiler APK via Flutter SDK",
+    "open_pwa": "Installer App Web"
+  },
+  "signage": {
+    "title": "Affichage Grand Ecran & TV 4K",
+    "subtitle": "Configurez vos ecrans 1080p, 1440p et 4K, diapositives promo et barre de commandes cuisine.",
+    "screen_name": "Nom de l Ecran",
+    "screen_code": "Code (ex: TV-MAIN)",
+    "add_screen": "Ajouter Ecran TV",
+    "empty": "Aucun ecran configure pour le moment.",
+    "launch_tv": "Ouvrir Ecran TV",
+    "rotate_token": "Renouveler Jeton",
+    "promo_placeholder": "Titre de promotion...",
+    "add_slide": "Ajouter Diapo"
+  },
+  "analytics": {
+    "title": "Analytique & Rapports Avances",
+    "subtitle": "Suivez le revenu net, canaux, methodes de paiement, temps de cuisine et conversion QR.",
+    "range_today": "Aujourd hui",
+    "range_7d": "7 Derniers Jours",
+    "range_30d": "30 Derniers Jours",
+    "range_90d": "90 Derniers Jours",
+    "export_csv": "Exporter CSV",
+    "net_revenue": "Revenu Net",
+    "orders": "Commandes",
+    "avg_prep": "Temps Cuisine Moyen",
+    "qr_conversion": "Taux Conversion QR",
+    "hourly_peaks": "Distribution Horaire",
+    "top_products": "Produits les Plus Vendus",
+    "payment_methods": "Repartition Paiements"
   }
 }

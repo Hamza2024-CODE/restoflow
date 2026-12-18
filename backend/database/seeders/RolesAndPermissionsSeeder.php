@@ -38,6 +38,8 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'menu.manage', 'module' => 'menus', 'guard_scope' => 'restaurant', 'description' => 'Create and organize menus'],
             ['name' => 'menu.studio.edit', 'module' => 'menus', 'guard_scope' => 'restaurant', 'description' => 'Edit Menu Studio drafts and layouts'],
             ['name' => 'menu.publish', 'module' => 'menus', 'guard_scope' => 'restaurant', 'description' => 'Publish and restore Menu Studio versions'],
+            ['name' => 'signage.view', 'module' => 'signage', 'guard_scope' => 'restaurant', 'description' => 'View restaurant TV screens and digital signage playlists'],
+            ['name' => 'signage.manage', 'module' => 'signage', 'guard_scope' => 'restaurant', 'description' => 'Create, configure, rotate tokens, and manage TV signage playlists'],
             ['name' => 'catalog.manage', 'module' => 'catalog', 'guard_scope' => 'restaurant', 'description' => 'Manage categories, products, variations, extras, and availability'],
             ['name' => 'tables.view', 'module' => 'tables', 'guard_scope' => 'restaurant', 'description' => 'View tables and floor zones'],
             ['name' => 'tables.manage', 'module' => 'tables', 'guard_scope' => 'restaurant', 'description' => 'Create, edit, and update table status'],
@@ -140,6 +142,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'permissions' => [
                     'restaurant.dashboard.view', 'restaurant.profile.manage', 'restaurant.settings.manage',
                     'restaurant.staff.manage', 'menu.manage', 'menu.studio.edit', 'menu.publish',
+                    'signage.view', 'signage.manage',
                     'catalog.manage', 'tables.view', 'tables.manage', 'qr.view', 'qr.manage',
                     'orders.view', 'orders.manage', 'kitchen.view', 'kitchen.update', 'kitchen.manage',
                     'kitchen.orders.view', 'kitchen.orders.update', 'kitchen.items.update',
@@ -161,6 +164,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'Designs visual menus, categories, products, and QR codes',
                 'permissions' => [
                     'restaurant.dashboard.view', 'menu.manage', 'menu.studio.edit', 'menu.publish',
+                    'signage.view', 'signage.manage',
                     'catalog.manage', 'qr.view', 'qr.manage',
                 ],
             ],

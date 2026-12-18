@@ -20,6 +20,7 @@ use App\Models\QrCode;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
 use App\Models\RestaurantTable;
+use App\Models\SignageScreen;
 use App\Models\Subscription;
 use App\Models\SupportTicket;
 use App\Policies\AuditLogPolicy;
@@ -40,6 +41,7 @@ use App\Policies\QrCodePolicy;
 use App\Policies\RestaurantMembershipPolicy;
 use App\Policies\RestaurantPolicy;
 use App\Policies\RestaurantTablePolicy;
+use App\Policies\SignageScreenPolicy;
 use App\Policies\SubscriptionPolicy;
 use App\Policies\SupportTicketPolicy;
 use App\Support\TenantContext;
@@ -78,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(CreditNote::class, CreditNotePolicy::class);
         Gate::policy(PlatformInvoice::class, PlatformInvoicePolicy::class);
         Gate::policy(Subscription::class, SubscriptionPolicy::class);
+        Gate::policy(SignageScreen::class, SignageScreenPolicy::class);
 
         RateLimiter::for('auth-login', function (Request $request) {
             $email = mb_strtolower((string) $request->input('email', ''));

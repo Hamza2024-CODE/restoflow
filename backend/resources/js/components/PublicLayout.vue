@@ -15,6 +15,7 @@ const navLinks = [
     { to: '/features', key: 'nav.features' },
     { to: '/demos', key: 'nav.demos' },
     { to: '/pricing', key: 'nav.pricing' },
+    { to: '/downloads', key: 'nav.downloads' },
     { to: '/about', key: 'nav.about' },
     { to: '/contact', key: 'nav.contact' },
 ];
@@ -111,13 +112,18 @@ const navLinks = [
         <footer class="border-t border-(--ros-border) bg-white">
             <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-(--ros-text-secondary) sm:flex-row sm:items-center sm:px-6 lg:px-8">
                 <div>
-                    <p class="font-semibold text-(--ros-text-primary)">Restaurant OS</p>
+                    <p class="font-semibold text-(--ros-text-primary)">Restaurant OS — RestoFlow</p>
                     <p class="mt-1">{{ t('brand.tagline') }}</p>
+                    <p class="mt-1 font-mono text-[11px] text-(--ros-text-primary)">
+                        Built by <strong>Hamza Boubakar Seddik</strong> · Algeria · 2026
+                    </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-4">
                     <RouterLink to="/features" class="hover:text-(--ros-text-primary)">{{ t('nav.features') }}</RouterLink>
                     <RouterLink to="/pricing" class="hover:text-(--ros-text-primary)">{{ t('nav.pricing') }}</RouterLink>
+                    <RouterLink to="/downloads" class="hover:text-(--ros-text-primary)">{{ t('nav.downloads') }}</RouterLink>
                     <RouterLink to="/demos" class="hover:text-(--ros-text-primary)">{{ t('nav.demos') }}</RouterLink>
+                    <RouterLink to="/about" class="hover:text-(--ros-text-primary)">{{ t('nav.about') }}</RouterLink>
                     <RouterLink to="/contact" class="hover:text-(--ros-text-primary)">{{ t('nav.contact') }}</RouterLink>
                     <RouterLink to="/terms" class="hover:text-(--ros-text-primary)">{{ t('nav.terms') }}</RouterLink>
                     <RouterLink to="/privacy" class="hover:text-(--ros-text-primary)">{{ t('nav.privacy') }}</RouterLink>

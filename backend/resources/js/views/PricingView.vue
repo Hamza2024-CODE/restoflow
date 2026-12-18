@@ -2,8 +2,9 @@
 import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { Check } from 'lucide-vue-next';
+import { Check, Sparkles } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
+import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 import { api } from '@/services/api';
 import type { LocaleCode, PlanSummary } from '@/types';
 
@@ -59,7 +60,16 @@ onMounted(async () => {
                     :class="plan.is_featured ? 'border-(--ros-primary) ring-2 ring-blue-500/20' : 'border-(--ros-border)'"
                 >
                     <div>
-                        <h2 class="text-lg font-bold text-(--ros-text-primary)">{{ pickLocalized(plan.name) }}</h2>
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-lg font-bold text-(--ros-text-primary)">{{ pickLocalized(plan.name) }}</h2>
+                            <span
+                                v-if="plan.is_featured"
+                                class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-(--ros-primary)"
+                            >
+                                <Sparkles class="h-3 w-3" />
+                                Pro
+                            </span>
+                        </div>
                         <p class="mt-2 text-xs text-(--ros-text-secondary)">{{ pickLocalized(plan.description) }}</p>
                         <div class="mt-4 flex items-baseline gap-1">
                             <span class="text-2xl font-bold text-(--ros-text-primary)">
@@ -85,5 +95,7 @@ onMounted(async () => {
                 </article>
             </div>
         </section>
+
+        <DeveloperProfileCard />
     </PublicLayout>
 </template>

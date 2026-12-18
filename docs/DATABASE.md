@@ -127,6 +127,7 @@ erDiagram
 - `subscription_items`, `billing_cycles` (`UNIQUE(subscription_id, period_start, period_end)` & unique `idempotency_key`), `platform_invoices` (unique `PLAT-YYYY-NNNNNN` sequence isolated from POS), `subscription_events`, `subscription_usage_snapshots`, and `payment_webhook_events` (`UNIQUE(provider, external_event_id)`).
 - `restaurant_settings`: Extended with `legal_entity_form`, `statistical_id_nis`, `tax_article_number`, `share_capital_text`, `tax_regime`, `invoice_prefix`, `credit_note_prefix`, `invoice_number_format`, `legal_footer_note`.
 - `subscriptions`: Extended with `past_due_at`, `grace_ends_at`, `pending_plan_id`, `pending_billing_cycle`, `scheduled_change_at`, `auto_renew`, `billing_retry_count`, `last_retry_at`, `next_billing_at`.
+- `signage_screens` & `signage_slides` (Phase 10): Tenant-scoped 1080p/1440p/4K digital signage screens (`UNIQUE(restaurant_id, code)`, unique 64-char `public_token`) and playlist slides referencing categories/products and promo banners.
 - `payments` & `payment_transactions`: Idempotent payment adapter records (`UNIQUE(idempotency_key)`), POS session/cashier linkage, `received_minor`, `change_due_minor`, and sanitized transaction logs.
 - `notifications`: Tenant-indexed Laravel notifications.
 - `support_tickets` & `support_ticket_messages`: Restaurant-to-developer support ticketing.

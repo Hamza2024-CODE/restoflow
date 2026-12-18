@@ -156,18 +156,24 @@ onMounted(async () => {
                             :class="viewportMode === 'mobile' ? 'grid-cols-1' : 'sm:grid-cols-2'"
                         >
                             <button
-                                v-for="product in category.products"
+                                v-for="(product, pIdx) in category.products"
                                 :key="product.id"
                                 type="button"
-                                class="rounded-xl border border-(--ros-border) bg-(--ros-bg-light) p-4 text-start transition hover:border-(--ros-primary)"
+                                class="overflow-hidden rounded-xl border border-(--ros-border) bg-(--ros-bg-light) text-start transition hover:border-(--ros-primary)"
                                 @click="selectedProduct = product"
                             >
-                                <div class="flex items-start justify-between gap-3">
-                                    <h4 class="text-sm font-bold text-(--ros-text-primary)">{{ pick(product.name) }}</h4>
-                                    <span class="shrink-0 font-mono text-xs font-bold text-(--ros-primary)">
-                                        {{ formatPrice(product.base_price_minor, activeRestaurant.currency_code) }}
-                                    </span>
-                                </div>
+                                <img
+                                    :src="pIdx % 2 === 0 ? '/images/dish-lamb-platter.jpg' : '/images/dish-mezze-feast.jpg'"
+                                    :alt="pick(product.name)"
+                                    class="aspect-video w-full object-cover"
+                                />
+                                <div class="p-4">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <h4 class="text-sm font-bold text-(--ros-text-primary)">{{ pick(product.name) }}</h4>
+                                        <span class="shrink-0 font-mono text-xs font-bold text-(--ros-primary)">
+                                            {{ formatPrice(product.base_price_minor, activeRestaurant.currency_code) }}
+                                        </span>
+                                    </div>
                                 <p class="mt-1.5 text-xs text-(--ros-text-secondary)">{{ pick(product.description) }}</p>
                                 <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-(--ros-text-secondary)">
                                     <span v-if="product.prep_time_minutes" class="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 border border-(--ros-border)">
@@ -177,6 +183,7 @@ onMounted(async () => {
                                     <span v-for="tag in product.tags" :key="tag" class="rounded bg-white px-2 py-0.5 border border-(--ros-border) uppercase">
                                         {{ tag }}
                                     </span>
+                                </div>
                                 </div>
                             </button>
                         </div>

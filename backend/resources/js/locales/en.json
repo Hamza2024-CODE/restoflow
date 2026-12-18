@@ -8,6 +8,7 @@
     "features": "Features",
     "demos": "Demos",
     "pricing": "Pricing",
+    "downloads": "Apps & APK",
     "about": "About",
     "contact": "Contact",
     "restaurant_login": "Sign In",
@@ -43,6 +44,14 @@
       "products": "{count} products",
       "staff": "{count} staff",
       "tables": "{count} tables"
+    },
+    "gallery": {
+      "tablet_title": "Unified Manager, POS & KDS",
+      "tablet_desc": "Synchronized tablet and smartphone interfaces sharing real-time tenant data.",
+      "dish_title": "Editorial Menu Photography",
+      "dish_desc": "High-contrast product galleries built for instant appetite appeal on QR and TVs.",
+      "signage_title": "4K 16:9 Dining Room Boards",
+      "signage_desc": "Dedicated landscape digital menu TVs and ready-order strips."
     }
   },
   "public": {
@@ -148,7 +157,9 @@
       "kitchen": "RestoFlow Kitchen",
       "pos": "RestoFlow POS",
       "invoices": "Customer Invoices",
-      "subscription_plans": "Billing & Plans"
+      "subscription_plans": "Billing & Plans",
+      "signage": "4K TV Signage",
+      "analytics": "Executive Analytics"
     },
     "status_pending": "Your restaurant is awaiting platform approval. Read-only configuration is available while operational writes are paused until activation.",
     "theme_light": "Light",
@@ -686,5 +697,53 @@
     "date": "Date",
     "provider": "Provider",
     "separate_domain_note": "Platform SaaS billing uses independent sequences and records strictly separated from restaurant customer POS invoices."
+  },
+  "developer_card": {
+    "badge": "Platform Architect & Maintainer",
+    "role": "Senior Full-Stack Architect & Systems Engineer",
+    "bio": "Designed and engineered Restaurant OS with strict multi-tenant data isolation, immutable invoicing, real-time kitchen orchestration, and tri-lingual Arabic RTL / French / English UX.",
+    "connect_title": "Connect With Me"
+  },
+  "downloads": {
+    "badge": "Mobile & Tablet Distribution",
+    "title": "Download APK or Install on iOS & Android",
+    "subtitle": "Install RestoFlow directly as a standalone Home Screen Web App on iOS/Android or deploy the Flutter Android APKs for Manager and Kitchen terminals.",
+    "install_ios_pwa": "Install iOS / Android Web App",
+    "installed": "Installed on Device",
+    "ios_guide_title": "iPhone & iPad (Safari) Installation",
+    "ios_guide_steps": "Tap the Safari Share icon, then choose 'Add to Home Screen' to launch RestoFlow full-screen on iOS.",
+    "apk_ready": "APK Ready",
+    "apk_source_ready": "Flutter Source Ready",
+    "download_apk": "Download APK",
+    "apk_pending_build": "Compile APK via Flutter SDK",
+    "open_pwa": "Install Web App"
+  },
+  "signage": {
+    "title": "Large Display & 4K TV Signage",
+    "subtitle": "Configure 1080p, 1440p, and 4K landscape displays, promo slides, and live kitchen status strips.",
+    "screen_name": "Screen Name",
+    "screen_code": "Screen Code (e.g. TV-MAIN)",
+    "add_screen": "Add TV Screen",
+    "empty": "No digital signage screens configured yet.",
+    "launch_tv": "Open TV Board",
+    "rotate_token": "Rotate Display Token",
+    "promo_placeholder": "Promotional slide headline...",
+    "add_slide": "Add Slide"
+  },
+  "analytics": {
+    "title": "Executive Analytics & Reporting",
+    "subtitle": "Track net revenue, order channels, payment mix, kitchen preparation SLA, and QR scan conversion.",
+    "range_today": "Today",
+    "range_7d": "Last 7 Days",
+    "range_30d": "Last 30 Days",
+    "range_90d": "Last 90 Days",
+    "export_csv": "Export CSV",
+    "net_revenue": "Net Revenue",
+    "orders": "Completed Orders",
+    "avg_prep": "Avg Kitchen Prep",
+    "qr_conversion": "QR Conversion Rate",
+    "hourly_peaks": "Hourly Demand Distribution",
+    "top_products": "Top Performing Products",
+    "payment_methods": "Payment Methods Breakdown"
   }
 }

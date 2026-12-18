@@ -8,6 +8,7 @@
     "features": "المميزات",
     "demos": "العروض التفاعلية",
     "pricing": "الأسعار",
+    "downloads": "التطبيقات APK / iOS",
     "about": "عن المنصة",
     "contact": "اتصل بنا",
     "restaurant_login": "تسجيل الدخول",
@@ -43,6 +44,14 @@
       "products": "{count} منتجات",
       "staff": "{count} موظفين",
       "tables": "{count} طاولات"
+    },
+    "gallery": {
+      "tablet_title": "إدارة موحدة ونقطة بيع وشاشة مطبخ",
+      "tablet_desc": "واجهات متزامنة للأجهزة اللوحية والهواتف بعزل تام لكل مطعم.",
+      "dish_title": "تصوير احترافي للأطباق",
+      "dish_desc": "معارض صور جذابة للقوائم الرقمية وشاشات العرض.",
+      "signage_title": "شاشات عرض 4K 16:9",
+      "signage_desc": "لوحات قوائم أفقية وشريط مباشر للطلبات الجاهزة."
     }
   },
   "public": {
@@ -148,7 +157,9 @@
       "kitchen": "RestoFlow Kitchen",
       "pos": "نقطة البيع RestoFlow POS",
       "invoices": "فواتير الزبائن",
-      "subscription_plans": "الاشتراك والباقات"
+      "subscription_plans": "الاشتراك والباقات",
+      "signage": "شاشات العرض 4K",
+      "analytics": "التحليلات المتقدمة"
     },
     "status_pending": "حساب مطعمك بانتظار موافقة إدارة المنصة. تتاح المعاينة حاليا وستتفعل العمليات فور الاعتماد.",
     "theme_light": "فاتح",
@@ -686,5 +697,53 @@
     "date": "التاريخ",
     "provider": "المزود",
     "separate_domain_note": "تستخدم فوترة المنصة تسلسلا وسجلات مستقلة ومنفصلة تماما عن فواتير زبائن نقطة البيع."
+  },
+  "developer_card": {
+    "badge": "مهندس ومطور المنصة",
+    "role": "مهندس برمجيات متكامل ومصمم أنظمة",
+    "bio": "تصميم وتطوير منصة Restaurant OS بعزل صارم لبيانات المطاعم، وفوترة غير قابلة للتعديل، ونظام مطبخ فوري مع دعم كامل للعربية RTL والفرنسية والإنجليزية.",
+    "connect_title": "تواصل معي — Connect With Me"
+  },
+  "downloads": {
+    "badge": "تطبيقات أندرويد و iOS",
+    "title": "تحميل تطبيق APK أو التثبيت على iOS وأندرويد",
+    "subtitle": "ثبت RestoFlow مباشرة كتطبيق ويب مستقل على شاشة iPhone/iPad و Android أو استخدم مشاريع Flutter لتطبيقات المدير والمطبخ.",
+    "install_ios_pwa": "تثبيت التطبيق على iOS / Android",
+    "installed": "مثبت على الجهاز",
+    "ios_guide_title": "طريقة التثبيت على iPhone و iPad (متصفح Safari)",
+    "ios_guide_steps": "اضغط على زر المشاركة (Share) في Safari ثم اختر 'إضافة إلى الشاشة الرئيسية' (Add to Home Screen) لتشغيل RestoFlow بملء الشاشة.",
+    "apk_ready": "ملف APK جاهز",
+    "apk_source_ready": "مشروع Flutter جاهز للبناء",
+    "download_apk": "تحميل APK",
+    "apk_pending_build": "يتطلب بناء APK عبر Flutter SDK",
+    "open_pwa": "تثبيت كتطبيق ويب"
+  },
+  "signage": {
+    "title": "شاشات العرض الكبيرة و 4K TV",
+    "subtitle": "إعداد شاشات 1080p و 1440p و 4K الأفقية، شرائح العروض الترويجية وشريط الطلبات الجاهزة.",
+    "screen_name": "اسم الشاشة",
+    "screen_code": "الرمز (مثال: TV-MAIN)",
+    "add_screen": "إضافة شاشة عرض",
+    "empty": "لم يتم إضافة شاشات عرض بعد.",
+    "launch_tv": "تشغيل وضع التلفاز",
+    "rotate_token": "تجديد رمز العرض",
+    "promo_placeholder": "عنوان العرض الترويجي...",
+    "add_slide": "إضافة شريحة"
+  },
+  "analytics": {
+    "title": "التحليلات المتقدمة والتقارير",
+    "subtitle": "متابعة صافي الإيرادات، قنوات الطلب، وسائل الدفع، سرعة تحضير المطبخ، وتحويل رموز QR.",
+    "range_today": "اليوم",
+    "range_7d": "آخر 7 أيام",
+    "range_30d": "آخر 30 يوما",
+    "range_90d": "آخر 90 يوما",
+    "export_csv": "تصدير CSV",
+    "net_revenue": "صافي الإيرادات",
+    "orders": "الطلبات المكتملة",
+    "avg_prep": "متوسط وقت التحضير",
+    "qr_conversion": "معدل تحويل QR",
+    "hourly_peaks": "توزيع الذروة حسب الساعة",
+    "top_products": "الأصناف الأكثر مبيعا",
+    "payment_methods": "تفصيل وسائل الدفع"
   }
 }
