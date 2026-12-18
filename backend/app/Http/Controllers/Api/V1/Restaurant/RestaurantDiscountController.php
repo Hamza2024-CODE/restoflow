@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1\Restaurant;
 
 use App\Http\Controllers\Controller;
 use App\Models\Discount;
+use App\Services\SecurityAuditService;
 use App\Support\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,15 +15,17 @@ class RestaurantDiscountController extends Controller
 {
     public function __construct(
         private readonly TenantContext $tenantContext,
+        private readonly SecurityAuditService $audit,
     ) {}
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
         Gate::authorize('viewAny', Discount::class);
+        $perPage = max(1, min(100, (int) $request->query('per_page', 25)));
 
-        return response()->json([
-            'data' => Discount::query()->latest('id')->get(),
-        ]);
+        return response()->json(
+            Discount::query()->latest('id')->paginate($perPage)
+        );
     }
 
     public function store(Request $request): JsonResponse
@@ -56,9 +59,21 @@ class RestaurantDiscountController extends Controller
         }
 
         $discount = Discount::create([
-            'restaurant_id' => $restaurantId,
             ...$validated,
+            'restaurant_id' => $restaurantId,
         ]);
+
+        $this->audit->recordAudit(
+            'discount.created',
+            'restaurant_user',
+            $request->user(),
+            $restaurantId,
+            Discount::class,
+            $discount->id,
+            null,
+            ['code' => $discount->code, 'discount_type' => $discount->discount_type],
+            $request
+        );
 
         return response()->json(['message' => 'Discount created.', 'data' => $discount], 201);
     }
@@ -79,15 +94,40 @@ class RestaurantDiscountController extends Controller
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
+        $old = $discount->only(array_keys($validated));
         $discount->update($validated);
+
+        $this->audit->recordAudit(
+            'discount.updated',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Discount::class,
+            $discount->id,
+            $old,
+            $validated,
+            $request
+        );
 
         return response()->json(['message' => 'Discount updated.', 'data' => $discount->fresh()]);
     }
 
-    public function destroy(Discount $discount): JsonResponse
+    public function destroy(Discount $discount, Request $request): JsonResponse
     {
         Gate::authorize('delete', $discount);
         $discount->delete();
+
+        $this->audit->recordAudit(
+            'discount.deleted',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Discount::class,
+            $discount->id,
+            null,
+            null,
+            $request
+        );
 
         return response()->json(['message' => 'Discount deleted.']);
     }

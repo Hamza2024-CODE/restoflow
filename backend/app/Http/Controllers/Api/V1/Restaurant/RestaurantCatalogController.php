@@ -11,9 +11,11 @@ use App\Models\ProductImage;
 use App\Models\ProductVariation;
 use App\Services\FileUploadService;
 use App\Services\RestaurantManagementService;
+use App\Services\SecurityAuditService;
 use App\Support\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
@@ -23,19 +25,20 @@ class RestaurantCatalogController extends Controller
         private readonly TenantContext $tenantContext,
         private readonly RestaurantManagementService $service,
         private readonly FileUploadService $uploads,
+        private readonly SecurityAuditService $audit,
     ) {}
 
-    public function categories(): JsonResponse
+    public function categories(Request $request): JsonResponse
     {
         Gate::authorize('viewAny', Category::class);
+        $perPage = max(1, min(100, (int) $request->query('per_page', 50)));
 
-        $categories = Category::query()
+        $query = Category::query()
             ->withCount('products')
             ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
+            ->orderBy('id');
 
-        return response()->json(['data' => $categories]);
+        return response()->json($query->paginate($perPage));
     }
 
     public function storeCategory(Request $request): JsonResponse
@@ -60,10 +63,23 @@ class RestaurantCatalogController extends Controller
             }
         }
 
+        $restaurantId = $this->tenantContext->restaurantId();
         $category = Category::create([
-            'restaurant_id' => $this->tenantContext->restaurantId(),
             ...$validated,
+            'restaurant_id' => $restaurantId,
         ]);
+
+        $this->audit->recordAudit(
+            'category.created',
+            'restaurant_user',
+            $request->user(),
+            $restaurantId,
+            Category::class,
+            $category->id,
+            null,
+            ['name' => $category->name],
+            $request
+        );
 
         return response()->json(['message' => 'Category created.', 'data' => $category], 201);
     }
@@ -82,15 +98,40 @@ class RestaurantCatalogController extends Controller
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
+        $old = $category->only(array_keys($validated));
         $category->update($validated);
+
+        $this->audit->recordAudit(
+            'category.updated',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Category::class,
+            $category->id,
+            $old,
+            $validated,
+            $request
+        );
 
         return response()->json(['message' => 'Category updated.', 'data' => $category->fresh()]);
     }
 
-    public function deleteCategory(Category $category): JsonResponse
+    public function deleteCategory(Category $category, Request $request): JsonResponse
     {
         Gate::authorize('delete', $category);
         $category->delete();
+
+        $this->audit->recordAudit(
+            'category.deleted',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Category::class,
+            $category->id,
+            null,
+            null,
+            $request
+        );
 
         return response()->json(['message' => 'Category removed.']);
     }
@@ -98,6 +139,7 @@ class RestaurantCatalogController extends Controller
     public function products(Request $request): JsonResponse
     {
         Gate::authorize('viewAny', Product::class);
+        $perPage = max(1, min(100, (int) $request->query('per_page', 25)));
 
         $query = Product::query()
             ->with(['category:id,name', 'images', 'variations', 'extras'])
@@ -106,6 +148,10 @@ class RestaurantCatalogController extends Controller
 
         if ($categoryId = $request->query('category_id')) {
             $query->where('category_id', (int) $categoryId);
+        }
+
+        if ($request->has('is_available') && $request->query('is_available') !== '') {
+            $query->where('is_available', filter_var($request->query('is_available'), FILTER_VALIDATE_BOOLEAN));
         }
 
         if ($search = $request->query('search')) {
@@ -117,7 +163,7 @@ class RestaurantCatalogController extends Controller
             });
         }
 
-        return response()->json(['data' => $query->get()]);
+        return response()->json($query->paginate($perPage));
     }
 
     public function storeProduct(Request $request): JsonResponse
@@ -189,7 +235,20 @@ class RestaurantCatalogController extends Controller
             }
         }
 
+        $old = $product->only(array_keys($validated));
         $product->update($validated);
+
+        $this->audit->recordAudit(
+            'product.updated',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Product::class,
+            $product->id,
+            $old,
+            $validated,
+            $request
+        );
 
         return response()->json(['message' => 'Product updated.', 'data' => $product->fresh(['category', 'images', 'variations', 'extras'])]);
     }
@@ -198,15 +257,40 @@ class RestaurantCatalogController extends Controller
     {
         Gate::authorize('update', $product);
         $validated = $request->validate(['is_available' => ['required', 'boolean']]);
+        $old = $product->is_available;
         $product->forceFill(['is_available' => $validated['is_available']])->save();
+
+        $this->audit->recordAudit(
+            'product.availability_toggled',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Product::class,
+            $product->id,
+            ['is_available' => $old],
+            ['is_available' => $validated['is_available']],
+            $request
+        );
 
         return response()->json(['message' => 'Product availability updated.', 'data' => $product]);
     }
 
-    public function deleteProduct(Product $product): JsonResponse
+    public function deleteProduct(Product $product, Request $request): JsonResponse
     {
         Gate::authorize('delete', $product);
         $product->delete();
+
+        $this->audit->recordAudit(
+            'product.deleted',
+            'restaurant_user',
+            $request->user(),
+            $this->tenantContext->restaurantId(),
+            Product::class,
+            $product->id,
+            null,
+            null,
+            $request
+        );
 
         return response()->json(['message' => 'Product removed.']);
     }
@@ -232,6 +316,21 @@ class RestaurantCatalogController extends Controller
         return response()->json(['message' => 'Image uploaded.', 'data' => $image], 201);
     }
 
+    public function setPrimaryImage(Product $product, ProductImage $image): JsonResponse
+    {
+        Gate::authorize('update', $product);
+        if ((int) $image->product_id !== (int) $product->id) {
+            return response()->json(['message' => 'Image not found for product.'], 404);
+        }
+
+        DB::transaction(function () use ($product, $image): void {
+            ProductImage::query()->where('product_id', $product->id)->update(['is_primary' => false]);
+            $image->forceFill(['is_primary' => true])->save();
+        });
+
+        return response()->json(['message' => 'Primary image updated.', 'data' => $image->fresh()]);
+    }
+
     public function deleteImage(Product $product, ProductImage $image): JsonResponse
     {
         Gate::authorize('update', $product);
@@ -239,7 +338,7 @@ class RestaurantCatalogController extends Controller
             return response()->json(['message' => 'Image not found for product.'], 404);
         }
 
-        $this->uploads->deletePublicFile($image->path);
+        $this->uploads->deletePublicFile($image->path, $this->tenantContext->restaurant());
         $image->delete();
 
         return response()->json(['message' => 'Image deleted.']);
@@ -265,6 +364,28 @@ class RestaurantCatalogController extends Controller
         $variation = $this->service->addProductVariation($this->tenantContext->restaurant(), $product, $validated);
 
         return response()->json(['message' => 'Variation added.', 'data' => $variation], 201);
+    }
+
+    public function updateVariation(Product $product, ProductVariation $variation, Request $request): JsonResponse
+    {
+        Gate::authorize('update', $product);
+        if ((int) $variation->product_id !== (int) $product->id) {
+            return response()->json(['message' => 'Variation not found for product.'], 404);
+        }
+
+        $validated = $request->validate([
+            'name' => ['sometimes', 'array'],
+            'pricing_mode' => ['sometimes', Rule::in(['override', 'delta'])],
+            'price_minor' => ['sometimes', 'integer', 'min:0'],
+            'price_delta_minor' => ['sometimes', 'integer'],
+            'is_default' => ['sometimes', 'boolean'],
+            'is_available' => ['sometimes', 'boolean'],
+            'sort_order' => ['sometimes', 'integer', 'min:0'],
+        ]);
+
+        $variation->update($validated);
+
+        return response()->json(['message' => 'Variation updated.', 'data' => $variation->fresh()]);
     }
 
     public function deleteVariation(Product $product, ProductVariation $variation): JsonResponse
@@ -298,6 +419,27 @@ class RestaurantCatalogController extends Controller
         $extra = $this->service->addProductExtra($this->tenantContext->restaurant(), $product, $validated);
 
         return response()->json(['message' => 'Extra added.', 'data' => $extra], 201);
+    }
+
+    public function updateExtra(Product $product, ProductExtra $extra, Request $request): JsonResponse
+    {
+        Gate::authorize('update', $product);
+        if ((int) $extra->product_id !== (int) $product->id) {
+            return response()->json(['message' => 'Extra not found for product.'], 404);
+        }
+
+        $validated = $request->validate([
+            'extra_group_name' => ['nullable', 'array'],
+            'name' => ['sometimes', 'array'],
+            'price_minor' => ['sometimes', 'integer', 'min:0'],
+            'max_quantity' => ['sometimes', 'integer', 'min:1', 'max:20'],
+            'is_available' => ['sometimes', 'boolean'],
+            'sort_order' => ['sometimes', 'integer', 'min:0'],
+        ]);
+
+        $extra->update($validated);
+
+        return response()->json(['message' => 'Extra updated.', 'data' => $extra->fresh()]);
     }
 
     public function deleteExtra(Product $product, ProductExtra $extra): JsonResponse

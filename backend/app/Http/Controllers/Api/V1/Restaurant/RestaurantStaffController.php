@@ -24,18 +24,19 @@ class RestaurantStaffController extends Controller
         private readonly SecurityAuditService $audit,
     ) {}
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
         Gate::authorize('viewAny', RestaurantMembership::class);
         $restaurant = $this->tenantContext->restaurant();
+        $perPage = max(1, min(100, (int) $request->query('per_page', 25)));
 
         $staff = RestaurantMembership::query()
             ->where('restaurant_id', $restaurant->id)
             ->with(['user:id,uuid,name,email,phone,status,locale,last_login_at', 'role:id,name,display_name'])
             ->orderBy('id')
-            ->get();
+            ->paginate($perPage);
 
-        return response()->json(['data' => $staff]);
+        return response()->json($staff);
     }
 
     public function roles(): JsonResponse

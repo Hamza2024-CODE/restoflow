@@ -123,7 +123,7 @@ class RestaurantManagementService
 
         $oldPath = $restaurant->{$column};
         $restaurant->forceFill([$column => $path])->save();
-        $this->uploads->deletePublicFile($oldPath);
+        $this->uploads->deletePublicFile($oldPath, $restaurant);
 
         $this->audit->recordAudit(
             "restaurant.{$type}_updated",

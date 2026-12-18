@@ -23,7 +23,7 @@ class FileUploadService
     ) {}
 
     /**
-     * Validates real magic-byte MIME type and raster image dimensions, never trusting client extension or filename.
+     * Validates real magic-byte MIME type, non-empty size, safe folder path, and raster image dimensions.
      */
     public function storeTenantImage(
         UploadedFile $file,
@@ -37,8 +37,20 @@ class FileUploadService
             throw ValidationException::withMessages(['file' => ['Uploaded file is invalid.']]);
         }
 
+        if ($file->getSize() === false || $file->getSize() <= 0) {
+            throw ValidationException::withMessages(['file' => ['Uploaded file cannot be empty.']]);
+        }
+
         if ($file->getSize() > $maxKilobytes * 1024) {
             throw ValidationException::withMessages(['file' => ["Image exceeds {$maxKilobytes} KB limit."]]);
+        }
+
+        if (str_contains($folder, '..') || str_contains($folder, "\0")) {
+            $this->audit->recordSecurityEvent('invalid_upload_blocked', 'high', $actor, $restaurant->id, $request, [
+                'reason' => 'path_traversal_attempt',
+                'folder' => $folder,
+            ]);
+            throw ValidationException::withMessages(['file' => ['Invalid target upload directory.']]);
         }
 
         $realPath = $file->getRealPath();
@@ -75,20 +87,27 @@ class FileUploadService
         $extension = self::ALLOWED_IMAGE_MIMES[$detectedMime];
         $safeFolder = trim(preg_replace('/[^a-z0-9_-]/i', '', $folder) ?: 'media', '/');
         $filename = Str::uuid()->toString().'.'.$extension;
-        $relativePath = "tenants/{$restaurant->id}/{$safeFolder}/{$filename}";
+        $directory = "tenants/{$restaurant->id}/{$safeFolder}";
 
-        Storage::disk('public')->putFileAs(
-            "tenants/{$restaurant->id}/{$safeFolder}",
-            $file,
-            $filename
-        );
+        $stored = Storage::disk('public')->putFileAs($directory, $file, $filename);
+        if ($stored === false || ! is_string($stored)) {
+            throw ValidationException::withMessages(['file' => ['Failed to store uploaded image on disk.']]);
+        }
 
-        return $relativePath;
+        return $stored;
     }
 
-    public function deletePublicFile(?string $path): void
+    public function deletePublicFile(?string $path, ?Restaurant $restaurant = null): void
     {
-        if (! empty($path) && Storage::disk('public')->exists($path)) {
+        if (empty($path) || str_contains($path, '..')) {
+            return;
+        }
+
+        if ($restaurant !== null && ! str_starts_with($path, "tenants/{$restaurant->id}/")) {
+            return;
+        }
+
+        if (Storage::disk('public')->exists($path)) {
             Storage::disk('public')->delete($path);
         }
     }

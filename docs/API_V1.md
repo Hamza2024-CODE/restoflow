@@ -47,8 +47,10 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `GET /api/v1/restaurant/staff`, `GET /api/v1/restaurant/staff/roles`, `POST /api/v1/restaurant/staff`, `PATCH|DELETE /api/v1/restaurant/staff/{membership}`
 - `GET|POST /api/v1/restaurant/categories`, `PATCH|DELETE /api/v1/restaurant/categories/{category}`
 - `GET|POST /api/v1/restaurant/products`, `GET|PATCH|DELETE /api/v1/restaurant/products/{product}`, `PATCH /api/v1/restaurant/products/{product}/availability`
-- `POST|DELETE /api/v1/restaurant/products/{product}/images`, `/variations`, `/extras`
+- `POST|DELETE /api/v1/restaurant/products/{product}/images`, `PATCH /api/v1/restaurant/products/{product}/images/{image}/primary`
+- `POST|PATCH|DELETE /api/v1/restaurant/products/{product}/variations/{variation}` and `/extras/{extra}`
 - `GET|POST /api/v1/restaurant/discounts`, `PATCH|DELETE /api/v1/restaurant/discounts/{discount}`
+- `GET /api/v1/restaurant/audit-logs` — Paginated, tenant-scoped, read-only restaurant audit history.
 - `GET /api/v1/restaurant/subscription`, `POST /api/v1/restaurant/subscription/payments`
 - `GET|POST /api/v1/restaurant/support/tickets`, `POST /api/v1/restaurant/support/tickets/{supportTicket}/reply`
 - `GET /api/v1/restaurant/menus`, `POST /api/v1/restaurant/menus` (`tenant.operational`), `GET /api/v1/restaurant/menus/{menu}`.

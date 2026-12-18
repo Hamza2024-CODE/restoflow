@@ -54,6 +54,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'subscription.view', 'module' => 'subscription', 'guard_scope' => 'restaurant', 'description' => 'View active plan and billing history'],
             ['name' => 'subscription.manage', 'module' => 'subscription', 'guard_scope' => 'restaurant', 'description' => 'Upgrade plans and submit subscription payments'],
             ['name' => 'support.manage', 'module' => 'support', 'guard_scope' => 'restaurant', 'description' => 'Open and reply to platform support tickets'],
+            ['name' => 'restaurant.audit.view', 'module' => 'security', 'guard_scope' => 'restaurant', 'description' => 'View tenant-scoped restaurant audit logs'],
         ];
 
         $permissionIds = [];
@@ -101,7 +102,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'orders.view', 'orders.manage', 'kitchen.view', 'kitchen.update',
                     'customers.view', 'customers.manage', 'invoices.view', 'invoices.print',
                     'payments.view', 'payments.manage', 'discounts.manage', 'reports.view',
-                    'subscription.view', 'support.manage',
+                    'subscription.view', 'support.manage', 'restaurant.audit.view',
                 ],
             ],
             'menu_editor' => [

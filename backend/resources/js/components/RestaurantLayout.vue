@@ -6,6 +6,7 @@ import {
     AlertTriangle,
     Building2,
     CreditCard,
+    FileText,
     LayoutDashboard,
     LogOut,
     Menu,
@@ -36,6 +37,7 @@ const navItems = [
     { to: '/app/profile', icon: Building2, labelKey: 'rest.nav.profile' },
     { to: '/app/settings', icon: SlidersHorizontal, labelKey: 'rest.nav.settings' },
     { to: '/app/billing', icon: CreditCard, labelKey: 'rest.nav.billing' },
+    { to: '/app/audit-logs', icon: FileText, labelKey: 'rest.nav.audit' },
 ];
 
 function toggleTheme(): void {

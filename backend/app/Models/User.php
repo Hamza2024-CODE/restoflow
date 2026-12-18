@@ -7,6 +7,7 @@ use App\Enums\MembershipStatus;
 use App\Enums\RoleScope;
 use App\Enums\UserStatus;
 use App\Models\Concerns\HasUuid;
+use App\Support\TenantContext;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -147,7 +148,19 @@ class User extends Authenticatable
             return false; // Developers use dedicated developer portal routes, never masquerading as tenant members without membership
         }
 
-        $membership = $this->activeMembershipFor($restaurant);
+        $restaurantId = $restaurant instanceof Restaurant ? $restaurant->id : $restaurant;
+        $context = app(TenantContext::class);
+
+        if (
+            $context->hasRestaurant()
+            && (int) $context->restaurantId() === (int) $restaurantId
+            && $context->membership() !== null
+            && (int) $context->membership()->user_id === (int) $this->id
+        ) {
+            return $context->membership()->hasPermission($permission);
+        }
+
+        $membership = $this->activeMembershipFor($restaurantId);
         if (! $membership) {
             return false;
         }

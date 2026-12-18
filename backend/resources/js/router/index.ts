@@ -17,6 +17,7 @@ import RestaurantCatalogView from '@/views/restaurant/RestaurantCatalogView.vue'
 import RestaurantDiscountsView from '@/views/restaurant/RestaurantDiscountsView.vue';
 import RestaurantSettingsView from '@/views/restaurant/RestaurantSettingsView.vue';
 import RestaurantBillingSupportView from '@/views/restaurant/RestaurantBillingSupportView.vue';
+import RestaurantAuditLogsView from '@/views/restaurant/RestaurantAuditLogsView.vue';
 import DeveloperOverviewView from '@/views/developer/DeveloperOverviewView.vue';
 import DeveloperRestaurantsView from '@/views/developer/DeveloperRestaurantsView.vue';
 import DeveloperSubscriptionsView from '@/views/developer/DeveloperSubscriptionsView.vue';
@@ -50,6 +51,7 @@ export const router = createRouter({
         { path: '/app/profile', name: 'app.profile', component: RestaurantProfileView, meta: { requiresTenantAuth: true } },
         { path: '/app/settings', name: 'app.settings', component: RestaurantSettingsView, meta: { requiresTenantAuth: true } },
         { path: '/app/billing', name: 'app.billing', component: RestaurantBillingSupportView, meta: { requiresTenantAuth: true } },
+        { path: '/app/audit-logs', name: 'app.audit', component: RestaurantAuditLogsView, meta: { requiresTenantAuth: true } },
 
         // Developer Portal (Phase 2)
         { path: '/developer', name: 'developer.dashboard', component: DeveloperOverviewView, meta: { requiresDeveloperAuth: true } },

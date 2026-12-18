@@ -139,10 +139,14 @@
       "discounts": "Promotions & Coupons",
       "profile": "Profil & Identite",
       "settings": "Parametres",
-      "billing": "Abonnement & Support"
+      "billing": "Abonnement & Support",
+      "audit": "Journaux d Audit"
     },
     "status_pending": "Votre restaurant est en attente de validation. La consultation reste ouverte et les operations seront activees des validation.",
     "theme_light": "Clair",
-    "theme_dark": "Sombre"
+    "theme_dark": "Sombre",
+    "opening_hours": "Horaires d Ouverture",
+    "empty_state": "Aucun element trouve pour ce filtre.",
+    "confirm_delete": "Confirmer la Suppression"
   }
 }

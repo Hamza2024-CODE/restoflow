@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\DeveloperContextController;
 use App\Http\Controllers\Api\V1\DeveloperPortalController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantAuditController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantDashboardController;
@@ -253,6 +254,9 @@ Route::prefix('restaurant')
         Route::post('/products/{product}/images', [RestaurantCatalogController::class, 'uploadImage'])
             ->middleware(['tenant.operational', 'permission:catalog.manage'])
             ->name('products.images.store');
+        Route::patch('/products/{product}/images/{image}/primary', [RestaurantCatalogController::class, 'setPrimaryImage'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.images.primary');
         Route::delete('/products/{product}/images/{image}', [RestaurantCatalogController::class, 'deleteImage'])
             ->middleware('permission:catalog.manage')
             ->name('products.images.destroy');
@@ -260,6 +264,9 @@ Route::prefix('restaurant')
         Route::post('/products/{product}/variations', [RestaurantCatalogController::class, 'storeVariation'])
             ->middleware(['tenant.operational', 'permission:catalog.manage'])
             ->name('products.variations.store');
+        Route::patch('/products/{product}/variations/{variation}', [RestaurantCatalogController::class, 'updateVariation'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.variations.update');
         Route::delete('/products/{product}/variations/{variation}', [RestaurantCatalogController::class, 'deleteVariation'])
             ->middleware('permission:catalog.manage')
             ->name('products.variations.destroy');
@@ -267,6 +274,9 @@ Route::prefix('restaurant')
         Route::post('/products/{product}/extras', [RestaurantCatalogController::class, 'storeExtra'])
             ->middleware(['tenant.operational', 'permission:catalog.manage'])
             ->name('products.extras.store');
+        Route::patch('/products/{product}/extras/{extra}', [RestaurantCatalogController::class, 'updateExtra'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.extras.update');
         Route::delete('/products/{product}/extras/{extra}', [RestaurantCatalogController::class, 'deleteExtra'])
             ->middleware('permission:catalog.manage')
             ->name('products.extras.destroy');
@@ -284,6 +294,11 @@ Route::prefix('restaurant')
         Route::delete('/discounts/{discount}', [RestaurantDiscountController::class, 'destroy'])
             ->middleware('permission:discounts.manage')
             ->name('discounts.destroy');
+
+        // Phase 3: Tenant-Scoped Read-Only Audit Logs
+        Route::get('/audit-logs', [RestaurantAuditController::class, 'index'])
+            ->middleware('permission:restaurant.audit.view')
+            ->name('audit-logs.index');
 
         // Phase 3: Subscription Details, Manual Payment Submission & Support Tickets
         Route::get('/subscription', [RestaurantBillingSupportController::class, 'subscription'])

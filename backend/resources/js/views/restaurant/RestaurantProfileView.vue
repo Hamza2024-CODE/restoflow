@@ -1,13 +1,27 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Upload } from 'lucide-vue-next';
+import { AlertCircle, CheckCircle2, Clock, Upload } from 'lucide-vue-next';
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
 import { api } from '@/services/api';
 
 const { t } = useI18n();
+const loading = ref(true);
+const saving = ref(false);
 const feedback = ref<string | null>(null);
 const error = ref<string | null>(null);
+
+const weekdays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+
+type DaySchedule = { open: string; close: string; closed: boolean };
+
+function defaultHours(): Record<string, DaySchedule> {
+    const map: Record<string, DaySchedule> = {};
+    for (const day of weekdays) {
+        map[day] = { open: '11:00', close: '23:00', closed: false };
+    }
+    return map;
+}
 
 const form = reactive({
     name: '',
@@ -22,16 +36,37 @@ const form = reactive({
     default_locale: 'en',
     logo_path: '' as string | null,
     cover_path: '' as string | null,
+    translations: {
+        en: { name: '', description: '' },
+        fr: { name: '', description: '' },
+        ar: { name: '', description: '' },
+    } as Record<string, { name: string; description: string }>,
+    opening_hours: defaultHours(),
 });
 
 async function load(): Promise<void> {
-    const { data } = await api.get('/restaurant/profile');
-    Object.assign(form, data.data);
+    loading.value = true;
+    try {
+        const { data } = await api.get('/restaurant/profile');
+        const profile = data.data;
+        Object.assign(form, {
+            ...profile,
+            translations: {
+                en: { name: profile.translations?.en?.name || '', description: profile.translations?.en?.description || '' },
+                fr: { name: profile.translations?.fr?.name || '', description: profile.translations?.fr?.description || '' },
+                ar: { name: profile.translations?.ar?.name || '', description: profile.translations?.ar?.description || '' },
+            },
+            opening_hours: { ...defaultHours(), ...(profile.opening_hours || {}) },
+        });
+    } finally {
+        loading.value = false;
+    }
 }
 
 async function saveProfile(): Promise<void> {
     feedback.value = null;
     error.value = null;
+    saving.value = true;
     try {
         await api.patch('/restaurant/profile', {
             name: form.name,
@@ -44,10 +79,14 @@ async function saveProfile(): Promise<void> {
             tax_id_number: form.tax_id_number,
             currency_code: form.currency_code,
             default_locale: form.default_locale,
+            translations: form.translations,
+            opening_hours: form.opening_hours,
         });
-        feedback.value = 'Restaurant profile saved.';
+        feedback.value = 'Restaurant profile and opening hours saved.';
     } catch (err: any) {
         error.value = err?.response?.data?.message || 'Unable to update profile.';
+    } finally {
+        saving.value = false;
     }
 }
 
@@ -55,6 +94,7 @@ async function uploadMedia(type: 'logo' | 'cover', event: Event): Promise<void> 
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
+    error.value = null;
 
     const payload = new FormData();
     payload.append('type', type);
@@ -78,60 +118,103 @@ onMounted(load);
 <template>
     <RestaurantLayout v-slot="{ darkTheme }">
         <h2 class="text-xl font-bold">{{ t('rest.nav.profile') }}</h2>
-        <div v-if="feedback" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">{{ feedback }}</div>
-        <div v-if="error" class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800">{{ error }}</div>
+        <div v-if="feedback" class="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">
+            <CheckCircle2 class="h-4 w-4 shrink-0 text-(--ros-success)" />
+            <span>{{ feedback }}</span>
+        </div>
+        <div v-if="error" class="mt-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-800">
+            <AlertCircle class="h-4 w-4 shrink-0 text-(--ros-danger)" />
+            <span>{{ error }}</span>
+        </div>
 
-        <div class="mt-6 grid gap-6 lg:grid-cols-3">
-            <form class="grid gap-4 rounded-2xl border p-6 sm:grid-cols-2 lg:col-span-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="saveProfile">
-                <div>
-                    <label class="block text-xs font-semibold">Restaurant Name</label>
-                    <input v-model="form.name" type="text" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
+        <div v-if="loading" class="mt-6 rounded-2xl border border-(--ros-border) bg-white p-8 text-center text-xs text-(--ros-text-secondary)">
+            {{ t('auth.loading') }}
+        </div>
+
+        <div v-else class="mt-6 grid gap-6 lg:grid-cols-3">
+            <form class="space-y-6 rounded-2xl border p-6 lg:col-span-2" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'" @submit.prevent="saveProfile">
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="block text-xs font-semibold">Restaurant Name</label>
+                        <input v-model="form.name" type="text" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Legal / Registered Name</label>
+                        <input v-model="form.legal_name" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Contact Email</label>
+                        <input v-model="form.email" type="email" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Phone</label>
+                        <input v-model="form.phone" type="text" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Address</label>
+                        <input v-model="form.address_line" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">City</label>
+                        <input v-model="form.city" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Commercial Register (RC)</label>
+                        <input v-model="form.commercial_register_number" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Tax ID (NIF)</label>
+                        <input v-model="form.tax_id_number" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Currency (ISO)</label>
+                        <input v-model="form.currency_code" type="text" maxlength="3" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs uppercase" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold">Default Language</label>
+                        <select v-model="form.default_locale" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'">
+                            <option value="en">English</option>
+                            <option value="fr">Francais</option>
+                            <option value="ar">Arabic</option>
+                        </select>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold">Legal / Registered Name</label>
-                    <input v-model="form.legal_name" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
+
+                <div class="border-t border-(--ros-border) pt-5">
+                    <h3 class="text-xs font-bold uppercase text-(--ros-text-secondary)">Multilingual Brand Descriptions</h3>
+                    <div class="mt-3 grid gap-3 sm:grid-cols-3 text-xs">
+                        <div v-for="loc in ['en', 'fr', 'ar']" :key="loc" class="space-y-2 rounded-xl border border-(--ros-border) p-3">
+                            <span class="font-mono font-bold uppercase text-(--ros-primary)">{{ loc }}</span>
+                            <input v-model="form.translations[loc].name" type="text" :placeholder="`Name (${loc})`" class="w-full rounded-lg border border-(--ros-border) px-2.5 py-1.5" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                            <input v-model="form.translations[loc].description" type="text" :placeholder="`Tagline (${loc})`" class="w-full rounded-lg border border-(--ros-border) px-2.5 py-1.5" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold">Contact Email</label>
-                    <input v-model="form.email" type="email" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
+
+                <div class="border-t border-(--ros-border) pt-5">
+                    <div class="flex items-center gap-2">
+                        <Clock class="h-4 w-4 text-(--ros-primary)" />
+                        <h3 class="text-xs font-bold uppercase text-(--ros-text-secondary)">{{ t('rest.opening_hours') }}</h3>
+                    </div>
+                    <div class="mt-3 space-y-2 text-xs">
+                        <div v-for="day in weekdays" :key="day" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-(--ros-border) px-3 py-2">
+                            <span class="w-24 font-semibold capitalize">{{ day }}</span>
+                            <label class="inline-flex items-center gap-1.5">
+                                <input v-model="form.opening_hours[day].closed" type="checkbox" />
+                                <span>Closed</span>
+                            </label>
+                            <div v-if="!form.opening_hours[day].closed" class="flex items-center gap-2">
+                                <input v-model="form.opening_hours[day].open" type="time" class="rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                                <span>-</span>
+                                <input v-model="form.opening_hours[day].close" type="time" class="rounded-lg border border-(--ros-border) px-2 py-1" :class="darkTheme ? 'bg-slate-950 text-slate-100 border-slate-700' : 'bg-white'" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold">Phone</label>
-                    <input v-model="form.phone" type="text" required class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold">Address</label>
-                    <input v-model="form.address_line" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold">City</label>
-                    <input v-model="form.city" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold">Commercial Register (RC)</label>
-                    <input v-model="form.commercial_register_number" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold">Tax ID (NIF)</label>
-                    <input v-model="form.tax_id_number" type="text" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold">Currency (ISO)</label>
-                    <input v-model="form.currency_code" type="text" maxlength="3" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs uppercase" />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold">Default Language</label>
-                    <select v-model="form.default_locale" class="mt-1.5 w-full rounded-xl border border-(--ros-border) px-3 py-2 text-xs">
-                        <option value="en">English</option>
-                        <option value="fr">Francais</option>
-                        <option value="ar">Arabic</option>
-                    </select>
-                </div>
-                <div class="sm:col-span-2">
-                    <button type="submit" class="rounded-xl bg-(--ros-primary) px-5 py-2.5 text-xs font-semibold text-white">
-                        {{ t('dev.actions.save') }}
-                    </button>
-                </div>
+
+                <button type="submit" :disabled="saving" class="rounded-xl bg-(--ros-primary) px-5 py-2.5 text-xs font-semibold text-white disabled:opacity-60">
+                    {{ saving ? t('auth.loading') : t('dev.actions.save') }}
+                </button>
             </form>
 
             <div class="space-y-4 rounded-2xl border p-6 text-xs" :class="darkTheme ? 'border-slate-800 bg-slate-900' : 'border-(--ros-border) bg-white'">

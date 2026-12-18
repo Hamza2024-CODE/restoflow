@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\MembershipStatus;
+use App\Enums\SubscriptionStatus;
 use App\Models\Category;
 use App\Models\Menu;
 use App\Models\Plan;
@@ -14,6 +15,34 @@ use Illuminate\Validation\ValidationException;
 
 class PlanQuotaService
 {
+    public function hasValidSubscription(Restaurant $restaurant, bool $allowMissingOrPendingTrial = false): bool
+    {
+        $validActive = $restaurant->activeSubscription()->first();
+        if ($validActive !== null) {
+            return $validActive->isCurrentlyValid();
+        }
+
+        if (! $allowMissingOrPendingTrial) {
+            return false;
+        }
+
+        $latest = $restaurant->subscriptions()->latest('id')->first();
+        if ($latest === null) {
+            return true;
+        }
+
+        return $latest->status === SubscriptionStatus::PENDING && $latest->billing_cycle === 'trial';
+    }
+
+    public function assertSubscriptionAllowsMutations(Restaurant $restaurant): void
+    {
+        if (! $this->hasValidSubscription($restaurant, allowMissingOrPendingTrial: true)) {
+            throw ValidationException::withMessages([
+                'subscription' => ['Your restaurant subscription is expired, suspended, or cancelled.'],
+            ]);
+        }
+    }
+
     /**
      * Resolves active plan limits from the restaurant's active subscription or falls back to free_trial limits.
      *
@@ -63,6 +92,8 @@ class PlanQuotaService
 
     public function assertCanAddProduct(Restaurant $restaurant): void
     {
+        $this->assertSubscriptionAllowsMutations($restaurant);
+
         $limits = $this->resolveLimits($restaurant);
         $usage = $this->currentUsage($restaurant);
 
@@ -75,6 +106,8 @@ class PlanQuotaService
 
     public function assertCanAddStaff(Restaurant $restaurant): void
     {
+        $this->assertSubscriptionAllowsMutations($restaurant);
+
         $limits = $this->resolveLimits($restaurant);
         $usage = $this->currentUsage($restaurant);
 
@@ -87,6 +120,8 @@ class PlanQuotaService
 
     public function assertCanAddMenu(Restaurant $restaurant): void
     {
+        $this->assertSubscriptionAllowsMutations($restaurant);
+
         $limits = $this->resolveLimits($restaurant);
         $usage = $this->currentUsage($restaurant);
 
