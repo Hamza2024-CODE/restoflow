@@ -6,17 +6,23 @@ use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\Discount;
 use App\Models\Menu;
+use App\Models\Order;
 use App\Models\Product;
+use App\Models\QrCode;
 use App\Models\Restaurant;
 use App\Models\RestaurantMembership;
+use App\Models\RestaurantTable;
 use App\Models\SupportTicket;
 use App\Policies\AuditLogPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\DiscountPolicy;
 use App\Policies\MenuPolicy;
+use App\Policies\OrderPolicy;
 use App\Policies\ProductPolicy;
+use App\Policies\QrCodePolicy;
 use App\Policies\RestaurantMembershipPolicy;
 use App\Policies\RestaurantPolicy;
+use App\Policies\RestaurantTablePolicy;
 use App\Policies\SupportTicketPolicy;
 use App\Support\TenantContext;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -42,6 +48,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(RestaurantMembership::class, RestaurantMembershipPolicy::class);
         Gate::policy(SupportTicket::class, SupportTicketPolicy::class);
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
+        Gate::policy(RestaurantTable::class, RestaurantTablePolicy::class);
+        Gate::policy(QrCode::class, QrCodePolicy::class);
+        Gate::policy(Order::class, OrderPolicy::class);
 
         RateLimiter::for('auth-login', function (Request $request) {
             $email = mb_strtolower((string) $request->input('email', ''));
@@ -60,6 +69,14 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('api-v1', function (Request $request) {
             return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('public-qr', function (Request $request) {
+            return Limit::perMinute(120)->by($request->ip());
+        });
+
+        RateLimiter::for('public-order', function (Request $request) {
+            return Limit::perMinute(30)->by($request->ip());
         });
     }
 }

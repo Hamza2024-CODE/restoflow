@@ -359,6 +359,103 @@ class DemoEnvironmentSeeder extends Seeder
             ]);
         }
 
+        // 3b. Demo Floor Tables & QR Codes for Dar El Yasmine
+        $demoMenuId = DB::table('menus')->where('restaurant_id', $restaurantId)->value('id');
+        if (! DB::table('restaurant_tables')->where('restaurant_id', $restaurantId)->exists()) {
+            $t1 = DB::table('restaurant_tables')->insertGetId([
+                'restaurant_id' => $restaurantId,
+                'code' => 'T-01',
+                'name' => json_encode(['en' => 'Table 01 — Olive Corner', 'fr' => 'Table 01 — Coin Olivier', 'ar' => 'طاولة 01 — ركن الزيتون'], JSON_UNESCAPED_UNICODE),
+                'zone' => 'Main Dining',
+                'capacity' => 4,
+                'status' => 'available',
+                'is_active' => true,
+                'sort_order' => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            DB::table('restaurant_tables')->insert([
+                [
+                    'restaurant_id' => $restaurantId,
+                    'code' => 'T-02',
+                    'name' => json_encode(['en' => 'Table 02 — Window', 'fr' => 'Table 02 — Fenetre', 'ar' => 'طاولة 02 — النافذة'], JSON_UNESCAPED_UNICODE),
+                    'zone' => 'Main Dining',
+                    'capacity' => 2,
+                    'status' => 'available',
+                    'is_active' => true,
+                    'sort_order' => 2,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    'restaurant_id' => $restaurantId,
+                    'code' => 'T-03',
+                    'name' => json_encode(['en' => 'Terrace 01', 'fr' => 'Terrasse 01', 'ar' => 'شرفة 01'], JSON_UNESCAPED_UNICODE),
+                    'zone' => 'Patio Terrace',
+                    'capacity' => 6,
+                    'status' => 'reserved',
+                    'is_active' => true,
+                    'sort_order' => 3,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+            ]);
+
+            if (! DB::table('qr_codes')->where('restaurant_id', $restaurantId)->exists()) {
+                $restToken = hash('sha256', 'dar-el-yasmine-restaurant-qr-seed');
+                $tableToken = hash('sha256', 'dar-el-yasmine-table-01-qr-seed');
+                $takeawayToken = hash('sha256', 'dar-el-yasmine-takeaway-qr-seed');
+
+                DB::table('qr_codes')->insert([
+                    [
+                        'uuid' => (string) Str::uuid(),
+                        'restaurant_id' => $restaurantId,
+                        'table_id' => null,
+                        'menu_id' => $demoMenuId,
+                        'qr_type' => 'restaurant',
+                        'label' => 'Main Entrance Menu QR',
+                        'token' => $restToken,
+                        'target_path' => '/q/'.$restToken,
+                        'scan_count' => 0,
+                        'is_active' => true,
+                        'created_by' => $ownerId,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'uuid' => (string) Str::uuid(),
+                        'restaurant_id' => $restaurantId,
+                        'table_id' => $t1,
+                        'menu_id' => $demoMenuId,
+                        'qr_type' => 'table',
+                        'label' => 'Table T-01 Ordering QR',
+                        'token' => $tableToken,
+                        'target_path' => '/q/'.$tableToken,
+                        'scan_count' => 0,
+                        'is_active' => true,
+                        'created_by' => $ownerId,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'uuid' => (string) Str::uuid(),
+                        'restaurant_id' => $restaurantId,
+                        'table_id' => null,
+                        'menu_id' => $demoMenuId,
+                        'qr_type' => 'takeaway',
+                        'label' => 'Takeaway Counter QR',
+                        'token' => $takeawayToken,
+                        'target_path' => '/q/'.$takeawayToken,
+                        'scan_count' => 0,
+                        'is_active' => true,
+                        'created_by' => $ownerId,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                ]);
+            }
+        }
+
         // 4. Pending restaurant + manual payment + support ticket + contact inquiry for Developer Portal queue
         $atlasOwnerId = DB::table('users')->where('email', 'founder@atlascoffee.local')->value('id');
         if (! $atlasOwnerId) {

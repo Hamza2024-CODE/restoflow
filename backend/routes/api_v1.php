@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\DeveloperContextController;
 use App\Http\Controllers\Api\V1\DeveloperPortalController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PublicMenuController;
+use App\Http\Controllers\Api\V1\PublicOrderingController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
 use App\Http\Controllers\Api\V1\Restaurant\MenuStudioController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantAuditController;
@@ -13,7 +14,10 @@ use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantDashboardController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantDiscountController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantOrderController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantQrCodeController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantStaffController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantTableController;
 use App\Http\Controllers\Api\V1\TenantContextController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +28,21 @@ Route::prefix('public')->name('public.')->group(function (): void {
     Route::get('/demos', [PublicWebsiteController::class, 'demos'])->name('demos');
     Route::get('/menus/{restaurantSlug}/{menuSlug?}', [PublicMenuController::class, 'show'])
         ->name('menus.show');
+    Route::get('/qr/{token}', [PublicOrderingController::class, 'resolveQr'])
+        ->middleware('throttle:public-qr')
+        ->name('qr.resolve');
+    Route::post('/orders/preview-totals', [PublicOrderingController::class, 'previewTotals'])
+        ->middleware('throttle:public-order')
+        ->name('orders.preview-totals');
+    Route::post('/orders', [PublicOrderingController::class, 'store'])
+        ->middleware('throttle:public-order')
+        ->name('orders.store');
+    Route::get('/orders/track/{trackingToken}', [PublicOrderingController::class, 'track'])
+        ->middleware('throttle:public-qr')
+        ->name('orders.track');
+    Route::post('/orders/track/{trackingToken}/cancel', [PublicOrderingController::class, 'cancel'])
+        ->middleware('throttle:public-order')
+        ->name('orders.cancel');
     Route::post('/contact', [PublicWebsiteController::class, 'contact'])
         ->middleware('throttle:auth-login')
         ->name('contact');
@@ -314,6 +333,38 @@ Route::prefix('restaurant')
         Route::delete('/products/{product}/extras/{extra}', [RestaurantCatalogController::class, 'deleteExtra'])
             ->middleware('permission:catalog.manage')
             ->name('products.extras.destroy');
+
+        // Phase 5: Floor Tables, Dynamic QR Codes & Orders Lifecycle
+        Route::get('/tables', [RestaurantTableController::class, 'index'])
+            ->name('tables.index');
+        Route::post('/tables', [RestaurantTableController::class, 'store'])
+            ->middleware('tenant.operational')
+            ->name('tables.store');
+        Route::patch('/tables/{table}', [RestaurantTableController::class, 'update'])
+            ->name('tables.update');
+        Route::delete('/tables/{table}', [RestaurantTableController::class, 'destroy'])
+            ->name('tables.destroy');
+
+        Route::get('/qr-codes', [RestaurantQrCodeController::class, 'index'])
+            ->name('qr-codes.index');
+        Route::post('/qr-codes', [RestaurantQrCodeController::class, 'store'])
+            ->middleware('tenant.operational')
+            ->name('qr-codes.store');
+        Route::post('/qr-codes/{qrCode}/regenerate', [RestaurantQrCodeController::class, 'regenerate'])
+            ->middleware('tenant.operational')
+            ->name('qr-codes.regenerate');
+        Route::post('/qr-codes/{qrCode}/revoke', [RestaurantQrCodeController::class, 'revoke'])
+            ->name('qr-codes.revoke');
+        Route::get('/qr-codes/{qrCode}/download', [RestaurantQrCodeController::class, 'download'])
+            ->name('qr-codes.download');
+
+        Route::get('/orders', [RestaurantOrderController::class, 'index'])
+            ->name('orders.index');
+        Route::get('/orders/{order}', [RestaurantOrderController::class, 'show'])
+            ->name('orders.show');
+        Route::patch('/orders/{order}/status', [RestaurantOrderController::class, 'updateStatus'])
+            ->middleware('tenant.operational')
+            ->name('orders.status');
 
         // Phase 3: Discounts & Coupons
         Route::get('/discounts', [RestaurantDiscountController::class, 'index'])

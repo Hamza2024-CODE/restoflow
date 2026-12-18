@@ -9,6 +9,7 @@ use App\Models\MenuCategory;
 use App\Models\MenuProduct;
 use App\Models\Product;
 use App\Models\Restaurant;
+use App\Models\RestaurantSetting;
 use Carbon\CarbonImmutable;
 
 class MenuRenderingService
@@ -60,6 +61,10 @@ class MenuRenderingService
             ])
             ->values();
 
+        $settings = RestaurantSetting::withoutGlobalScopes()
+            ->where('restaurant_id', $restaurant->id)
+            ->first();
+
         $categories = $this->buildVisibleCatalog($restaurant, $menu);
         $locale = app()->getLocale();
         $seoTitle = $menu->seo_meta['title'][$locale]
@@ -97,6 +102,17 @@ class MenuRenderingService
             ],
             'available_menus' => $availableMenus,
             'categories' => $categories,
+            'ordering' => [
+                'allow_dine_in' => $settings ? (bool) $settings->allow_dine_in : true,
+                'allow_takeaway' => $settings ? (bool) $settings->allow_takeaway : true,
+                'allow_pickup' => $settings ? (bool) $settings->allow_pickup : true,
+                'require_customer_phone' => $settings ? (bool) $settings->require_customer_phone : true,
+                'cash_payment_enabled' => $settings ? (bool) $settings->cash_payment_enabled : true,
+                'online_payment_enabled' => $settings ? (bool) $settings->online_payment_enabled : false,
+                'tax_rate_bps' => (int) ($settings?->tax_rate_bps ?? 0),
+                'tax_inclusive' => $settings ? (bool) $settings->tax_inclusive : false,
+                'service_charge_bps' => (int) ($settings?->service_charge_bps ?? 0),
+            ],
             'seo' => [
                 'title' => $seoTitle,
                 'description' => $seoDescription,

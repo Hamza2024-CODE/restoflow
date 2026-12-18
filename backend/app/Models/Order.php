@@ -23,9 +23,12 @@ class Order extends Model
         'customer_id',
         'table_id',
         'qr_code_id',
+        'menu_id',
         'discount_id',
         'order_number',
         'tracking_token',
+        'idempotency_key',
+        'idempotency_hash',
         'order_type',
         'status',
         'priority',
@@ -75,6 +78,16 @@ class Order extends Model
     public function table(): BelongsTo
     {
         return $this->belongsTo(RestaurantTable::class, 'table_id');
+    }
+
+    public function qrCode(): BelongsTo
+    {
+        return $this->belongsTo(QrCode::class, 'qr_code_id');
+    }
+
+    public function menu(): BelongsTo
+    {
+        return $this->belongsTo(Menu::class);
     }
 
     public function items(): HasMany

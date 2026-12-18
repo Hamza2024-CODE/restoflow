@@ -4,7 +4,9 @@ import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
     AlertTriangle,
+    Armchair,
     Building2,
+    ClipboardList,
     CreditCard,
     FileText,
     Layers,
@@ -13,6 +15,7 @@ import {
     Menu,
     Moon,
     Percent,
+    QrCode,
     Settings,
     SlidersHorizontal,
     Sun,
@@ -32,8 +35,11 @@ const darkTheme = ref(localStorage.getItem('ros_rest_theme') === 'dark');
 
 const navItems = [
     { to: '/app', icon: LayoutDashboard, labelKey: 'rest.nav.dashboard' },
+    { to: '/app/orders', icon: ClipboardList, labelKey: 'rest.nav.orders' },
     { to: '/app/menus', icon: Layers, labelKey: 'rest.nav.menus' },
     { to: '/app/catalog', icon: Utensils, labelKey: 'rest.nav.catalog' },
+    { to: '/app/tables', icon: Armchair, labelKey: 'rest.nav.tables' },
+    { to: '/app/qr-codes', icon: QrCode, labelKey: 'rest.nav.qr_codes' },
     { to: '/app/staff', icon: Users, labelKey: 'rest.nav.staff' },
     { to: '/app/discounts', icon: Percent, labelKey: 'rest.nav.discounts' },
     { to: '/app/profile', icon: Building2, labelKey: 'rest.nav.profile' },

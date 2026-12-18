@@ -10,7 +10,12 @@
 - `GET /api/v1/health` — Service health, API version, resolved locale, RTL/LTR direction, and KDS transport driver.
 - `GET /api/v1/public/plans` — Active SaaS subscription plans with localized names, quotas, and minor-unit formatted pricing.
 - `GET /api/v1/public/demos` — Database-backed restaurant catalog demonstrations with categories, products, variations, and extras.
-- `GET /api/v1/public/menus/{restaurantSlug}/{menuSlug?}` — Public digital menu payload for operational restaurants and published/visible/scheduled menus (excludes unpublished drafts and private tenant fields).
+- `GET /api/v1/public/menus/{restaurantSlug}/{menuSlug?}` — Public digital menu payload for operational restaurants and published/visible/scheduled menus (excludes unpublished drafts and private tenant fields), plus public ordering capability flags.
+- `GET /api/v1/public/qr/{token}` — Resolves active non-revoked 64-char QR token into published menu payload, sanitized table label context, ordering capabilities, and privacy-preserving scan telemetry (`throttle:public-qr`).
+- `POST /api/v1/public/orders/preview-totals` — Server-side cart price, variation/extra, coupon discount, tax, and service charge calculation without persisting an order (`throttle:public-order`).
+- `POST /api/v1/public/orders` — Transactional idempotent public checkout supporting `Idempotency-Key`, strict anti-tamper validation, immutable `order_items` snapshots, and customer upsert (`throttle:public-order`).
+- `GET /api/v1/public/orders/track/{trackingToken}` — Public guest order tracking payload keyed by unpredictable 64-char token (masks phone digits, omits internal numeric IDs).
+- `POST /api/v1/public/orders/track/{trackingToken}/cancel` — Allows guest cancellation strictly while status is `pending` (`throttle:public-order`).
 - `POST /api/v1/public/contact` — Validates and persists public contact inquiries (`contact_inquiries`).
 
 ## Tenant & Mobile Authentication (`/api/v1/auth/*`)
@@ -67,3 +72,6 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `POST /api/v1/restaurant/menus/{menu}/versions/{version}/restore` — Restores a historical `MenuVersion` belonging to the same menu back into `draft_config` (`menu.studio.edit`).
 - `POST /api/v1/restaurant/menus/{menu}/banner` — Securely uploads hero banner image into tenant storage and updates `draft_config.branding.banner_image_path` (`tenant.operational`, `menu.studio.edit`).
 - `DELETE /api/v1/restaurant/menus/{menu}` — Soft-deletes a restaurant menu and records an audit event (`menu.manage`).
+- `GET|POST /api/v1/restaurant/tables`, `PATCH|DELETE /api/v1/restaurant/tables/{table}` — Tenant-isolated floor zone/table CRUD, occupancy status, active toggle, quota enforcement, and cascade QR revocation (`tables.view` / `tables.manage`).
+- `GET|POST /api/v1/restaurant/qr-codes`, `POST /api/v1/restaurant/qr-codes/{qrCode}/regenerate|revoke`, `GET /api/v1/restaurant/qr-codes/{qrCode}/download?format=svg|png` — Dynamic QR token generation, SVG/PNG downloads, token rotation, and revocation (`qr.view` / `qr.manage`).
+- `GET /api/v1/restaurant/orders`, `GET /api/v1/restaurant/orders/{order}`, `PATCH /api/v1/restaurant/orders/{order}/status` — Tenant-scoped order list, item snapshots, timeline history, and server-validated `OrderStatus` lifecycle transitions (`orders.view`, `orders.manage`, `kitchen.view`, `kitchen.update`).

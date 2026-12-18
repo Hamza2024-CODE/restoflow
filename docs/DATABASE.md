@@ -101,7 +101,7 @@ erDiagram
 - `product_images`, `product_variations`, `product_extras`: Normalized media, size pricing (`override`/`delta`), and modifiers.
 
 ### 4. Tables, QR Codes & Campaigns
-- `restaurant_tables`: Physical tables/zones with `UNIQUE(restaurant_id, code)`.
+- `restaurant_tables`: Physical tables/zones with `UNIQUE(restaurant_id, code)`, `status` (`available`, `occupied`, `reserved`, `disabled`), `is_active` toggle, and composite `(restaurant_id, is_active, sort_order)` index.
 - `qr_codes`: Cryptographically random 64-char tokens for `restaurant`, `table`, `takeaway`, and `campaign` QR targets.
 - `qr_scan_logs`: Privacy-preserving scan telemetry (`ip_hash`, `user_agent`, `scanned_at`).
 - `promotional_campaigns`: Time-boxed promotions targeting QR, menu banners, and TV signage displays.
@@ -109,7 +109,7 @@ erDiagram
 ### 5. Customers, Discounts, Orders & Kitchen Display
 - `customers`: Restaurant-scoped customer records keyed uniquely by `(restaurant_id, phone)`.
 - `discounts`: Percentage/fixed discounts and coupon codes (`UNIQUE(restaurant_id, code)`).
-- `orders`: Authoritative server-calculated orders with `UNIQUE(restaurant_id, order_number)`, unpredictable 64-char `tracking_token`, `order_type`, `status`, `priority`, and lifecycle timestamps.
+- `orders`: Authoritative server-calculated orders with `UNIQUE(restaurant_id, order_number)`, unpredictable 64-char `tracking_token`, `menu_id` reference, `UNIQUE(restaurant_id, idempotency_key)` + `idempotency_hash` replay protection, `order_type`, `status`, `priority`, and lifecycle timestamps.
 - `order_items`: Snapshot of ordered product, variation, extras, unit prices, and line totals.
 - `order_status_history`: Full transition log for KDS metrics and public order tracking.
 

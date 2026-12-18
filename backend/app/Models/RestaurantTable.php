@@ -18,6 +18,7 @@ class RestaurantTable extends Model
         'zone',
         'capacity',
         'status',
+        'is_active',
         'sort_order',
     ];
 
@@ -25,6 +26,7 @@ class RestaurantTable extends Model
     {
         return [
             'name' => 'array',
+            'is_active' => 'boolean',
         ];
     }
 

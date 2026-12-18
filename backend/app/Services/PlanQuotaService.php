@@ -133,6 +133,20 @@ class PlanQuotaService
         }
     }
 
+    public function assertCanAddTable(Restaurant $restaurant): void
+    {
+        $this->assertSubscriptionAllowsMutations($restaurant);
+
+        $limits = $this->resolveLimits($restaurant);
+        $usage = $this->currentUsage($restaurant);
+
+        if ($usage['tables'] >= $limits['max_tables']) {
+            throw ValidationException::withMessages([
+                'quota' => ["Table limit reached ({$limits['max_tables']}) for your current subscription plan."],
+            ]);
+        }
+    }
+
     public function assertCanUseTheme(Restaurant $restaurant, MenuTheme $theme): void
     {
         $tier = $theme->default_schema['tier'] ?? 'standard';

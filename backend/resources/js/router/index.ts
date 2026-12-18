@@ -20,7 +20,12 @@ import RestaurantBillingSupportView from '@/views/restaurant/RestaurantBillingSu
 import RestaurantAuditLogsView from '@/views/restaurant/RestaurantAuditLogsView.vue';
 import RestaurantMenusView from '@/views/restaurant/RestaurantMenusView.vue';
 import MenuStudioView from '@/views/restaurant/MenuStudioView.vue';
+import RestaurantTablesView from '@/views/restaurant/RestaurantTablesView.vue';
+import RestaurantQrCodesView from '@/views/restaurant/RestaurantQrCodesView.vue';
+import RestaurantOrdersView from '@/views/restaurant/RestaurantOrdersView.vue';
 import PublicMenuView from '@/views/public/PublicMenuView.vue';
+import PublicQrResolveView from '@/views/public/PublicQrResolveView.vue';
+import PublicOrderTrackingView from '@/views/public/PublicOrderTrackingView.vue';
 import DeveloperOverviewView from '@/views/developer/DeveloperOverviewView.vue';
 import DeveloperRestaurantsView from '@/views/developer/DeveloperRestaurantsView.vue';
 import DeveloperSubscriptionsView from '@/views/developer/DeveloperSubscriptionsView.vue';
@@ -42,16 +47,21 @@ export const router = createRouter({
         { path: '/terms', name: 'terms', component: LegalView },
         { path: '/privacy', name: 'privacy', component: LegalView },
         { path: '/m/:restaurantSlug/:menuSlug?', name: 'public.menu', component: PublicMenuView },
+        { path: '/q/:token', name: 'public.qr', component: PublicQrResolveView },
+        { path: '/track/:trackingToken', name: 'public.track', component: PublicOrderTrackingView },
 
         { path: '/login', name: 'login', component: TenantLoginView },
         { path: '/register', name: 'register', component: RegisterRestaurantView },
         { path: '/developer/login', name: 'developer.login', component: DeveloperLoginView },
 
-        // Restaurant Management Portal (Phase 3 & 4)
+        // Restaurant Management Portal (Phase 3, 4 & 5)
         { path: '/app', name: 'app.dashboard', component: RestaurantDashboardView, meta: { requiresTenantAuth: true } },
+        { path: '/app/orders', name: 'app.orders', component: RestaurantOrdersView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus', name: 'app.menus', component: RestaurantMenusView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus/:id/studio', name: 'app.menus.studio', component: MenuStudioView, meta: { requiresTenantAuth: true } },
         { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },
+        { path: '/app/tables', name: 'app.tables', component: RestaurantTablesView, meta: { requiresTenantAuth: true } },
+        { path: '/app/qr-codes', name: 'app.qr', component: RestaurantQrCodesView, meta: { requiresTenantAuth: true } },
         { path: '/app/staff', name: 'app.staff', component: RestaurantStaffView, meta: { requiresTenantAuth: true } },
         { path: '/app/discounts', name: 'app.discounts', component: RestaurantDiscountsView, meta: { requiresTenantAuth: true } },
         { path: '/app/profile', name: 'app.profile', component: RestaurantProfileView, meta: { requiresTenantAuth: true } },

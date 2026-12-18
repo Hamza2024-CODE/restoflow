@@ -260,10 +260,176 @@ export interface PublicMenuPayload {
         display_mode: string;
     }>;
     categories: PublicMenuCategory[];
+    ordering?: OrderingCapabilities;
     seo: {
         title: string;
         description: string;
         canonical_url: string;
         og_image: string | null;
     };
+}
+
+export interface OrderingCapabilities {
+    allow_dine_in: boolean;
+    allow_takeaway: boolean;
+    allow_pickup: boolean;
+    require_customer_phone: boolean;
+    cash_payment_enabled: boolean;
+    online_payment_enabled: boolean;
+    tax_rate_bps: number;
+    tax_inclusive: boolean;
+    service_charge_bps: number;
+}
+
+export interface PublicQrPayload extends PublicMenuPayload {
+    qr: {
+        uuid: string;
+        token: string;
+        qr_type: 'restaurant' | 'table' | 'takeaway' | 'campaign';
+        label: string;
+        table: {
+            code: string;
+            name: LocalizedText;
+            zone: string | null;
+            capacity: number;
+            status: string;
+        } | null;
+    };
+    ordering: OrderingCapabilities;
+}
+
+export interface CartSelectionPayload {
+    product: PublicMenuProduct;
+    variation: PublicMenuVariation | null;
+    extras: Array<{ extra: PublicMenuExtra; quantity: number }>;
+    quantity: number;
+    notes: string;
+    unitPriceMinor: number;
+    extrasUnitMinor: number;
+}
+
+export interface PublicOrderItemSummary {
+    product_name: LocalizedText;
+    variation_name: LocalizedText | null;
+    unit_price_minor: number;
+    extras_unit_minor: number;
+    quantity: number;
+    line_total_minor: number;
+    extras: Array<{ id: number; name: LocalizedText; unit_price_minor: number; quantity: number; total_minor: number }>;
+    notes: string | null;
+}
+
+export interface PublicTrackedOrder {
+    uuid: string;
+    order_number: string;
+    tracking_token: string;
+    tracking_url: string;
+    order_type: 'dine_in' | 'takeaway' | 'pickup';
+    status: 'pending' | 'accepted' | 'preparing' | 'ready' | 'completed' | 'rejected' | 'cancelled';
+    customer_name: string;
+    customer_phone_masked: string | null;
+    table_label: string | null;
+    currency_code: string;
+    currency_minor_unit: number;
+    subtotal_minor: number;
+    discount_minor: number;
+    tax_minor: number;
+    service_charge_minor: number;
+    total_minor: number;
+    payment_method: string;
+    payment_status: string;
+    estimated_prep_minutes: number | null;
+    rejection_reason: string | null;
+    locale: LocaleCode;
+    created_at: string;
+    can_customer_cancel: boolean;
+    restaurant: {
+        slug: string;
+        name: string;
+        translations: Record<string, { name?: string; description?: string }> | null;
+        phone: string | null;
+        city: string | null;
+        address_line: string | null;
+    } | null;
+    items: PublicOrderItemSummary[];
+    status_history: Array<{
+        from_status: string | null;
+        to_status: string;
+        actor_type: string;
+        note: string | null;
+        changed_at: string;
+    }>;
+}
+
+export interface RestaurantTableRecord {
+    id: number;
+    code: string;
+    name: LocalizedText;
+    zone: string | null;
+    capacity: number;
+    status: 'available' | 'occupied' | 'reserved' | 'disabled';
+    is_active: boolean;
+    sort_order: number;
+    active_qr_count?: number;
+}
+
+export interface QrCodeRecord {
+    id: number;
+    uuid: string;
+    qr_type: 'restaurant' | 'table' | 'takeaway' | 'campaign';
+    label: string;
+    token: string;
+    target_path: string;
+    public_url?: string;
+    svg_preview?: string;
+    scan_count: number;
+    last_scanned_at: string | null;
+    is_active: boolean;
+    revoked_at: string | null;
+    table?: { id: number; code: string; name: LocalizedText; zone: string | null; status: string; is_active: boolean } | null;
+    menu?: { id: number; slug: string; name: LocalizedText; status: string } | null;
+}
+
+export interface TenantOrderRecord {
+    id: number;
+    uuid: string;
+    order_number: string;
+    order_type: 'dine_in' | 'takeaway' | 'pickup';
+    status: 'pending' | 'accepted' | 'preparing' | 'ready' | 'completed' | 'rejected' | 'cancelled';
+    priority: string;
+    customer_name: string;
+    customer_phone: string | null;
+    table_label_snapshot: string | null;
+    currency_code: string;
+    subtotal_minor: number;
+    discount_minor: number;
+    tax_minor: number;
+    service_charge_minor: number;
+    total_minor: number;
+    payment_method: string;
+    payment_status: string;
+    customer_notes: string | null;
+    rejection_reason: string | null;
+    estimated_prep_minutes: number | null;
+    created_at: string;
+    items: Array<{
+        id: number;
+        product_name_snapshot: LocalizedText;
+        variation_name_snapshot: LocalizedText | null;
+        unit_price_minor: number;
+        extras_unit_minor: number;
+        quantity: number;
+        line_total_minor: number;
+        extras_snapshot: Array<{ id: number; name: LocalizedText; quantity: number; total_minor: number }> | null;
+        notes: string | null;
+    }>;
+    status_history?: Array<{
+        id: number;
+        from_status: string | null;
+        to_status: string;
+        actor_type: string;
+        note: string | null;
+        changed_at: string;
+        actor?: { id: number; name: string } | null;
+    }>;
 }

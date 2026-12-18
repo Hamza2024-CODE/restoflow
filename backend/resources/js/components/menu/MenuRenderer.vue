@@ -9,14 +9,18 @@ import {
     Clock,
     Flame,
     MapPin,
+    Minus,
     Phone,
+    Plus,
     Search,
+    ShoppingBag,
     Sparkles,
     UtensilsCrossed,
     X,
     XCircle,
 } from 'lucide-vue-next';
 import type {
+    CartSelectionPayload,
     LocaleCode,
     LocalizedText,
     MenuSectionConfig,
@@ -48,16 +52,19 @@ const props = withDefaults(
         previewDevice?: 'mobile' | 'tablet' | 'desktop' | 'tv';
         availableMenus?: Array<{ slug: string; name: LocalizedText; display_mode: string }>;
         activeMenuSlug?: string;
+        orderable?: boolean;
     }>(),
     {
         previewDevice: undefined,
         availableMenus: () => [],
         activeMenuSlug: '',
+        orderable: false,
     }
 );
 
 const emit = defineEmits<{
     (e: 'switch-menu', slug: string): void;
+    (e: 'add-to-cart', payload: CartSelectionPayload): void;
 }>();
 
 const { t } = useI18n();
@@ -66,6 +73,9 @@ const searchQuery = ref('');
 const activeCategoryId = ref<number | 'all'>('all');
 const selectedProduct = ref<PublicMenuProduct | null>(null);
 const selectedVariationId = ref<number | null>(null);
+const selectedExtraQty = ref<Record<number, number>>({});
+const modalQuantity = ref(1);
+const modalNotes = ref('');
 
 const isRtl = computed(() => props.locale === 'ar');
 
@@ -230,6 +240,15 @@ function openProduct(prod: PublicMenuProduct): void {
     selectedProduct.value = prod;
     const defVar = prod.variations.find((v) => v.is_default) || prod.variations[0] || null;
     selectedVariationId.value = defVar ? defVar.id : null;
+    selectedExtraQty.value = {};
+    modalQuantity.value = 1;
+    modalNotes.value = '';
+}
+
+function setExtraQty(extraId: number, delta: number, maxQty: number): void {
+    const current = selectedExtraQty.value[extraId] ?? 0;
+    const next = Math.max(0, Math.min(maxQty || 10, current + delta));
+    selectedExtraQty.value = { ...selectedExtraQty.value, [extraId]: next };
 }
 
 const activeProductPriceMinor = computed(() => {
@@ -240,6 +259,51 @@ const activeProductPriceMinor = computed(() => {
     if (v.pricing_mode === 'override' && v.price_minor !== null) return v.price_minor;
     return Math.max(0, p.base_price_minor + (v.price_delta_minor ?? 0));
 });
+
+const activeExtrasMinor = computed(() => {
+    const p = selectedProduct.value;
+    if (!p) return 0;
+    return p.extras.reduce((sum, extra) => sum + extra.price_minor * (selectedExtraQty.value[extra.id] ?? 0), 0);
+});
+
+const activeModalTotalMinor = computed(() => (activeProductPriceMinor.value + activeExtrasMinor.value) * modalQuantity.value);
+
+function handleQuickAdd(prod: PublicMenuProduct): void {
+    if (!props.orderable || !prod.is_available) return;
+    if (prod.variations.length > 0 || prod.extras.length > 0) {
+        openProduct(prod);
+        return;
+    }
+    emit('add-to-cart', {
+        product: prod,
+        variation: null,
+        extras: [],
+        quantity: 1,
+        notes: '',
+        unitPriceMinor: prod.base_price_minor,
+        extrasUnitMinor: 0,
+    });
+}
+
+function confirmModalAdd(): void {
+    const p = selectedProduct.value;
+    if (!p || !p.is_available) return;
+    const variation = p.variations.find((v) => v.id === selectedVariationId.value) || null;
+    const extras = p.extras
+        .map((extra) => ({ extra, quantity: selectedExtraQty.value[extra.id] ?? 0 }))
+        .filter((e) => e.quantity > 0);
+
+    emit('add-to-cart', {
+        product: p,
+        variation,
+        extras,
+        quantity: modalQuantity.value,
+        notes: modalNotes.value.trim(),
+        unitPriceMinor: activeProductPriceMinor.value,
+        extrasUnitMinor: activeExtrasMinor.value,
+    });
+    selectedProduct.value = null;
+}
 
 function runAnimation(): void {
     const preset = props.config.animations?.preset ?? 'none';
@@ -658,6 +722,18 @@ watch(
                                                         >
                                                             <XCircle class="h-3 w-3" /> {{ t('public_menu.unavailable') }}
                                                         </span>
+                                                        <button
+                                                            v-else-if="orderable"
+                                                            type="button"
+                                                            :aria-label="t('ordering.add_to_cart')"
+                                                            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+                                                            :class="radiusClass"
+                                                            style="background-color: var(--menu-primary)"
+                                                            @click.stop="handleQuickAdd(prod)"
+                                                        >
+                                                            <Plus class="h-3.5 w-3.5" />
+                                                            <span>{{ t('ordering.add_to_cart') }}</span>
+                                                        </button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -808,7 +884,28 @@ watch(
                             style="border-color: color-mix(in srgb, var(--menu-muted) 20%, transparent)"
                         >
                             <span>{{ pickLocalized(extra.name) }}</span>
-                            <span class="font-semibold" style="color: var(--menu-primary)">+{{ formatPrice(extra.price_minor) }}</span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-semibold" style="color: var(--menu-primary)">+{{ formatPrice(extra.price_minor) }}</span>
+                                <div v-if="orderable && selectedProduct.is_available" class="inline-flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        class="rounded-md border p-1"
+                                        style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                        @click="setExtraQty(extra.id, -1, extra.max_quantity)"
+                                    >
+                                        <Minus class="h-3 w-3" />
+                                    </button>
+                                    <span class="w-4 text-center font-bold">{{ selectedExtraQty[extra.id] ?? 0 }}</span>
+                                    <button
+                                        type="button"
+                                        class="rounded-md border p-1"
+                                        style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                        @click="setExtraQty(extra.id, 1, extra.max_quantity)"
+                                    >
+                                        <Plus class="h-3 w-3" />
+                                    </button>
+                                </div>
+                            </div>
                         </li>
                     </ul>
                 </div>
@@ -819,19 +916,68 @@ watch(
                     <span style="color: var(--menu-muted)">{{ selectedProduct.allergens.join(', ') }}</span>
                 </div>
 
+                <div v-if="orderable && selectedProduct.is_available" class="mt-4 space-y-3 border-t pt-4" style="border-color: color-mix(in srgb, var(--menu-muted) 16%, transparent)">
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold" style="color: var(--menu-muted)">{{ t('ordering.item_notes') }}</label>
+                        <input
+                            v-model="modalNotes"
+                            type="text"
+                            maxlength="240"
+                            class="w-full border px-3 py-2 text-xs outline-none"
+                            :class="radiusClass"
+                            style="background-color: var(--menu-bg); border-color: color-mix(in srgb, var(--menu-muted) 25%, transparent)"
+                        />
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold" style="color: var(--menu-muted)">{{ t('ordering.quantity') }}</span>
+                        <div class="inline-flex items-center gap-2">
+                            <button
+                                type="button"
+                                class="rounded-lg border p-1.5"
+                                style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                @click="modalQuantity = Math.max(1, modalQuantity - 1)"
+                            >
+                                <Minus class="h-3.5 w-3.5" />
+                            </button>
+                            <span class="w-6 text-center text-sm font-bold">{{ modalQuantity }}</span>
+                            <button
+                                type="button"
+                                class="rounded-lg border p-1.5"
+                                style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                @click="modalQuantity = Math.min(50, modalQuantity + 1)"
+                            >
+                                <Plus class="h-3.5 w-3.5" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="mt-6 flex items-center justify-between border-t pt-4" style="border-color: color-mix(in srgb, var(--menu-muted) 20%, transparent)">
                     <span class="text-lg font-bold" style="color: var(--menu-primary)">
-                        {{ formatPrice(activeProductPriceMinor) }}
+                        {{ formatPrice(orderable ? activeModalTotalMinor : activeProductPriceMinor) }}
                     </span>
-                    <button
-                        type="button"
-                        class="px-4 py-2 text-xs font-semibold text-white transition"
-                        :class="radiusClass"
-                        style="background-color: var(--menu-primary)"
-                        @click="selectedProduct = null"
-                    >
-                        {{ t('public_menu.close') }}
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button
+                            v-if="orderable && selectedProduct.is_available"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white transition"
+                            :class="radiusClass"
+                            style="background-color: var(--menu-primary)"
+                            @click="confirmModalAdd"
+                        >
+                            <ShoppingBag class="h-3.5 w-3.5" />
+                            {{ t('ordering.add_to_cart') }}
+                        </button>
+                        <button
+                            type="button"
+                            class="px-4 py-2 text-xs font-semibold transition"
+                            :class="[radiusClass, orderable && selectedProduct.is_available ? 'border' : 'text-white']"
+                            :style="orderable && selectedProduct.is_available ? { borderColor: 'color-mix(in srgb, var(--menu-muted) 28%, transparent)' } : { backgroundColor: 'var(--menu-primary)' }"
+                            @click="selectedProduct = null"
+                        >
+                            {{ t('public_menu.close') }}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

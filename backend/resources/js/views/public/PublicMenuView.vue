@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { AlertTriangle, ArrowLeft, Loader2 } from 'lucide-vue-next';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
-import MenuRenderer from '@/components/menu/MenuRenderer.vue';
+import CustomerOrderingExperience from '@/components/menu/CustomerOrderingExperience.vue';
 import { applyDocumentLocale } from '@/i18n';
 import { api } from '@/services/api';
 import type { LocaleCode, PublicMenuPayload } from '@/types';
@@ -93,15 +93,9 @@ watch(() => [route.params.restaurantSlug, route.params.menuSlug], fetchPublicMen
             </RouterLink>
         </div>
 
-        <MenuRenderer
+        <CustomerOrderingExperience
             v-else
-            :restaurant="payload.restaurant"
-            :menu-name="payload.menu.name"
-            :config="payload.menu.config"
-            :categories="payload.categories"
-            :locale="locale as LocaleCode"
-            :available-menus="payload.available_menus"
-            :active-menu-slug="payload.menu.slug"
+            :payload="payload"
             @switch-menu="handleSwitchMenu"
         />
     </div>
