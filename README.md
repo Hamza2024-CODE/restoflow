@@ -1,0 +1,23 @@
+# Restaurant OS (RestoFlow)
+
+Enterprise Multi-Tenant Restaurant SaaS Platform built with **Laravel 12**, **MySQL 8 (InnoDB / UTF8MB4)**, **Vue 3 + TypeScript + Tailwind CSS v4**, and **Flutter**.
+
+## Architecture & Documentation
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Database Schema & ERD](docs/DATABASE.md)
+- [Security Posture & Controls](docs/SECURITY.md)
+- [REST API v1 Specification](docs/API_V1.md)
+- [Official UI/UX Color System](docs/COLOR_SYSTEM.md)
+- [10-Phase Delivery Roadmap](docs/PHASE_ROADMAP.md)
+- [Deployment Profiles (InfinityFree & VPS)](deploy/README.md)
+
+## Quick Local Start
+```bash
+cd backend
+cp .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate --seed
+npm install && npm run build
+php artisan serve
+```

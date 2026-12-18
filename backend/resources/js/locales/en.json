@@ -1,0 +1,134 @@
+{
+  "brand": {
+    "name": "Restaurant OS",
+    "tagline": "Enterprise Multi-Tenant Restaurant Platform"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "demos": "Demos",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "restaurant_login": "Sign In",
+    "register": "Register Restaurant",
+    "developer_portal": "Developer Portal",
+    "logout": "Sign Out",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
+  },
+  "home": {
+    "badge": "Multi-Tenant Restaurant SaaS",
+    "headline": "Unified Restaurant Operations, Digital Menus, and Kitchen Orchestration",
+    "subheadline": "Launch branded QR menus, manage dine-in and takeaway orders, synchronize your Kitchen Display System, and verify billing across every device in Arabic RTL, French, and English.",
+    "cta_register": "Register Your Restaurant",
+    "cta_login": "Restaurant Portal",
+    "cta_demo": "Explore Live Demo",
+    "system_status": "Live Platform API",
+    "plans_heading": "Transparent Subscription Plans",
+    "per_month": "/ month",
+    "per_year": "/ year",
+    "billing_monthly": "Monthly",
+    "billing_yearly": "Yearly",
+    "trial_days": "{days}-day trial",
+    "onboarding_title": "How Onboarding Works",
+    "onboarding_steps": [
+      { "title": "1. Create Account", "desc": "Submit restaurant identity, owner credentials, and select a subscription plan." },
+      { "title": "2. Platform Verification", "desc": "Platform administration verifies your account and payment reference securely." },
+      { "title": "3. Design Menu Studio", "desc": "Customize colors, typography, categories, variations, and publish live versions." },
+      { "title": "4. Launch QR & KDS", "desc": "Print table QR codes and receive verified orders straight on your kitchen screens." }
+    ],
+    "quotas": {
+      "menus": "{count} menus",
+      "products": "{count} products",
+      "staff": "{count} staff",
+      "tables": "{count} tables"
+    }
+  },
+  "public": {
+    "features_title": "Built for High-Volume Hospitality",
+    "features_subtitle": "Every operational surface shares one strict multi-tenant core with server-side validation.",
+    "demos_title": "Interactive Digital Menu Demonstrations",
+    "demos_subtitle": "Preview real database-backed restaurant catalogs across mobile and desktop viewports.",
+    "about_title": "About Restaurant OS",
+    "about_subtitle": "Engineering reliability, strict tenant isolation, and fast mobile hospitality workflows.",
+    "contact_title": "Contact Our Team",
+    "contact_subtitle": "Questions about enterprise onboarding, custom domains, or payment activation? Send us an inquiry.",
+    "contact_sent": "Your inquiry was submitted successfully. Reference: {uuid}",
+    "contact_submit": "Send Inquiry",
+    "terms_title": "Terms of Service",
+    "privacy_title": "Privacy Policy",
+    "all_categories": "All Categories",
+    "select_restaurant": "Demo Restaurant",
+    "prep_time": "{min} min",
+    "variations": "Portions",
+    "extras": "Add-ons"
+  },
+  "auth": {
+    "tenant_title": "Restaurant Portal Sign In",
+    "tenant_subtitle": "Access your restaurant management dashboard, Menu Studio, and KDS operations.",
+    "developer_title": "Developer Administration Portal",
+    "developer_subtitle": "Protected platform owner authentication with mandatory two-factor verification.",
+    "register_title": "Register New Restaurant",
+    "register_subtitle": "Provision an isolated restaurant tenant, owner role, and initial subscription.",
+    "email": "Email Address",
+    "password": "Password",
+    "password_confirm": "Confirm Password",
+    "owner_name": "Owner Full Name",
+    "owner_phone": "Owner Phone",
+    "restaurant_name": "Restaurant Name",
+    "city": "City",
+    "plan": "Subscription Plan",
+    "subject": "Subject",
+    "message": "Message",
+    "mfa_code": "6-Digit Authenticator or Recovery Code",
+    "mfa_setup_title": "Configure Mandatory MFA",
+    "mfa_setup_desc": "Add this secret key to your authenticator app and enter a live 6-digit verification code.",
+    "mfa_secret_label": "Manual TOTP Secret",
+    "submit_login": "Sign In",
+    "submit_mfa": "Verify & Continue",
+    "submit_register": "Create Restaurant Account",
+    "loading": "Processing..."
+  },
+  "dashboard": {
+    "tenant_heading": "Restaurant Workspace",
+    "developer_heading": "Developer Control Plane",
+    "active_restaurant": "Active Restaurant",
+    "role": "Assigned Role",
+    "status": "Status",
+    "permissions": "Granted Permissions",
+    "platform_metrics": "Platform Diagnostics"
+  },
+  "dev": {
+    "nav": {
+      "overview": "Dashboard",
+      "restaurants": "Restaurants",
+      "subscriptions": "Subscriptions & Plans",
+      "payments": "Payment Verification",
+      "users": "Accounts",
+      "audit": "Audit & Security",
+      "support": "Support & Inquiries",
+      "settings": "Platform Settings"
+    },
+    "kpis": {
+      "total_restaurants": "Total Restaurants",
+      "pending_approvals": "Pending Approvals",
+      "active_subscriptions": "Active Subscriptions",
+      "pending_payments": "Pending Payments",
+      "open_tickets": "Open Support Tickets",
+      "new_inquiries": "New Inquiries",
+      "security_alerts": "24h Security Alerts",
+      "estimated_mrr": "Estimated MRR"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "verify_payment": "Verify & Activate",
+      "save": "Save Changes",
+      "refresh": "Refresh",
+      "reply": "Send Reply"
+    }
+  }
+}

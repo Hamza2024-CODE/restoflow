@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.ts';
+@source '../**/*.vue';
+
+:root {
+    --ros-primary: #3B82F6;
+    --ros-primary-hover: #2563EB;
+    --ros-success: #10B981;
+    --ros-warning: #F59E0B;
+    --ros-danger: #EF4444;
+    --ros-info: #06B6D4;
+
+    --ros-bg-light: #F8FAFC;
+    --ros-surface-light: #FFFFFF;
+    --ros-text-primary: #0F172A;
+    --ros-text-secondary: #64748B;
+    --ros-border: #E2E8F0;
+    --ros-bg-dark: #0F172A;
+    --ros-surface-dark: #1E293B;
+    --ros-border-dark: #334155;
+
+    --ros-status-new: #3B82F6;
+    --ros-status-pending: #8B5CF6;
+    --ros-status-confirmed: #06B6D4;
+    --ros-status-preparing: #F59E0B;
+    --ros-status-ready: #10B981;
+    --ros-status-delivered: #059669;
+    --ros-status-cancelled: #EF4444;
+    --ros-status-late: #DC2626;
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-ros-primary: var(--ros-primary);
+    --color-ros-success: var(--ros-success);
+    --color-ros-warning: var(--ros-warning);
+    --color-ros-danger: var(--ros-danger);
+    --color-ros-info: var(--ros-info);
+    --color-ros-bg-light: var(--ros-bg-light);
+    --color-ros-surface: var(--ros-surface-light);
+    --color-ros-text: var(--ros-text-primary);
+    --color-ros-muted: var(--ros-text-secondary);
+    --color-ros-border: var(--ros-border);
+    --color-ros-dark: var(--ros-bg-dark);
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        background-color: var(--ros-bg-light);
+        color: var(--ros-text-primary);
+    }
+
+    [dir='rtl'] {
+        font-family: 'Cairo', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    ::selection {
+        background-color: var(--ros-primary);
+        color: #FFFFFF;
+    }
+}

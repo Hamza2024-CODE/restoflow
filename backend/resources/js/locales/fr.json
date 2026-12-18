@@ -1,0 +1,134 @@
+{
+  "brand": {
+    "name": "Restaurant OS",
+    "tagline": "Plateforme SaaS Multi-Restaurants Entreprise"
+  },
+  "nav": {
+    "home": "Accueil",
+    "features": "Fonctionnalites",
+    "demos": "Demonstrations",
+    "pricing": "Tarifs",
+    "about": "A Propos",
+    "contact": "Contact",
+    "restaurant_login": "Connexion",
+    "register": "Inscrire un Restaurant",
+    "developer_portal": "Portail Developpeur",
+    "logout": "Deconnexion",
+    "terms": "Conditions d Utilisation",
+    "privacy": "Politique de Confidentialite"
+  },
+  "home": {
+    "badge": "SaaS Multi-Restaurants Entreprise",
+    "headline": "Gestion Unifiee de Restaurant, Menus Digitaux et Ecran Cuisine",
+    "subheadline": "Lancez des menus QR personnalises, gerez les commandes sur place et a emporter, synchronisez la cuisine et verifiez la facturation en Arabe RTL, Francais et Anglais.",
+    "cta_register": "Inscrire Votre Restaurant",
+    "cta_login": "Portail Restaurant",
+    "cta_demo": "Voir la Demonstration",
+    "system_status": "Etat du Systeme API",
+    "plans_heading": "Plans d Abonnement Transparents",
+    "per_month": "/ mois",
+    "per_year": "/ an",
+    "billing_monthly": "Mensuel",
+    "billing_yearly": "Annuel",
+    "trial_days": "Essai {days} jours",
+    "onboarding_title": "Comment Demarrer",
+    "onboarding_steps": [
+      { "title": "1. Creer un Compte", "desc": "Renseignez les informations du restaurant et choisissez votre formule." },
+      { "title": "2. Verification Plateforme", "desc": "L administration verifie votre dossier et reference de paiement." },
+      { "title": "3. Configurer Menu Studio", "desc": "Personnalisez couleurs, typographie, categories et publiez." },
+      { "title": "4. Lancer QR & Cuisine", "desc": "Imprimez vos QR tables et recevez les commandes en cuisine." }
+    ],
+    "quotas": {
+      "menus": "{count} menus",
+      "products": "{count} produits",
+      "staff": "{count} employes",
+      "tables": "{count} tables"
+    }
+  },
+  "public": {
+    "features_title": "Concu pour la Restauration Moderne",
+    "features_subtitle": "Chaque interface partage un noyau multi-locataires isole avec validation cote serveur.",
+    "demos_title": "Demonstrations Interactives de Menus",
+    "demos_subtitle": "Testez des catalogues reels issus de la base de donnees sur mobile et bureau.",
+    "about_title": "A Propos de Restaurant OS",
+    "about_subtitle": "Fiabilite technique, isolation stricte des locataires et fluidite operationnelle.",
+    "contact_title": "Contacter Notre Equipe",
+    "contact_subtitle": "Questions sur l integration entreprise ou l activation ? Envoyez-nous un message.",
+    "contact_sent": "Votre demande a bien ete enregistree. Reference : {uuid}",
+    "contact_submit": "Envoyer le Message",
+    "terms_title": "Conditions Generales d Utilisation",
+    "privacy_title": "Politique de Confidentialite",
+    "all_categories": "Toutes les Categories",
+    "select_restaurant": "Restaurant Demo",
+    "prep_time": "{min} min",
+    "variations": "Formats",
+    "extras": "Supplements"
+  },
+  "auth": {
+    "tenant_title": "Connexion Portail Restaurant",
+    "tenant_subtitle": "Accedez au tableau de bord du restaurant, Menu Studio et cuisine.",
+    "developer_title": "Portail Administration Developpeur",
+    "developer_subtitle": "Authentification protegee avec double facteur obligatoire.",
+    "register_title": "Inscrire un Nouveau Restaurant",
+    "register_subtitle": "Provisionnez un espace isole, un compte proprietaire et un abonnement initial.",
+    "email": "Adresse Email",
+    "password": "Mot de Passe",
+    "password_confirm": "Confirmer le Mot de Passe",
+    "owner_name": "Nom Complet du Proprietaire",
+    "owner_phone": "Telephone du Proprietaire",
+    "restaurant_name": "Nom du Restaurant",
+    "city": "Ville",
+    "plan": "Plan d Abonnement",
+    "subject": "Objet",
+    "message": "Message",
+    "mfa_code": "Code TOTP 6 Chiffres ou Code de Secours",
+    "mfa_setup_title": "Configuration MFA Obligatoire",
+    "mfa_setup_desc": "Ajoutez cette cle secrete dans votre application d authentification puis saisissez le code a 6 chiffres.",
+    "mfa_secret_label": "Cle Secrete TOTP",
+    "submit_login": "Se Connecter",
+    "submit_mfa": "Verifier et Continuer",
+    "submit_register": "Creer le Compte Restaurant",
+    "loading": "Traitement..."
+  },
+  "dashboard": {
+    "tenant_heading": "Espace Restaurant",
+    "developer_heading": "Console Plateforme Developpeur",
+    "active_restaurant": "Restaurant Actif",
+    "role": "Role Attribue",
+    "status": "Statut",
+    "permissions": "Permissions Accordees",
+    "platform_metrics": "Diagnostics Plateforme"
+  },
+  "dev": {
+    "nav": {
+      "overview": "Tableau de Bord",
+      "restaurants": "Restaurants",
+      "subscriptions": "Abonnements & Plans",
+      "payments": "Verification Paiements",
+      "users": "Comptes Utilisateurs",
+      "audit": "Audit & Securite",
+      "support": "Support & Demandes",
+      "settings": "Parametres Plateforme"
+    },
+    "kpis": {
+      "total_restaurants": "Total Restaurants",
+      "pending_approvals": "En Attente Validation",
+      "active_subscriptions": "Abonnements Actifs",
+      "pending_payments": "Paiements a Verifier",
+      "open_tickets": "Tickets Ouverts",
+      "new_inquiries": "Nouvelles Demandes",
+      "security_alerts": "Alertes Securite 24h",
+      "estimated_mrr": "MRR Estime"
+    },
+    "actions": {
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "suspend": "Suspendre",
+      "reactivate": "Reactiver",
+      "verify_payment": "Verifier & Activer",
+      "save": "Enregistrer",
+      "refresh": "Actualiser",
+      "reply": "Repondre"
+    }
+  }
+}

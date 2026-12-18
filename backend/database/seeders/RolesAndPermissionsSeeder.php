@@ -1,0 +1,174 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class RolesAndPermissionsSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $now = now();
+
+        $permissions = [
+            // Platform developer permissions
+            ['name' => 'developer.dashboard.view', 'module' => 'developer', 'guard_scope' => 'platform', 'description' => 'View platform developer dashboard and KPIs'],
+            ['name' => 'developer.restaurants.view', 'module' => 'restaurants', 'guard_scope' => 'platform', 'description' => 'View all platform restaurants'],
+            ['name' => 'developer.restaurants.manage', 'module' => 'restaurants', 'guard_scope' => 'platform', 'description' => 'Approve, reject, suspend, and reactivate restaurants'],
+            ['name' => 'developer.subscriptions.manage', 'module' => 'subscriptions', 'guard_scope' => 'platform', 'description' => 'Manage tenant subscriptions'],
+            ['name' => 'developer.payments.verify', 'module' => 'payments', 'guard_scope' => 'platform', 'description' => 'Verify or reject manual subscription payments'],
+            ['name' => 'developer.plans.manage', 'module' => 'plans', 'guard_scope' => 'platform', 'description' => 'Create and edit subscription plans'],
+            ['name' => 'developer.users.manage', 'module' => 'users', 'guard_scope' => 'platform', 'description' => 'Manage platform and tenant users'],
+            ['name' => 'developer.support.manage', 'module' => 'support', 'guard_scope' => 'platform', 'description' => 'Respond to and resolve support tickets'],
+            ['name' => 'developer.audit.view', 'module' => 'security', 'guard_scope' => 'platform', 'description' => 'View audit logs and activity history'],
+            ['name' => 'developer.security.view', 'module' => 'security', 'guard_scope' => 'platform', 'description' => 'View security events and login attempts'],
+            ['name' => 'developer.health.view', 'module' => 'operations', 'guard_scope' => 'platform', 'description' => 'Monitor system health, backups, API usage, and storage'],
+            ['name' => 'developer.settings.manage', 'module' => 'settings', 'guard_scope' => 'platform', 'description' => 'Update global platform settings'],
+
+            // Restaurant tenant permissions
+            ['name' => 'restaurant.dashboard.view', 'module' => 'dashboard', 'guard_scope' => 'restaurant', 'description' => 'View restaurant operational dashboard'],
+            ['name' => 'restaurant.profile.manage', 'module' => 'profile', 'guard_scope' => 'restaurant', 'description' => 'Manage restaurant identity, logo, hours, and contacts'],
+            ['name' => 'restaurant.settings.manage', 'module' => 'settings', 'guard_scope' => 'restaurant', 'description' => 'Configure taxes, KDS settings, locales, and ordering rules'],
+            ['name' => 'restaurant.staff.manage', 'module' => 'staff', 'guard_scope' => 'restaurant', 'description' => 'Invite, assign roles, and suspend restaurant staff'],
+            ['name' => 'menu.manage', 'module' => 'menus', 'guard_scope' => 'restaurant', 'description' => 'Create and organize menus'],
+            ['name' => 'menu.studio.edit', 'module' => 'menus', 'guard_scope' => 'restaurant', 'description' => 'Edit Menu Studio drafts and layouts'],
+            ['name' => 'menu.publish', 'module' => 'menus', 'guard_scope' => 'restaurant', 'description' => 'Publish and restore Menu Studio versions'],
+            ['name' => 'catalog.manage', 'module' => 'catalog', 'guard_scope' => 'restaurant', 'description' => 'Manage categories, products, variations, extras, and availability'],
+            ['name' => 'tables.view', 'module' => 'tables', 'guard_scope' => 'restaurant', 'description' => 'View tables and floor zones'],
+            ['name' => 'tables.manage', 'module' => 'tables', 'guard_scope' => 'restaurant', 'description' => 'Create, edit, and update table status'],
+            ['name' => 'qr.view', 'module' => 'qr', 'guard_scope' => 'restaurant', 'description' => 'View and download restaurant and table QR codes'],
+            ['name' => 'qr.manage', 'module' => 'qr', 'guard_scope' => 'restaurant', 'description' => 'Generate, regenerate, and revoke QR tokens'],
+            ['name' => 'orders.view', 'module' => 'orders', 'guard_scope' => 'restaurant', 'description' => 'View restaurant orders and history'],
+            ['name' => 'orders.manage', 'module' => 'orders', 'guard_scope' => 'restaurant', 'description' => 'Accept, reject, cancel, and complete orders'],
+            ['name' => 'kitchen.view', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Access Kitchen Display System board'],
+            ['name' => 'kitchen.update', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'Advance kitchen order preparation statuses and priority'],
+            ['name' => 'customers.view', 'module' => 'customers', 'guard_scope' => 'restaurant', 'description' => 'View restaurant customer directory'],
+            ['name' => 'customers.manage', 'module' => 'customers', 'guard_scope' => 'restaurant', 'description' => 'Edit customer records and notes'],
+            ['name' => 'invoices.view', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'View invoices and history'],
+            ['name' => 'invoices.print', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'Download PDF and print A4/thermal invoices'],
+            ['name' => 'payments.view', 'module' => 'payments', 'guard_scope' => 'restaurant', 'description' => 'View order payment records'],
+            ['name' => 'payments.manage', 'module' => 'payments', 'guard_scope' => 'restaurant', 'description' => 'Record cash payments and manage refunds'],
+            ['name' => 'discounts.manage', 'module' => 'discounts', 'guard_scope' => 'restaurant', 'description' => 'Manage coupons and promotional discounts'],
+            ['name' => 'reports.view', 'module' => 'reports', 'guard_scope' => 'restaurant', 'description' => 'View sales, product, and operational analytics'],
+            ['name' => 'subscription.view', 'module' => 'subscription', 'guard_scope' => 'restaurant', 'description' => 'View active plan and billing history'],
+            ['name' => 'subscription.manage', 'module' => 'subscription', 'guard_scope' => 'restaurant', 'description' => 'Upgrade plans and submit subscription payments'],
+            ['name' => 'support.manage', 'module' => 'support', 'guard_scope' => 'restaurant', 'description' => 'Open and reply to platform support tickets'],
+        ];
+
+        $permissionIds = [];
+        foreach ($permissions as $perm) {
+            DB::table('permissions')->updateOrInsert(
+                ['name' => $perm['name']],
+                [
+                    'module' => $perm['module'],
+                    'guard_scope' => $perm['guard_scope'],
+                    'description' => $perm['description'],
+                    'updated_at' => $now,
+                    'created_at' => $now,
+                ]
+            );
+            $permissionIds[$perm['name']] = DB::table('permissions')->where('name', $perm['name'])->value('id');
+        }
+
+        $roles = [
+            'platform_owner' => [
+                'guard_scope' => 'platform',
+                'display_name' => ['en' => 'Platform Owner', 'fr' => 'Proprietaire Plateforme', 'ar' => 'مالك المنصة'],
+                'description' => 'Full platform engineering and commercial administration authority',
+                'permissions' => array_keys(array_filter($permissionIds, fn ($_, $k) => str_starts_with($k, 'developer.'), ARRAY_FILTER_USE_BOTH)),
+            ],
+            'platform_support' => [
+                'guard_scope' => 'platform',
+                'display_name' => ['en' => 'Platform Support', 'fr' => 'Support Plateforme', 'ar' => 'دعم المنصة'],
+                'description' => 'Read-only platform visibility and customer support handling',
+                'permissions' => ['developer.dashboard.view', 'developer.restaurants.view', 'developer.support.manage', 'developer.audit.view'],
+            ],
+            'restaurant_owner' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Restaurant Owner', 'fr' => 'Proprietaire du Restaurant', 'ar' => 'مالك المطعم'],
+                'description' => 'Complete ownership and billing authority within the assigned restaurant',
+                'permissions' => array_keys(array_filter($permissionIds, fn ($_, $k) => ! str_starts_with($k, 'developer.'), ARRAY_FILTER_USE_BOTH)),
+            ],
+            'restaurant_manager' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Restaurant Manager', 'fr' => 'Directeur du Restaurant', 'ar' => 'مدير المطعم'],
+                'description' => 'Full daily operations, staff, catalog, and reporting management',
+                'permissions' => [
+                    'restaurant.dashboard.view', 'restaurant.profile.manage', 'restaurant.settings.manage',
+                    'restaurant.staff.manage', 'menu.manage', 'menu.studio.edit', 'menu.publish',
+                    'catalog.manage', 'tables.view', 'tables.manage', 'qr.view', 'qr.manage',
+                    'orders.view', 'orders.manage', 'kitchen.view', 'kitchen.update',
+                    'customers.view', 'customers.manage', 'invoices.view', 'invoices.print',
+                    'payments.view', 'payments.manage', 'discounts.manage', 'reports.view',
+                    'subscription.view', 'support.manage',
+                ],
+            ],
+            'menu_editor' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Menu Studio Editor', 'fr' => 'Editeur de Menu', 'ar' => 'محرر القائمة'],
+                'description' => 'Designs visual menus, categories, products, and QR codes',
+                'permissions' => [
+                    'restaurant.dashboard.view', 'menu.manage', 'menu.studio.edit', 'menu.publish',
+                    'catalog.manage', 'qr.view', 'qr.manage',
+                ],
+            ],
+            'cashier' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Cashier', 'fr' => 'Caissier', 'ar' => 'أمين الصندوق'],
+                'description' => 'Handles order settlement, cash payments, and invoice printing',
+                'permissions' => [
+                    'restaurant.dashboard.view', 'orders.view', 'orders.manage',
+                    'invoices.view', 'invoices.print', 'payments.view', 'payments.manage', 'tables.view',
+                ],
+            ],
+            'waiter' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Waiter / Floor Staff', 'fr' => 'Serveur', 'ar' => 'نادل'],
+                'description' => 'Manages floor tables and assists dine-in orders',
+                'permissions' => [
+                    'orders.view', 'orders.manage', 'tables.view', 'tables.manage', 'qr.view',
+                ],
+            ],
+            'kitchen_staff' => [
+                'guard_scope' => 'restaurant',
+                'display_name' => ['en' => 'Kitchen Staff', 'fr' => 'Personnel de Cuisine', 'ar' => 'طاقم المطبخ'],
+                'description' => 'Dedicated Kitchen Display System preparation and status transitions',
+                'permissions' => [
+                    'kitchen.view', 'kitchen.update', 'orders.view',
+                ],
+            ],
+        ];
+
+        foreach ($roles as $roleName => $config) {
+            DB::table('roles')->updateOrInsert(
+                ['name' => $roleName],
+                [
+                    'guard_scope' => $config['guard_scope'],
+                    'display_name' => json_encode($config['display_name'], JSON_UNESCAPED_UNICODE),
+                    'description' => $config['description'],
+                    'is_system' => true,
+                    'updated_at' => $now,
+                    'created_at' => $now,
+                ]
+            );
+
+            $roleId = DB::table('roles')->where('name', $roleName)->value('id');
+            DB::table('role_permissions')->where('role_id', $roleId)->delete();
+
+            $pivotRows = [];
+            foreach ($config['permissions'] as $permName) {
+                if (isset($permissionIds[$permName])) {
+                    $pivotRows[] = [
+                        'role_id' => $roleId,
+                        'permission_id' => $permissionIds[$permName],
+                    ];
+                }
+            }
+
+            if ($pivotRows !== []) {
+                DB::table('role_permissions')->insert($pivotRows);
+            }
+        }
+    }
+}

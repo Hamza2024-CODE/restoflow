@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\OrderStatus;
+use App\Enums\OrderType;
+use App\Enums\PaymentStatus;
+use App\Models\Concerns\BelongsToRestaurant;
+use App\Models\Concerns\HasUuid;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Order extends Model
+{
+    use BelongsToRestaurant, HasUuid, SoftDeletes;
+
+    protected $fillable = [
+        'uuid',
+        'restaurant_id',
+        'customer_id',
+        'table_id',
+        'qr_code_id',
+        'discount_id',
+        'order_number',
+        'tracking_token',
+        'order_type',
+        'status',
+        'priority',
+        'customer_name',
+        'customer_phone',
+        'table_label_snapshot',
+        'currency_code',
+        'subtotal_minor',
+        'discount_minor',
+        'tax_minor',
+        'service_charge_minor',
+        'total_minor',
+        'payment_method',
+        'payment_status',
+        'customer_notes',
+        'kitchen_notes',
+        'rejection_reason',
+        'estimated_prep_minutes',
+        'accepted_at',
+        'preparing_at',
+        'ready_at',
+        'completed_at',
+        'cancelled_at',
+        'handled_by',
+        'locale',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'order_type' => OrderType::class,
+            'status' => OrderStatus::class,
+            'payment_status' => PaymentStatus::class,
+            'accepted_at' => 'datetime',
+            'preparing_at' => 'datetime',
+            'ready_at' => 'datetime',
+            'completed_at' => 'datetime',
+            'cancelled_at' => 'datetime',
+        ];
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    public function table(): BelongsTo
+    {
+        return $this->belongsTo(RestaurantTable::class, 'table_id');
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    public function statusHistory(): HasMany
+    {
+        return $this->hasMany(OrderStatusHistory::class)->orderBy('changed_at');
+    }
+
+    public function invoice(): HasOne
+    {
+        return $this->hasOne(Invoice::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+}
