@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\MembershipStatus;
+use App\Models\Category;
+use App\Models\Menu;
+use App\Models\Plan;
+use App\Models\Product;
+use App\Models\Restaurant;
+use App\Models\RestaurantMembership;
+use App\Models\RestaurantTable;
+use Illuminate\Validation\ValidationException;
+
+class PlanQuotaService
+{
+    /**
+     * Resolves active plan limits from the restaurant's active subscription or falls back to free_trial limits.
+     *
+     * @return array<string, int>
+     */
+    public function resolveLimits(Restaurant $restaurant): array
+    {
+        $sub = $restaurant->activeSubscription()->with('plan')->first();
+        if ($sub) {
+            $snapshot = $sub->plan_snapshot ?? [];
+            $plan = $sub->plan;
+
+            return [
+                'max_menus' => (int) ($snapshot['max_menus'] ?? $plan?->max_menus ?? 1),
+                'max_products' => (int) ($snapshot['max_products'] ?? $plan?->max_products ?? 25),
+                'max_staff' => (int) ($snapshot['max_staff'] ?? $plan?->max_staff ?? 3),
+                'max_tables' => (int) ($snapshot['max_tables'] ?? $plan?->max_tables ?? 8),
+            ];
+        }
+
+        $trial = Plan::query()->where('code', 'free_trial')->first();
+
+        return [
+            'max_menus' => (int) ($trial?->max_menus ?? 1),
+            'max_products' => (int) ($trial?->max_products ?? 25),
+            'max_staff' => (int) ($trial?->max_staff ?? 3),
+            'max_tables' => (int) ($trial?->max_tables ?? 8),
+        ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function currentUsage(Restaurant $restaurant): array
+    {
+        return [
+            'menus' => Menu::withoutGlobalScopes()->where('restaurant_id', $restaurant->id)->whereNull('deleted_at')->count(),
+            'categories' => Category::withoutGlobalScopes()->where('restaurant_id', $restaurant->id)->whereNull('deleted_at')->count(),
+            'products' => Product::withoutGlobalScopes()->where('restaurant_id', $restaurant->id)->whereNull('deleted_at')->count(),
+            'staff' => RestaurantMembership::query()
+                ->where('restaurant_id', $restaurant->id)
+                ->where('status', '!=', MembershipStatus::SUSPENDED->value)
+                ->count(),
+            'tables' => RestaurantTable::withoutGlobalScopes()->where('restaurant_id', $restaurant->id)->whereNull('deleted_at')->count(),
+        ];
+    }
+
+    public function assertCanAddProduct(Restaurant $restaurant): void
+    {
+        $limits = $this->resolveLimits($restaurant);
+        $usage = $this->currentUsage($restaurant);
+
+        if ($usage['products'] >= $limits['max_products']) {
+            throw ValidationException::withMessages([
+                'quota' => ["Product limit reached ({$limits['max_products']}) for your current subscription plan."],
+            ]);
+        }
+    }
+
+    public function assertCanAddStaff(Restaurant $restaurant): void
+    {
+        $limits = $this->resolveLimits($restaurant);
+        $usage = $this->currentUsage($restaurant);
+
+        if ($usage['staff'] >= $limits['max_staff']) {
+            throw ValidationException::withMessages([
+                'quota' => ["Staff limit reached ({$limits['max_staff']}) for your current subscription plan."],
+            ]);
+        }
+    }
+
+    public function assertCanAddMenu(Restaurant $restaurant): void
+    {
+        $limits = $this->resolveLimits($restaurant);
+        $usage = $this->currentUsage($restaurant);
+
+        if ($usage['menus'] >= $limits['max_menus']) {
+            throw ValidationException::withMessages([
+                'quota' => ["Menu limit reached ({$limits['max_menus']}) for your current subscription plan."],
+            ]);
+        }
+    }
+}

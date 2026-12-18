@@ -130,5 +130,19 @@
       "refresh": "Actualiser",
       "reply": "Repondre"
     }
+  },
+  "rest": {
+    "nav": {
+      "dashboard": "Tableau de Bord",
+      "catalog": "Catalogue & Produits",
+      "staff": "Equipe & Roles",
+      "discounts": "Promotions & Coupons",
+      "profile": "Profil & Identite",
+      "settings": "Parametres",
+      "billing": "Abonnement & Support"
+    },
+    "status_pending": "Votre restaurant est en attente de validation. La consultation reste ouverte et les operations seront activees des validation.",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre"
   }
 }

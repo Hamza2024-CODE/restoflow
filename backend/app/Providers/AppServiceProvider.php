@@ -2,10 +2,20 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
+use App\Models\Discount;
 use App\Models\Menu;
+use App\Models\Product;
 use App\Models\Restaurant;
+use App\Models\RestaurantMembership;
+use App\Models\SupportTicket;
+use App\Policies\CategoryPolicy;
+use App\Policies\DiscountPolicy;
 use App\Policies\MenuPolicy;
+use App\Policies\ProductPolicy;
+use App\Policies\RestaurantMembershipPolicy;
 use App\Policies\RestaurantPolicy;
+use App\Policies\SupportTicketPolicy;
 use App\Support\TenantContext;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -24,6 +34,11 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Restaurant::class, RestaurantPolicy::class);
         Gate::policy(Menu::class, MenuPolicy::class);
+        Gate::policy(Category::class, CategoryPolicy::class);
+        Gate::policy(Product::class, ProductPolicy::class);
+        Gate::policy(Discount::class, DiscountPolicy::class);
+        Gate::policy(RestaurantMembership::class, RestaurantMembershipPolicy::class);
+        Gate::policy(SupportTicket::class, SupportTicketPolicy::class);
 
         RateLimiter::for('auth-login', function (Request $request) {
             $email = mb_strtolower((string) $request->input('email', ''));

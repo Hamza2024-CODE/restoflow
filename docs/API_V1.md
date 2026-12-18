@@ -41,4 +41,14 @@ Requires `auth:sanctum` + `developer` (`EnsurePlatformDeveloper`) + granular `pe
 ## Tenant-Isolated Restaurant Endpoints (`/api/v1/restaurant/*`)
 Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `GET /api/v1/restaurant/context` — Resolved restaurant details, active role, permissions, and active subscription summary.
+- `GET /api/v1/restaurant/dashboard` — KPIs, active subscription, and plan usage quotas.
+- `GET|PATCH /api/v1/restaurant/profile`, `POST /api/v1/restaurant/profile/media` — Profile, opening hours, legal/tax IDs, and secure logo/cover uploads.
+- `GET|PATCH /api/v1/restaurant/settings` — Tax/service bps, order modes, KDS sound/polling, thermal paper width (`58`/`80` mm), locales.
+- `GET /api/v1/restaurant/staff`, `GET /api/v1/restaurant/staff/roles`, `POST /api/v1/restaurant/staff`, `PATCH|DELETE /api/v1/restaurant/staff/{membership}`
+- `GET|POST /api/v1/restaurant/categories`, `PATCH|DELETE /api/v1/restaurant/categories/{category}`
+- `GET|POST /api/v1/restaurant/products`, `GET|PATCH|DELETE /api/v1/restaurant/products/{product}`, `PATCH /api/v1/restaurant/products/{product}/availability`
+- `POST|DELETE /api/v1/restaurant/products/{product}/images`, `/variations`, `/extras`
+- `GET|POST /api/v1/restaurant/discounts`, `PATCH|DELETE /api/v1/restaurant/discounts/{discount}`
+- `GET /api/v1/restaurant/subscription`, `POST /api/v1/restaurant/subscription/payments`
+- `GET|POST /api/v1/restaurant/support/tickets`, `POST /api/v1/restaurant/support/tickets/{supportTicket}/reply`
 - `GET /api/v1/restaurant/menus`, `POST /api/v1/restaurant/menus` (`tenant.operational`), `GET /api/v1/restaurant/menus/{menu}`.

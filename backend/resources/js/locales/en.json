@@ -130,5 +130,19 @@
       "refresh": "Refresh",
       "reply": "Send Reply"
     }
+  },
+  "rest": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "catalog": "Menu & Catalog",
+      "staff": "Staff & Roles",
+      "discounts": "Discounts & Coupons",
+      "profile": "Profile & Branding",
+      "settings": "Operational Settings",
+      "billing": "Subscription & Support"
+    },
+    "status_pending": "Your restaurant is awaiting platform approval. Read-only configuration is available while operational writes are paused until activation.",
+    "theme_light": "Light",
+    "theme_dark": "Dark"
   }
 }

@@ -10,7 +10,13 @@ import LegalView from '@/views/LegalView.vue';
 import TenantLoginView from '@/views/TenantLoginView.vue';
 import RegisterRestaurantView from '@/views/RegisterRestaurantView.vue';
 import DeveloperLoginView from '@/views/DeveloperLoginView.vue';
-import AppDashboardStubView from '@/views/AppDashboardStubView.vue';
+import RestaurantDashboardView from '@/views/restaurant/RestaurantDashboardView.vue';
+import RestaurantProfileView from '@/views/restaurant/RestaurantProfileView.vue';
+import RestaurantStaffView from '@/views/restaurant/RestaurantStaffView.vue';
+import RestaurantCatalogView from '@/views/restaurant/RestaurantCatalogView.vue';
+import RestaurantDiscountsView from '@/views/restaurant/RestaurantDiscountsView.vue';
+import RestaurantSettingsView from '@/views/restaurant/RestaurantSettingsView.vue';
+import RestaurantBillingSupportView from '@/views/restaurant/RestaurantBillingSupportView.vue';
 import DeveloperOverviewView from '@/views/developer/DeveloperOverviewView.vue';
 import DeveloperRestaurantsView from '@/views/developer/DeveloperRestaurantsView.vue';
 import DeveloperSubscriptionsView from '@/views/developer/DeveloperSubscriptionsView.vue';
@@ -36,60 +42,24 @@ export const router = createRouter({
         { path: '/register', name: 'register', component: RegisterRestaurantView },
         { path: '/developer/login', name: 'developer.login', component: DeveloperLoginView },
 
-        {
-            path: '/app',
-            name: 'app.dashboard',
-            component: AppDashboardStubView,
-            meta: { requiresTenantAuth: true },
-        },
-        {
-            path: '/developer',
-            name: 'developer.dashboard',
-            component: DeveloperOverviewView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/restaurants',
-            name: 'developer.restaurants',
-            component: DeveloperRestaurantsView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/subscriptions',
-            name: 'developer.subscriptions',
-            component: DeveloperSubscriptionsView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/payments',
-            name: 'developer.payments',
-            component: DeveloperPaymentsView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/users',
-            name: 'developer.users',
-            component: DeveloperUsersView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/audit',
-            name: 'developer.audit',
-            component: DeveloperAuditView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/support',
-            name: 'developer.support',
-            component: DeveloperSupportView,
-            meta: { requiresDeveloperAuth: true },
-        },
-        {
-            path: '/developer/settings',
-            name: 'developer.settings',
-            component: DeveloperSettingsView,
-            meta: { requiresDeveloperAuth: true },
-        },
+        // Restaurant Management Portal (Phase 3)
+        { path: '/app', name: 'app.dashboard', component: RestaurantDashboardView, meta: { requiresTenantAuth: true } },
+        { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },
+        { path: '/app/staff', name: 'app.staff', component: RestaurantStaffView, meta: { requiresTenantAuth: true } },
+        { path: '/app/discounts', name: 'app.discounts', component: RestaurantDiscountsView, meta: { requiresTenantAuth: true } },
+        { path: '/app/profile', name: 'app.profile', component: RestaurantProfileView, meta: { requiresTenantAuth: true } },
+        { path: '/app/settings', name: 'app.settings', component: RestaurantSettingsView, meta: { requiresTenantAuth: true } },
+        { path: '/app/billing', name: 'app.billing', component: RestaurantBillingSupportView, meta: { requiresTenantAuth: true } },
+
+        // Developer Portal (Phase 2)
+        { path: '/developer', name: 'developer.dashboard', component: DeveloperOverviewView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/restaurants', name: 'developer.restaurants', component: DeveloperRestaurantsView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/subscriptions', name: 'developer.subscriptions', component: DeveloperSubscriptionsView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/payments', name: 'developer.payments', component: DeveloperPaymentsView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/users', name: 'developer.users', component: DeveloperUsersView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/audit', name: 'developer.audit', component: DeveloperAuditView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/support', name: 'developer.support', component: DeveloperSupportView, meta: { requiresDeveloperAuth: true } },
+        { path: '/developer/settings', name: 'developer.settings', component: DeveloperSettingsView, meta: { requiresDeveloperAuth: true } },
     ],
 });
 

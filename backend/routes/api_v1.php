@@ -6,6 +6,11 @@ use App\Http\Controllers\Api\V1\DeveloperContextController;
 use App\Http\Controllers\Api\V1\DeveloperPortalController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantDashboardController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantDiscountController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantStaffController;
 use App\Http\Controllers\Api\V1\TenantContextController;
 use Illuminate\Support\Facades\Route;
 
@@ -174,4 +179,127 @@ Route::prefix('restaurant')
         Route::get('/menus/{menu}', [TenantContextController::class, 'showMenu'])
             ->middleware('permission:menu.manage')
             ->name('menus.show');
+
+        // Phase 3: Restaurant Dashboard, Profile, Branding & Settings
+        Route::get('/dashboard', [RestaurantDashboardController::class, 'dashboard'])
+            ->middleware('permission:restaurant.dashboard.view')
+            ->name('dashboard');
+        Route::get('/profile', [RestaurantDashboardController::class, 'profile'])
+            ->middleware('permission:restaurant.dashboard.view')
+            ->name('profile.show');
+        Route::patch('/profile', [RestaurantDashboardController::class, 'updateProfile'])
+            ->middleware('permission:restaurant.profile.manage')
+            ->name('profile.update');
+        Route::post('/profile/media', [RestaurantDashboardController::class, 'uploadBrandingMedia'])
+            ->middleware('permission:restaurant.profile.manage')
+            ->name('profile.media');
+        Route::get('/settings', [RestaurantDashboardController::class, 'settings'])
+            ->middleware('permission:restaurant.dashboard.view')
+            ->name('settings.show');
+        Route::patch('/settings', [RestaurantDashboardController::class, 'updateSettings'])
+            ->middleware('permission:restaurant.settings.manage')
+            ->name('settings.update');
+
+        // Phase 3: Staff & Role-Based Permissions
+        Route::get('/staff', [RestaurantStaffController::class, 'index'])
+            ->middleware('permission:restaurant.staff.manage')
+            ->name('staff.index');
+        Route::get('/staff/roles', [RestaurantStaffController::class, 'roles'])
+            ->middleware('permission:restaurant.staff.manage')
+            ->name('staff.roles');
+        Route::post('/staff', [RestaurantStaffController::class, 'store'])
+            ->middleware(['tenant.operational', 'permission:restaurant.staff.manage'])
+            ->name('staff.store');
+        Route::patch('/staff/{membership}', [RestaurantStaffController::class, 'update'])
+            ->middleware('permission:restaurant.staff.manage')
+            ->name('staff.update');
+        Route::delete('/staff/{membership}', [RestaurantStaffController::class, 'destroy'])
+            ->middleware('permission:restaurant.staff.manage')
+            ->name('staff.destroy');
+
+        // Phase 3: Catalog (Categories, Products, Images, Variations, Extras)
+        Route::get('/categories', [RestaurantCatalogController::class, 'categories'])
+            ->middleware('permission:catalog.manage')
+            ->name('categories.index');
+        Route::post('/categories', [RestaurantCatalogController::class, 'storeCategory'])
+            ->middleware(['tenant.operational', 'permission:catalog.manage'])
+            ->name('categories.store');
+        Route::patch('/categories/{category}', [RestaurantCatalogController::class, 'updateCategory'])
+            ->middleware('permission:catalog.manage')
+            ->name('categories.update');
+        Route::delete('/categories/{category}', [RestaurantCatalogController::class, 'deleteCategory'])
+            ->middleware('permission:catalog.manage')
+            ->name('categories.destroy');
+
+        Route::get('/products', [RestaurantCatalogController::class, 'products'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.index');
+        Route::post('/products', [RestaurantCatalogController::class, 'storeProduct'])
+            ->middleware(['tenant.operational', 'permission:catalog.manage'])
+            ->name('products.store');
+        Route::get('/products/{product}', [RestaurantCatalogController::class, 'showProduct'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.show');
+        Route::patch('/products/{product}', [RestaurantCatalogController::class, 'updateProduct'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.update');
+        Route::patch('/products/{product}/availability', [RestaurantCatalogController::class, 'toggleAvailability'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.availability');
+        Route::delete('/products/{product}', [RestaurantCatalogController::class, 'deleteProduct'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.destroy');
+
+        Route::post('/products/{product}/images', [RestaurantCatalogController::class, 'uploadImage'])
+            ->middleware(['tenant.operational', 'permission:catalog.manage'])
+            ->name('products.images.store');
+        Route::delete('/products/{product}/images/{image}', [RestaurantCatalogController::class, 'deleteImage'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.images.destroy');
+
+        Route::post('/products/{product}/variations', [RestaurantCatalogController::class, 'storeVariation'])
+            ->middleware(['tenant.operational', 'permission:catalog.manage'])
+            ->name('products.variations.store');
+        Route::delete('/products/{product}/variations/{variation}', [RestaurantCatalogController::class, 'deleteVariation'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.variations.destroy');
+
+        Route::post('/products/{product}/extras', [RestaurantCatalogController::class, 'storeExtra'])
+            ->middleware(['tenant.operational', 'permission:catalog.manage'])
+            ->name('products.extras.store');
+        Route::delete('/products/{product}/extras/{extra}', [RestaurantCatalogController::class, 'deleteExtra'])
+            ->middleware('permission:catalog.manage')
+            ->name('products.extras.destroy');
+
+        // Phase 3: Discounts & Coupons
+        Route::get('/discounts', [RestaurantDiscountController::class, 'index'])
+            ->middleware('permission:discounts.manage')
+            ->name('discounts.index');
+        Route::post('/discounts', [RestaurantDiscountController::class, 'store'])
+            ->middleware(['tenant.operational', 'permission:discounts.manage'])
+            ->name('discounts.store');
+        Route::patch('/discounts/{discount}', [RestaurantDiscountController::class, 'update'])
+            ->middleware('permission:discounts.manage')
+            ->name('discounts.update');
+        Route::delete('/discounts/{discount}', [RestaurantDiscountController::class, 'destroy'])
+            ->middleware('permission:discounts.manage')
+            ->name('discounts.destroy');
+
+        // Phase 3: Subscription Details, Manual Payment Submission & Support Tickets
+        Route::get('/subscription', [RestaurantBillingSupportController::class, 'subscription'])
+            ->middleware('permission:subscription.view')
+            ->name('subscription.show');
+        Route::post('/subscription/payments', [RestaurantBillingSupportController::class, 'submitPayment'])
+            ->middleware('permission:subscription.manage')
+            ->name('subscription.payments.store');
+
+        Route::get('/support/tickets', [RestaurantBillingSupportController::class, 'tickets'])
+            ->middleware('permission:support.manage')
+            ->name('support.tickets.index');
+        Route::post('/support/tickets', [RestaurantBillingSupportController::class, 'storeTicket'])
+            ->middleware('permission:support.manage')
+            ->name('support.tickets.store');
+        Route::post('/support/tickets/{supportTicket}/reply', [RestaurantBillingSupportController::class, 'replyTicket'])
+            ->middleware('permission:support.manage')
+            ->name('support.tickets.reply');
     });
