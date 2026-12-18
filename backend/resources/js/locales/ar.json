@@ -17,7 +17,12 @@
     "developer_portal": "بوابة المطور",
     "logout": "تسجيل الخروج",
     "terms": "شروط الاستخدام",
-    "privacy": "سياسة الخصوصية"
+    "privacy": "سياسة الخصوصية",
+    "dock_home": "الرئيسية",
+    "dock_menus": "القوائم",
+    "dock_features": "المميزات",
+    "dock_plans": "الباقات",
+    "dock_portal": "البوابة"
   },
   "home": {
     "badge": "منصة سحابية متعددة المطاعم",

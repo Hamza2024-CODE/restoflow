@@ -44,7 +44,12 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
         await flushPromises();
 
         expect(wrapper.find('nav[aria-label="Main Navigation"]').exists()).toBe(true);
-        expect(wrapper.find('nav[aria-label="Mobile Bottom Navigation"]').exists()).toBe(true);
+        const mobileNav = wrapper.find('nav[aria-label="Mobile Bottom Navigation"]');
+        expect(mobileNav.exists()).toBe(true);
+        expect(mobileNav.text()).toContain('Menus');
+        expect(mobileNav.text()).toContain('Suite');
+        expect(mobileNav.text()).toContain('Plans');
+        expect(mobileNav.text()).toContain('Portal');
 
         const text = wrapper.text();
         expect(text).toContain('Visual Menu Designer');

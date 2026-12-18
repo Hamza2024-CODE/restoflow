@@ -17,7 +17,12 @@
     "developer_portal": "Portail Developpeur",
     "logout": "Deconnexion",
     "terms": "Conditions d Utilisation",
-    "privacy": "Politique de Confidentialite"
+    "privacy": "Politique de Confidentialite",
+    "dock_home": "Accueil",
+    "dock_menus": "Menus",
+    "dock_features": "Atouts",
+    "dock_plans": "Tarifs",
+    "dock_portal": "Portail"
   },
   "home": {
     "badge": "SaaS Multi-Restaurants Entreprise",

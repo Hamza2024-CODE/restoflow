@@ -3,18 +3,19 @@ import { computed, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
+    ChefHat,
     ChevronDown,
     CreditCard,
     Home,
     LogIn,
     PlayCircle,
     Search,
-    Send,
     ShieldCheck,
     Smartphone,
     Sparkles,
-    User,
+    Store,
     Utensils,
+    UtensilsCrossed,
 } from 'lucide-vue-next';
 import BrandLogo from '@/components/BrandLogo.vue';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
@@ -45,11 +46,11 @@ const isExploreActive = computed(() =>
 );
 
 const mobileDockItems = [
-    { to: '/', labelKey: 'nav.home', icon: Home, activeMatch: (p: string) => p === '/' },
-    { to: '/demos', labelKey: 'nav.demos', icon: PlayCircle, activeMatch: (p: string) => p === '/demos' },
-    { to: '/contact', labelKey: 'nav.contact', icon: Send, activeMatch: (p: string) => p === '/contact' },
-    { to: '/features', labelKey: 'nav.features', icon: Search, activeMatch: (p: string) => p === '/features' || p === '/pricing' },
-    { to: '/login', labelKey: 'nav.restaurant_login', icon: User, activeMatch: (p: string) => p === '/login' || p === '/register' || p === '/downloads', liveDot: true },
+    { to: '/', labelKey: 'nav.dock_home', icon: Home, activeMatch: (p: string) => p === '/' },
+    { to: '/demos', labelKey: 'nav.dock_menus', icon: UtensilsCrossed, activeMatch: (p: string) => p === '/demos' },
+    { to: '/features', labelKey: 'nav.dock_features', icon: ChefHat, activeMatch: (p: string) => p === '/features' || p === '/downloads' },
+    { to: '/pricing', labelKey: 'nav.dock_plans', icon: CreditCard, activeMatch: (p: string) => p === '/pricing' || p === '/contact' },
+    { to: '/login', labelKey: 'nav.dock_portal', icon: Store, activeMatch: (p: string) => p === '/login' || p === '/register', liveDot: true },
 ];
 </script>
 
@@ -170,32 +171,37 @@ const mobileDockItems = [
             <slot />
         </main>
 
-        <!-- Mobile Bottom Floating Pill Dock (Screenshot Style) -->
+        <!-- Mobile Bottom Floating Pill Dock (Restaurant Hospitality Icons + Labels) -->
         <nav
-            class="fixed inset-x-0 bottom-4 z-50 mx-auto flex w-[92%] max-w-md items-center justify-between rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-2 shadow-2xl shadow-slate-950/15 backdrop-blur-md lg:hidden"
+            class="fixed inset-x-0 bottom-3 z-50 mx-auto flex w-[94%] max-w-md items-center justify-between gap-1 rounded-full border border-slate-200/90 bg-white/95 px-2 py-1.5 shadow-2xl shadow-slate-950/15 backdrop-blur-md lg:hidden"
             aria-label="Mobile Bottom Navigation"
         >
             <RouterLink
                 v-for="item in mobileDockItems"
                 :key="item.to"
                 :to="item.to"
-                class="relative flex items-center justify-center rounded-full px-4 py-2.5 transition-all"
+                class="relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 transition-all"
                 :class="
                     item.activeMatch(route.path)
-                        ? 'bg-slate-100 text-[#0F172A]'
-                        : 'text-slate-600 hover:text-[#0F172A]'
+                        ? 'bg-[#0F172A] text-white shadow-xs'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]'
                 "
                 :aria-label="t(item.labelKey)"
             >
-                <component
-                    :is="item.icon"
-                    class="h-5 w-5"
-                    :stroke-width="item.activeMatch(route.path) ? 2.4 : 1.9"
-                />
-                <span
-                    v-if="item.liveDot"
-                    class="absolute end-3 bottom-2 h-2 w-2 rounded-full border border-white bg-red-500"
-                />
+                <span class="relative">
+                    <component
+                        :is="item.icon"
+                        class="h-4 w-4 sm:h-5 sm:w-5"
+                        :stroke-width="item.activeMatch(route.path) ? 2.2 : 1.85"
+                    />
+                    <span
+                        v-if="item.liveDot"
+                        class="absolute -end-1 -top-0.5 h-2 w-2 rounded-full border border-white bg-emerald-500"
+                    />
+                </span>
+                <span class="truncate text-[10px] font-semibold leading-tight">
+                    {{ t(item.labelKey) }}
+                </span>
             </RouterLink>
         </nav>
 

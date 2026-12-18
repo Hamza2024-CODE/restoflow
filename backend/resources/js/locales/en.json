@@ -17,7 +17,12 @@
     "developer_portal": "Developer Portal",
     "logout": "Sign Out",
     "terms": "Terms of Service",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "dock_home": "Home",
+    "dock_menus": "Menus",
+    "dock_features": "Suite",
+    "dock_plans": "Plans",
+    "dock_portal": "Portal"
   },
   "home": {
     "badge": "Multi-Tenant Restaurant SaaS",
