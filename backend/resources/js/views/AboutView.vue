@@ -3,7 +3,6 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Database, Globe, ShieldCheck } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
-import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 import AppDownloadSection from '@/components/AppDownloadSection.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 
@@ -55,10 +54,7 @@ useScrollEffects(aboutRoot);
                 </div>
             </section>
 
-            <div class="scroll-reveal">
-                <DeveloperProfileCard />
-            </div>
-            <div class="scroll-reveal w-full px-6 py-12 sm:px-10 lg:px-16">
+            <div class="scroll-reveal w-full px-6 pb-16 sm:px-10 lg:px-16">
                 <AppDownloadSection />
             </div>
         </div>

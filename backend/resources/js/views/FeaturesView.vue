@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { BarChart3, ChefHat, Layers, Monitor, QrCode, Receipt, ShieldCheck, Smartphone } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
-import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 
 const { t, tm } = useI18n();
 const featRoot = ref<HTMLElement | null>(null);
@@ -34,7 +33,5 @@ useScrollEffects(featRoot);
                 </article>
             </div>
         </section>
-
-        <DeveloperProfileCard />
     </PublicLayout>
 </template>

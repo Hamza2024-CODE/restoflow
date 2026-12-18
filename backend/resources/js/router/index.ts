@@ -7,6 +7,7 @@ import DemosView from '@/views/DemosView.vue';
 import AboutView from '@/views/AboutView.vue';
 import ContactView from '@/views/ContactView.vue';
 import LegalView from '@/views/LegalView.vue';
+import DeveloperProfileView from '@/views/DeveloperProfileView.vue';
 import TenantLoginView from '@/views/TenantLoginView.vue';
 import RegisterRestaurantView from '@/views/RegisterRestaurantView.vue';
 import DeveloperLoginView from '@/views/DeveloperLoginView.vue';
@@ -61,6 +62,7 @@ export const router = createRouter({
         { path: '/demos', name: 'demos', component: DemosView },
         { path: '/downloads', name: 'downloads', component: DownloadsView },
         { path: '/about', name: 'about', component: AboutView },
+        { path: '/creator', name: 'creator', component: DeveloperProfileView },
         { path: '/contact', name: 'contact', component: ContactView },
         { path: '/terms', name: 'terms', component: LegalView },
         { path: '/privacy', name: 'privacy', component: LegalView },

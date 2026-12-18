@@ -4,7 +4,6 @@ import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Check, Sparkles } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
-import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, PlanSummary } from '@/types';
@@ -104,10 +103,6 @@ onMounted(async () => {
                 </article>
                 </div>
             </section>
-
-            <div class="scroll-reveal">
-                <DeveloperProfileCard />
-            </div>
         </div>
     </PublicLayout>
 </template>

@@ -105,13 +105,31 @@ async function handleAppAction(appItem: AppArtifact): Promise<void> {
                             </div>
                         </div>
 
-                        <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-700">
-                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                            <span>{{ isStandalone ? t('downloads.installed') : t('downloads.ready_badge') }}</span>
+                        <span
+                            class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold"
+                            :class="
+                                appItem.apk_available
+                                    ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700'
+                                    : 'border-sky-500/25 bg-sky-500/10 text-(--ros-primary)'
+                            "
+                        >
+                            <span
+                                class="h-1.5 w-1.5 rounded-full"
+                                :class="appItem.apk_available ? 'bg-emerald-500' : 'bg-(--ros-primary)'"
+                            />
+                            <span>
+                                {{
+                                    isStandalone
+                                        ? t('downloads.installed')
+                                        : appItem.apk_available
+                                          ? t('downloads.ready_badge')
+                                          : t('downloads.webapp_badge')
+                                }}
+                            </span>
                         </span>
                     </div>
 
-                    <!-- Direct Android & iOS Download Actions -->
+                    <!-- Honest Direct Android & iOS Actions -->
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <a
                             v-if="appItem.apk_available && appItem.download_url"
@@ -135,8 +153,7 @@ async function handleAppAction(appItem: AppArtifact): Promise<void> {
                             <svg class="h-4 w-4 shrink-0 fill-current text-emerald-400" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
                             </svg>
-                            <span>{{ t('downloads.android_btn') }}</span>
-                            <Download class="h-3.5 w-3.5 opacity-80" />
+                            <span>{{ t('downloads.android_webapp_btn') }}</span>
                         </button>
 
                         <button

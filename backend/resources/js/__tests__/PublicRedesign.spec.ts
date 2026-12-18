@@ -6,6 +6,7 @@ import { i18n, applyDocumentLocale } from '@/i18n';
 import FeaturesView from '@/views/FeaturesView.vue';
 import PricingView from '@/views/PricingView.vue';
 import AboutView from '@/views/AboutView.vue';
+import DeveloperProfileView from '@/views/DeveloperProfileView.vue';
 import DemosView from '@/views/DemosView.vue';
 import ContactView from '@/views/ContactView.vue';
 import LegalView from '@/views/LegalView.vue';
@@ -34,6 +35,7 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
                 { path: '/pricing', component: { template: '<div />' } },
                 { path: '/downloads', component: { template: '<div />' } },
                 { path: '/about', component: { template: '<div />' } },
+                { path: '/creator', component: DeveloperProfileView },
                 { path: '/contact', component: { template: '<div />' } },
                 { path: '/login', component: TenantLoginView },
                 { path: '/register', component: RegisterRestaurantView },
@@ -80,6 +82,7 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
                 { path: '/pricing', component: { template: '<div />' } },
                 { path: '/downloads', component: { template: '<div />' } },
                 { path: '/about', component: { template: '<div />' } },
+                { path: '/creator', component: DeveloperProfileView },
                 { path: '/contact', component: { template: '<div />' } },
                 { path: '/terms', component: { template: '<div />' } },
                 { path: '/privacy', component: { template: '<div />' } },
@@ -168,6 +171,7 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
                 { path: '/features', component: FeaturesView },
                 { path: '/pricing', component: PricingView },
                 { path: '/about', component: AboutView },
+                { path: '/creator', component: DeveloperProfileView },
                 { path: '/demos', component: DemosView },
                 { path: '/contact', component: ContactView },
                 { path: '/terms', component: LegalView },
@@ -175,6 +179,7 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
                 { path: '/downloads', component: { template: '<div />' } },
                 { path: '/login', component: TenantLoginView },
                 { path: '/register', component: RegisterRestaurantView },
+                { path: '/developer/login', component: DeveloperLoginView },
             ],
         });
 
@@ -184,11 +189,13 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
         const home = mount(PublicShellView, { global: { plugins: [router, i18n] } });
         await flushPromises();
         expect(home.find('[data-scroll-progress]').exists()).toBe(true);
-        expect(home.find('[data-developer-showcase]').exists()).toBe(true);
+        expect(home.find('[data-developer-showcase]').exists()).toBe(false);
         const siteFooter = home.find('[data-site-footer]');
         expect(siteFooter.exists()).toBe(true);
         expect(siteFooter.text()).toContain('Hamza Boubakar Seddik');
+        expect(siteFooter.text()).toContain('Platform Creator');
         expect(siteFooter.text()).toContain('Developer Portal');
+        expect(siteFooter.find('a[href="/creator"]').exists()).toBe(true);
         expect(siteFooter.find('a[href*="linkedin.com"]').exists()).toBe(true);
         expect(home.find('.ros-glass-pill').exists()).toBe(true);
         expect(home.find('.ros-glass').exists()).toBe(true);
@@ -197,6 +204,13 @@ describe('Pill Navigation, Full-Screen Hero & Redesigned Auth/Portal Views', () 
         expect(home.find('.scroll-stagger-group').exists()).toBe(true);
         expect(home.find('.scroll-parallax').exists()).toBe(true);
         home.unmount();
+
+        await router.push('/creator');
+        const creator = mount(DeveloperProfileView, { global: { plugins: [router, i18n] } });
+        await flushPromises();
+        expect(creator.find('[data-developer-showcase]').exists()).toBe(true);
+        expect(creator.text()).toContain('Hamza Boubakar Seddik');
+        creator.unmount();
 
         for (const [path, Comp] of [
             ['/pricing', PricingView],

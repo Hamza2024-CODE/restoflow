@@ -21,7 +21,7 @@ describe('DeveloperProfileCard & AppDownloadSection', () => {
         expect(wrapper.find('[data-developer-showcase]').exists()).toBe(true);
         expect(wrapper.text()).toContain('Hamza Boubakar Seddik');
         expect(wrapper.text()).toContain('Algeria · 2026');
-        expect(wrapper.text()).toContain('100%');
+        expect(wrapper.text()).toContain('AR · FR · EN');
         expect(wrapper.html()).toContain('mailto:boubakarseddikh@gmail.com');
         expect(wrapper.html()).toContain('https://www.linkedin.com/in/hamza-boubakare-seddike');
         expect(wrapper.html()).toContain('https://github.com/Hamza2024-CODE/hamza-Portfolio');
@@ -84,6 +84,8 @@ describe('DeveloperProfileCard & AppDownloadSection', () => {
         expect(wrapper.find('[data-app-downloads]').exists()).toBe(true);
         expect(wrapper.text()).toContain('RestoFlow Manager');
         expect(wrapper.text()).toContain('RestoFlow Kitchen');
+        expect(wrapper.text()).toContain('Web App Ready');
+        expect(wrapper.text()).toContain('APK Available');
         expect(wrapper.text()).toContain('Android');
         expect(wrapper.text()).toContain('iOS');
         expect(wrapper.text()).not.toContain('Flutter');

@@ -8,8 +8,9 @@
     "features": "Fonctionnalites",
     "demos": "Demonstrations",
     "pricing": "Tarifs",
-    "downloads": "Apps & APK",
+    "downloads": "Applications",
     "about": "A Propos",
+    "creator_page": "Createur",
     "explore_menu": "Plateforme & Demos",
     "contact": "Contact",
     "restaurant_login": "Connexion",
@@ -724,25 +725,27 @@
   },
   "developer_card": {
     "badge": "Createur de la Plateforme",
-    "role": "Fondateur & Concepteur Produit",
-    "bio": "RestoFlow a ete concu pour offrir aux restaurants, cafes et groupes d hotellerie en Algerie et ailleurs des menus digitaux rapides et un service fluide.",
-    "connect_title": "Me Contacter",
-    "connect_subtitle": "Disponible pour partenariats, integration d etablissements et accompagnement.",
+    "role": "Concepteur & Developpeur de RestoFlow",
+    "bio": "RestoFlow a ete concu pour aider les restaurants a gerer menus digitaux QR, commandes clients, ecran cuisine, facturation et abonnements en Arabe RTL, Francais et Anglais.",
+    "connect_title": "Liens Officiels",
+    "connect_subtitle": "Email direct, LinkedIn, portfolio GitHub et site personnel.",
     "highlights": [
-      { "value": "100%", "label": "Espaces Restaurants Isoles" },
-      { "value": "3 Langues", "label": "Arabe RTL · Francais · Anglais" },
-      { "value": "4 Ecrans", "label": "QR · Caisse · Cuisine · TV 4K" }
+      { "value": "AR · FR · EN", "label": "Support Complet RTL & LTR" },
+      { "value": "QR · POS · KDS", "label": "Suite Restaurant Unifiee" },
+      { "value": "Algeria · 2026", "label": "Concu & Maintenu" }
     ]
   },
   "downloads": {
-    "badge": "Applications RestoFlow",
-    "title": "Telecharger sur Android & iOS",
+    "badge": "RestoFlow Mobile & Web",
+    "title": "Applications Android & iOS",
     "installed": "Installe",
-    "ready_badge": "Disponible",
-    "android_btn": "Android",
-    "ios_btn": "iOS",
-    "manager_label": "Application Gerant & Caisse",
-    "kitchen_label": "Ecran Cuisine Direct"
+    "ready_badge": "APK Disponible",
+    "webapp_badge": "App Web Prete",
+    "android_btn": "Telecharger APK",
+    "android_webapp_btn": "App Web Android",
+    "ios_btn": "App Web iOS",
+    "manager_label": "Gestion & Caisse",
+    "kitchen_label": "Ecran Cuisine"
   },
   "signage": {
     "title": "Affichage Grand Ecran & TV 4K",
@@ -773,11 +776,11 @@
     "payment_methods": "Repartition Paiements"
   },
   "footer": {
-    "status_label": "Plateforme Cloud Active · AR / FR / EN",
-    "cta_title": "Pret a moderniser le service de votre restaurant ?",
+    "status_label": "Plateforme Multi-Restaurants · AR / FR / EN",
+    "cta_title": "Pret a organiser le service de votre restaurant ?",
     "col_platform": "Plateforme",
-    "col_company": "Offres & Compte",
-    "col_legal": "Portail & Mentions",
+    "col_portal": "Compte & Apps",
+    "col_legal": "Createur & Mentions",
     "rights": "© 2026 Restaurant OS — RestoFlow. Tous droits reserves."
   }
 }

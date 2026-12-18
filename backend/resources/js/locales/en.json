@@ -8,8 +8,9 @@
     "features": "Features",
     "demos": "Demos",
     "pricing": "Pricing",
-    "downloads": "Apps & APK",
+    "downloads": "Apps",
     "about": "About",
+    "creator_page": "Platform Creator",
     "explore_menu": "Platform & Demos",
     "contact": "Contact",
     "restaurant_login": "Sign In",
@@ -723,26 +724,28 @@
     "separate_domain_note": "Platform SaaS billing uses independent sequences and records strictly separated from restaurant customer POS invoices."
   },
   "developer_card": {
-    "badge": "Creator & Platform Owner",
-    "role": "Founder & Hospitality Product Architect",
-    "bio": "Created RestoFlow to empower restaurants, cafes, and hospitality groups across Algeria and beyond with fast digital menus, seamless table service, and modern point-of-sale tools.",
-    "connect_title": "Connect Directly",
-    "connect_subtitle": "Available for enterprise partnerships, restaurant onboarding, and platform inquiries.",
+    "badge": "Platform Creator",
+    "role": "Creator & Software Developer of RestoFlow",
+    "bio": "RestoFlow was designed and built to help restaurants and hospitality teams manage digital QR menus, customer orders, kitchen workflows, invoicing, and subscriptions in Arabic RTL, French, and English.",
+    "connect_title": "Official Contact Channels",
+    "connect_subtitle": "Direct email, LinkedIn, GitHub portfolio, and personal website.",
     "highlights": [
-      { "value": "100%", "label": "Isolated Tenant Spaces" },
-      { "value": "3 Langs", "label": "Arabic RTL · French · English" },
-      { "value": "4 Screens", "label": "QR · POS · Kitchen · 4K TV" }
+      { "value": "AR · FR · EN", "label": "Full RTL & LTR Support" },
+      { "value": "QR · POS · KDS", "label": "Unified Restaurant Suite" },
+      { "value": "Algeria · 2026", "label": "Built & Maintained" }
     ]
   },
   "downloads": {
-    "badge": "RestoFlow Apps",
-    "title": "Download for Android & iOS",
+    "badge": "RestoFlow Mobile & Web",
+    "title": "Applications for Android & iOS",
     "installed": "Installed",
-    "ready_badge": "Available",
-    "android_btn": "Android",
-    "ios_btn": "iOS",
-    "manager_label": "Restaurant & POS App",
-    "kitchen_label": "Kitchen Orders Screen"
+    "ready_badge": "APK Available",
+    "webapp_badge": "Web App Ready",
+    "android_btn": "Download APK",
+    "android_webapp_btn": "Android Web App",
+    "ios_btn": "iOS Web App",
+    "manager_label": "Restaurant & POS",
+    "kitchen_label": "Kitchen Display"
   },
   "signage": {
     "title": "Large Display & 4K TV Signage",
@@ -773,11 +776,11 @@
     "payment_methods": "Payment Methods Breakdown"
   },
   "footer": {
-    "status_label": "Cloud Platform Active · AR / FR / EN",
-    "cta_title": "Ready to elevate your restaurant service?",
+    "status_label": "Multi-Restaurant Platform · AR / FR / EN",
+    "cta_title": "Ready to organize your restaurant service?",
     "col_platform": "Platform",
-    "col_company": "Plans & Accounts",
-    "col_legal": "Access & Legal",
+    "col_portal": "Account & Apps",
+    "col_legal": "Creator & Legal",
     "rights": "© 2026 Restaurant OS — RestoFlow. All rights reserved."
   }
 }

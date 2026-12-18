@@ -22,7 +22,6 @@ import {
 } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
 import AppDownloadSection from '@/components/AppDownloadSection.vue';
-import DeveloperProfileCard from '@/components/DeveloperProfileCard.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
 import { api } from '@/services/api';
 import type { LocaleCode, PlanSummary } from '@/types';
@@ -182,8 +181,8 @@ onUnmounted(() => {
                                 <p class="mt-0.5 text-[11px] text-slate-200">Touch & 4K</p>
                             </div>
                             <div class="rounded-2xl border border-white/10 bg-white/10 px-3 py-2.5 backdrop-blur-md">
-                                <p class="font-bold text-emerald-300">iOS & APK</p>
-                                <p class="mt-0.5 text-[11px] text-slate-200">Ready to Install</p>
+                                <p class="font-bold text-emerald-300">Web & Mobile</p>
+                                <p class="mt-0.5 text-[11px] text-slate-200">Installable PWA</p>
                             </div>
                         </div>
                     </div>
@@ -330,14 +329,9 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <!-- Full-Width Mobile APK / iOS Download Hub -->
+        <!-- Full-Width Mobile Web & App Download Hub -->
         <div class="scroll-reveal w-full px-6 py-20 sm:px-10 lg:px-16">
             <AppDownloadSection />
-        </div>
-
-        <!-- Full-Width Developer Showcase & Connect With Me -->
-        <div class="scroll-reveal w-full">
-            <DeveloperProfileCard />
         </div>
         </div>
     </PublicLayout>

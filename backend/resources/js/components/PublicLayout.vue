@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
+    ArrowUpRight,
     ChefHat,
     ChevronDown,
     CreditCard,
@@ -17,6 +18,7 @@ import {
     Smartphone,
     Sparkles,
     Store,
+    UserCheck,
     Utensils,
     UtensilsCrossed,
 } from 'lucide-vue-next';
@@ -55,6 +57,7 @@ const dropdownLinks = [
     { to: '/demos', key: 'nav.demos', icon: PlayCircle },
     { to: '/pricing', key: 'nav.pricing', icon: CreditCard },
     { to: '/downloads', key: 'nav.downloads', icon: Smartphone },
+    { to: '/creator', key: 'nav.creator_page', icon: UserCheck },
 ];
 
 const secondaryLinks = [
@@ -63,7 +66,7 @@ const secondaryLinks = [
 ];
 
 const isExploreActive = computed(() =>
-    ['/features', '/demos', '/downloads'].includes(route.path)
+    ['/features', '/demos', '/downloads', '/creator'].includes(route.path)
 );
 
 const mobileDockItems = [
@@ -241,50 +244,63 @@ const mobileDockItems = [
         <!-- Enterprise Glassmorphic Full-Width Footer -->
         <footer
             data-site-footer
-            class="relative w-full overflow-hidden border-t border-white/10 bg-[#060A13] px-6 pt-14 pb-28 text-slate-300 sm:px-10 lg:px-16 lg:pb-12"
+            class="relative w-full overflow-hidden border-t border-white/10 bg-[#050811] px-6 pt-16 pb-28 text-slate-300 sm:px-10 lg:px-16 lg:pb-12"
         >
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/50 to-transparent" />
-            <div class="pointer-events-none absolute -top-24 end-1/4 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" />
+            <div
+                class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px]"
+            />
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/60 to-transparent" />
+            <div class="pointer-events-none absolute -top-28 start-1/4 h-80 w-80 rounded-full bg-teal-500/15 blur-3xl" />
+            <div class="pointer-events-none absolute -bottom-24 end-1/4 h-80 w-80 rounded-full bg-blue-600/15 blur-3xl" />
 
-            <div class="relative z-10 w-full space-y-12">
-                <!-- Top CTA Glass Banner -->
-                <div class="ros-glass-dark flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-white/[0.03] p-6 sm:p-8">
-                    <div class="max-w-xl">
-                        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            <span>{{ t('footer.status_label') }}</span>
-                        </span>
-                        <h3 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                            {{ t('footer.cta_title') }}
-                        </h3>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <RouterLink
-                            to="/register"
-                            class="inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-xs font-bold text-white shadow-lg shadow-teal-600/25 transition hover:bg-teal-500"
-                        >
-                            <Utensils class="h-4 w-4" />
-                            <span>{{ t('nav.register') }}</span>
-                        </RouterLink>
-                        <RouterLink
-                            to="/demos"
-                            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-xs font-semibold text-white transition hover:bg-white/[0.14]"
-                        >
-                            <PlayCircle class="h-4 w-4 text-teal-300" />
-                            <span>{{ t('nav.demos') }}</span>
-                        </RouterLink>
+            <div class="relative z-10 w-full space-y-14">
+                <!-- Elevated Frosted Glass Top Call-To-Action Strip -->
+                <div class="rounded-[2rem] bg-gradient-to-r from-teal-500/25 via-white/10 to-blue-500/25 p-[1px] shadow-2xl shadow-slate-950/60">
+                    <div class="ros-glass-dark flex flex-wrap items-center justify-between gap-6 rounded-[calc(2rem-1px)] bg-[#090F1E]/90 p-6 sm:p-8 lg:px-10">
+                        <div class="max-w-xl">
+                            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-semibold text-emerald-300">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                                <span>{{ t('footer.status_label') }}</span>
+                            </span>
+                            <h3 class="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                                {{ t('footer.cta_title') }}
+                            </h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <RouterLink
+                                to="/register"
+                                class="inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-xs font-bold text-white shadow-lg shadow-teal-600/25 transition hover:bg-teal-500"
+                            >
+                                <Utensils class="h-4 w-4" />
+                                <span>{{ t('nav.register') }}</span>
+                            </RouterLink>
+                            <RouterLink
+                                to="/demos"
+                                class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-xs font-semibold text-white transition hover:bg-white/[0.14]"
+                            >
+                                <PlayCircle class="h-4 w-4 text-teal-300" />
+                                <span>{{ t('nav.demos') }}</span>
+                            </RouterLink>
+                            <RouterLink
+                                to="/login"
+                                class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-semibold text-slate-200 transition hover:bg-white/[0.12] hover:text-white"
+                            >
+                                <LogIn class="h-3.5 w-3.5 text-sky-300" />
+                                <span>{{ t('nav.restaurant_login') }}</span>
+                            </RouterLink>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 4-Column Enterprise Sitemap -->
+                <!-- Structured 4-Column Enterprise Sitemap -->
                 <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-                    <div class="space-y-4 lg:col-span-4">
-                        <RouterLink to="/" class="inline-flex items-center gap-3">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-md shadow-teal-600/30">
+                    <div class="space-y-5 lg:col-span-4">
+                        <RouterLink to="/" class="inline-flex items-center gap-3.5">
+                            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-blue-600 text-white shadow-lg shadow-teal-600/25">
                                 <UtensilsCrossed class="h-5 w-5" :stroke-width="1.8" />
                             </span>
                             <div>
-                                <span class="block text-base font-bold tracking-tight text-white">Restaurant OS — RestoFlow</span>
+                                <span class="block text-base font-extrabold tracking-tight text-white">Restaurant OS — RestoFlow</span>
                                 <span class="block text-xs text-slate-400">{{ t('brand.tagline') }}</span>
                             </div>
                         </RouterLink>
@@ -296,29 +312,44 @@ const mobileDockItems = [
                         </div>
                     </div>
 
-                    <div class="lg:col-span-3">
-                        <h4 class="text-xs font-bold tracking-wider text-white uppercase">{{ t('footer.col_platform') }}</h4>
-                        <ul class="mt-4 space-y-2.5 text-xs">
-                            <li><RouterLink to="/" class="transition hover:text-white">{{ t('nav.home') }}</RouterLink></li>
-                            <li><RouterLink to="/features" class="transition hover:text-white">{{ t('nav.features') }}</RouterLink></li>
-                            <li><RouterLink to="/demos" class="transition hover:text-white">{{ t('nav.demos') }}</RouterLink></li>
-                            <li><RouterLink to="/downloads" class="transition hover:text-white">{{ t('nav.downloads') }}</RouterLink></li>
-                        </ul>
-                    </div>
-
-                    <div class="lg:col-span-3">
-                        <h4 class="text-xs font-bold tracking-wider text-white uppercase">{{ t('footer.col_company') }}</h4>
-                        <ul class="mt-4 space-y-2.5 text-xs">
-                            <li><RouterLink to="/pricing" class="transition hover:text-white">{{ t('nav.pricing') }}</RouterLink></li>
-                            <li><RouterLink to="/about" class="transition hover:text-white">{{ t('nav.about') }}</RouterLink></li>
-                            <li><RouterLink to="/contact" class="transition hover:text-white">{{ t('nav.contact') }}</RouterLink></li>
-                            <li><RouterLink to="/login" class="transition hover:text-white">{{ t('nav.restaurant_login') }}</RouterLink></li>
-                        </ul>
-                    </div>
-
                     <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-wider text-white uppercase">{{ t('footer.col_platform') }}</h4>
+                        <ul class="mt-4 space-y-3 text-xs">
+                            <li><RouterLink to="/" class="transition hover:text-teal-300">{{ t('nav.home') }}</RouterLink></li>
+                            <li><RouterLink to="/features" class="transition hover:text-teal-300">{{ t('nav.features') }}</RouterLink></li>
+                            <li><RouterLink to="/demos" class="transition hover:text-teal-300">{{ t('nav.demos') }}</RouterLink></li>
+                            <li><RouterLink to="/pricing" class="transition hover:text-teal-300">{{ t('nav.pricing') }}</RouterLink></li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <h4 class="text-xs font-bold tracking-wider text-white uppercase">{{ t('footer.col_portal') }}</h4>
+                        <ul class="mt-4 space-y-3 text-xs">
+                            <li><RouterLink to="/downloads" class="transition hover:text-teal-300">{{ t('nav.downloads') }}</RouterLink></li>
+                            <li><RouterLink to="/about" class="transition hover:text-teal-300">{{ t('nav.about') }}</RouterLink></li>
+                            <li><RouterLink to="/contact" class="transition hover:text-teal-300">{{ t('nav.contact') }}</RouterLink></li>
+                            <li><RouterLink to="/login" class="transition hover:text-teal-300">{{ t('nav.restaurant_login') }}</RouterLink></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4 lg:col-span-3">
                         <h4 class="text-xs font-bold tracking-wider text-white uppercase">{{ t('footer.col_legal') }}</h4>
-                        <ul class="mt-4 space-y-2.5 text-xs">
+                        <RouterLink
+                            to="/creator"
+                            class="group flex items-center justify-between gap-3 rounded-2xl border border-teal-400/25 bg-white/[0.04] px-4 py-3 text-xs transition hover:border-teal-400/50 hover:bg-white/[0.08]"
+                        >
+                            <span class="flex items-center gap-2.5">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300">
+                                    <UserCheck class="h-4 w-4" />
+                                </span>
+                                <span>
+                                    <span class="block font-bold text-white">{{ t('nav.creator_page') }}</span>
+                                    <span class="block font-mono text-[10px] text-slate-400">Hamza Boubakar Seddik</span>
+                                </span>
+                            </span>
+                            <ArrowUpRight class="h-4 w-4 text-slate-400 transition group-hover:text-teal-300 rtl:-scale-x-100" />
+                        </RouterLink>
+                        <ul class="space-y-2.5 text-xs">
                             <li>
                                 <RouterLink
                                     to="/developer/login"
@@ -328,19 +359,20 @@ const mobileDockItems = [
                                     <span>{{ t('nav.developer_portal') }}</span>
                                 </RouterLink>
                             </li>
-                            <li><RouterLink to="/terms" class="transition hover:text-white">{{ t('nav.terms') }}</RouterLink></li>
-                            <li><RouterLink to="/privacy" class="transition hover:text-white">{{ t('nav.privacy') }}</RouterLink></li>
+                            <li><RouterLink to="/terms" class="transition hover:text-teal-300">{{ t('nav.terms') }}</RouterLink></li>
+                            <li><RouterLink to="/privacy" class="transition hover:text-teal-300">{{ t('nav.privacy') }}</RouterLink></li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Bottom Signature & Direct Links -->
+                <!-- Bottom Signature & Verified Channels Strip -->
                 <div class="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-                    <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                         <p>{{ t('footer.rights') }}</p>
-                        <p class="font-mono text-[11px] text-slate-300">
-                            Built by <strong class="text-white">Hamza Boubakar Seddik</strong> · Algeria · 2026
-                        </p>
+                        <span class="hidden text-slate-700 sm:inline">•</span>
+                        <RouterLink to="/creator" class="font-mono text-[11px] text-slate-300 transition hover:text-teal-300">
+                            Hamza Boubakar Seddik · Algeria · 2026
+                        </RouterLink>
                     </div>
 
                     <div class="flex items-center gap-2">
