@@ -6,6 +6,7 @@ use App\Enums\MembershipStatus;
 use App\Enums\SubscriptionStatus;
 use App\Models\Category;
 use App\Models\Menu;
+use App\Models\MenuTheme;
 use App\Models\Plan;
 use App\Models\Product;
 use App\Models\Restaurant;
@@ -128,6 +129,22 @@ class PlanQuotaService
         if ($usage['menus'] >= $limits['max_menus']) {
             throw ValidationException::withMessages([
                 'quota' => ["Menu limit reached ({$limits['max_menus']}) for your current subscription plan."],
+            ]);
+        }
+    }
+
+    public function assertCanUseTheme(Restaurant $restaurant, MenuTheme $theme): void
+    {
+        $tier = $theme->default_schema['tier'] ?? 'standard';
+        if ($tier !== 'pro') {
+            return;
+        }
+
+        $sub = $restaurant->activeSubscription()->with('plan')->first();
+        $features = $sub?->plan?->features ?? [];
+        if (! ($features['menu_studio_pro'] ?? false)) {
+            throw ValidationException::withMessages([
+                'theme_id' => ["Theme [{$theme->code}] requires a Professional or Enterprise subscription plan."],
             ]);
         }
     }

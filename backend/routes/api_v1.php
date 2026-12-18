@@ -5,7 +5,9 @@ use App\Http\Controllers\Api\V1\DeveloperAuthController;
 use App\Http\Controllers\Api\V1\DeveloperContextController;
 use App\Http\Controllers\Api\V1\DeveloperPortalController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\PublicMenuController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
+use App\Http\Controllers\Api\V1\Restaurant\MenuStudioController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantAuditController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
@@ -20,6 +22,8 @@ Route::get('/health', [HealthController::class, 'health'])->name('health');
 Route::prefix('public')->name('public.')->group(function (): void {
     Route::get('/plans', [PublicWebsiteController::class, 'plans'])->name('plans');
     Route::get('/demos', [PublicWebsiteController::class, 'demos'])->name('demos');
+    Route::get('/menus/{restaurantSlug}/{menuSlug?}', [PublicMenuController::class, 'show'])
+        ->name('menus.show');
     Route::post('/contact', [PublicWebsiteController::class, 'contact'])
         ->middleware('throttle:auth-login')
         ->name('contact');
@@ -171,15 +175,45 @@ Route::prefix('restaurant')
             ->middleware('permission:restaurant.dashboard.view')
             ->name('context');
 
-        Route::get('/menus', [TenantContextController::class, 'menus'])
+        Route::get('/menus', [MenuStudioController::class, 'index'])
             ->middleware('permission:menu.manage')
             ->name('menus.index');
-        Route::post('/menus', [TenantContextController::class, 'storeMenu'])
+        Route::get('/menu-themes', [MenuStudioController::class, 'themes'])
+            ->middleware('permission:menu.manage')
+            ->name('menu-themes.index');
+        Route::post('/menus', [MenuStudioController::class, 'store'])
             ->middleware(['tenant.operational', 'permission:menu.manage'])
             ->name('menus.store');
-        Route::get('/menus/{menu}', [TenantContextController::class, 'showMenu'])
+        Route::get('/menus/{menu}', [MenuStudioController::class, 'show'])
             ->middleware('permission:menu.manage')
             ->name('menus.show');
+        Route::patch('/menus/{menu}/draft', [MenuStudioController::class, 'saveDraft'])
+            ->middleware('permission:menu.studio.edit')
+            ->name('menus.draft');
+        Route::patch('/menus/{menu}/catalog-order', [MenuStudioController::class, 'syncOrder'])
+            ->middleware('permission:menu.studio.edit')
+            ->name('menus.catalog-order');
+        Route::post('/menus/{menu}/publish', [MenuStudioController::class, 'publish'])
+            ->middleware(['tenant.operational', 'permission:menu.publish'])
+            ->name('menus.publish');
+        Route::post('/menus/{menu}/unpublish', [MenuStudioController::class, 'unpublish'])
+            ->middleware('permission:menu.publish')
+            ->name('menus.unpublish');
+        Route::post('/menus/{menu}/archive', [MenuStudioController::class, 'archive'])
+            ->middleware('permission:menu.manage')
+            ->name('menus.archive');
+        Route::post('/menus/{menu}/duplicate', [MenuStudioController::class, 'duplicate'])
+            ->middleware(['tenant.operational', 'permission:menu.manage'])
+            ->name('menus.duplicate');
+        Route::post('/menus/{menu}/versions/{version}/restore', [MenuStudioController::class, 'restoreVersion'])
+            ->middleware('permission:menu.studio.edit')
+            ->name('menus.versions.restore');
+        Route::post('/menus/{menu}/banner', [MenuStudioController::class, 'uploadBanner'])
+            ->middleware(['tenant.operational', 'permission:menu.studio.edit'])
+            ->name('menus.banner');
+        Route::delete('/menus/{menu}', [MenuStudioController::class, 'destroy'])
+            ->middleware('permission:menu.manage')
+            ->name('menus.destroy');
 
         // Phase 3: Restaurant Dashboard, Profile, Branding & Settings
         Route::get('/dashboard', [RestaurantDashboardController::class, 'dashboard'])

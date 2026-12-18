@@ -26,6 +26,7 @@ class MenuThemeSeeder extends Seeder
                 ],
                 'default_schema' => [
                     'schema_version' => 1,
+                    'tier' => 'standard',
                     'palette' => [
                         'background' => '#FAF8F5',
                         'surface' => '#FFFFFF',
@@ -73,6 +74,7 @@ class MenuThemeSeeder extends Seeder
                 ],
                 'default_schema' => [
                     'schema_version' => 1,
+                    'tier' => 'pro',
                     'palette' => [
                         'background' => '#09090B',
                         'surface' => '#18181B',
@@ -120,6 +122,7 @@ class MenuThemeSeeder extends Seeder
                 ],
                 'default_schema' => [
                     'schema_version' => 1,
+                    'tier' => 'standard',
                     'palette' => [
                         'background' => '#F8FAFC',
                         'surface' => '#FFFFFF',

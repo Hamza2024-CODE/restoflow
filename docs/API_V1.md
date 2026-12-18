@@ -10,6 +10,7 @@
 - `GET /api/v1/health` — Service health, API version, resolved locale, RTL/LTR direction, and KDS transport driver.
 - `GET /api/v1/public/plans` — Active SaaS subscription plans with localized names, quotas, and minor-unit formatted pricing.
 - `GET /api/v1/public/demos` — Database-backed restaurant catalog demonstrations with categories, products, variations, and extras.
+- `GET /api/v1/public/menus/{restaurantSlug}/{menuSlug?}` — Public digital menu payload for operational restaurants and published/visible/scheduled menus (excludes unpublished drafts and private tenant fields).
 - `POST /api/v1/public/contact` — Validates and persists public contact inquiries (`contact_inquiries`).
 
 ## Tenant & Mobile Authentication (`/api/v1/auth/*`)
@@ -53,4 +54,16 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `GET /api/v1/restaurant/audit-logs` — Paginated, tenant-scoped, read-only restaurant audit history.
 - `GET /api/v1/restaurant/subscription`, `POST /api/v1/restaurant/subscription/payments`
 - `GET|POST /api/v1/restaurant/support/tickets`, `POST /api/v1/restaurant/support/tickets/{supportTicket}/reply`
-- `GET /api/v1/restaurant/menus`, `POST /api/v1/restaurant/menus` (`tenant.operational`), `GET /api/v1/restaurant/menus/{menu}`.
+- `GET /api/v1/restaurant/menus` — Lists tenant digital menus with theme summary, version count, and menu-specific item counts (`menu.manage`).
+- `GET /api/v1/restaurant/menu-themes` — Lists active Menu Studio themes with plan entitlement flag `allowed_for_plan` (`menu.manage`).
+- `POST /api/v1/restaurant/menus` — Creates a new draft menu bounded by `PlanQuotaService` `max_menus` and `menu_studio_pro` theme tier (`tenant.operational`, `menu.manage`).
+- `GET /api/v1/restaurant/menus/{menu}` — Returns Menu Studio workspace (`menu`, `versions`, `menu_categories`, `menu_products`, `themes`) (`menu.manage`).
+- `PATCH /api/v1/restaurant/menus/{menu}/draft` — Validates and sanitizes `draft_config` via `MenuStudioSchemaValidator`, saves menu metadata/SEO/schedule, and records a `MenuVersion` snapshot (`menu.studio.edit`).
+- `PATCH /api/v1/restaurant/menus/{menu}/catalog-order` — Updates `menu_categories` and `menu_products` sort order, visibility, and featured flags without mutating global catalog tables (`menu.studio.edit`).
+- `POST /api/v1/restaurant/menus/{menu}/publish` — Promotes validated draft config to `published_config`, sets status `published`, bumps `published_version`, creates a published `MenuVersion`, and audits (`tenant.operational`, `menu.publish`).
+- `POST /api/v1/restaurant/menus/{menu}/unpublish` — Reverts published menu back to `draft` (`menu.publish`).
+- `POST /api/v1/restaurant/menus/{menu}/archive` — Archives a menu and removes default/active public visibility (`menu.manage`).
+- `POST /api/v1/restaurant/menus/{menu}/duplicate` — Duplicates config and menu-specific category/product pivots into a new draft menu subject to `max_menus` (`tenant.operational`, `menu.manage`).
+- `POST /api/v1/restaurant/menus/{menu}/versions/{version}/restore` — Restores a historical `MenuVersion` belonging to the same menu back into `draft_config` (`menu.studio.edit`).
+- `POST /api/v1/restaurant/menus/{menu}/banner` — Securely uploads hero banner image into tenant storage and updates `draft_config.branding.banner_image_path` (`tenant.operational`, `menu.studio.edit`).
+- `DELETE /api/v1/restaurant/menus/{menu}` — Soft-deletes a restaurant menu and records an audit event (`menu.manage`).

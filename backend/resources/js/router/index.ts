@@ -18,6 +18,9 @@ import RestaurantDiscountsView from '@/views/restaurant/RestaurantDiscountsView.
 import RestaurantSettingsView from '@/views/restaurant/RestaurantSettingsView.vue';
 import RestaurantBillingSupportView from '@/views/restaurant/RestaurantBillingSupportView.vue';
 import RestaurantAuditLogsView from '@/views/restaurant/RestaurantAuditLogsView.vue';
+import RestaurantMenusView from '@/views/restaurant/RestaurantMenusView.vue';
+import MenuStudioView from '@/views/restaurant/MenuStudioView.vue';
+import PublicMenuView from '@/views/public/PublicMenuView.vue';
 import DeveloperOverviewView from '@/views/developer/DeveloperOverviewView.vue';
 import DeveloperRestaurantsView from '@/views/developer/DeveloperRestaurantsView.vue';
 import DeveloperSubscriptionsView from '@/views/developer/DeveloperSubscriptionsView.vue';
@@ -38,13 +41,16 @@ export const router = createRouter({
         { path: '/contact', name: 'contact', component: ContactView },
         { path: '/terms', name: 'terms', component: LegalView },
         { path: '/privacy', name: 'privacy', component: LegalView },
+        { path: '/m/:restaurantSlug/:menuSlug?', name: 'public.menu', component: PublicMenuView },
 
         { path: '/login', name: 'login', component: TenantLoginView },
         { path: '/register', name: 'register', component: RegisterRestaurantView },
         { path: '/developer/login', name: 'developer.login', component: DeveloperLoginView },
 
-        // Restaurant Management Portal (Phase 3)
+        // Restaurant Management Portal (Phase 3 & 4)
         { path: '/app', name: 'app.dashboard', component: RestaurantDashboardView, meta: { requiresTenantAuth: true } },
+        { path: '/app/menus', name: 'app.menus', component: RestaurantMenusView, meta: { requiresTenantAuth: true } },
+        { path: '/app/menus/:id/studio', name: 'app.menus.studio', component: MenuStudioView, meta: { requiresTenantAuth: true } },
         { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },
         { path: '/app/staff', name: 'app.staff', component: RestaurantStaffView, meta: { requiresTenantAuth: true } },
         { path: '/app/discounts', name: 'app.discounts', component: RestaurantDiscountsView, meta: { requiresTenantAuth: true } },

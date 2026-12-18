@@ -54,4 +54,15 @@ class MenuPolicy
 
         return $user->hasRestaurantPermission($menu->restaurant_id, 'menu.publish');
     }
+
+    public function delete(User $user, Menu $menu): bool
+    {
+        $restaurant = app(TenantContext::class)->restaurant();
+
+        if ($restaurant !== null && (int) $menu->restaurant_id !== (int) $restaurant->id) {
+            return false;
+        }
+
+        return $user->hasRestaurantPermission($menu->restaurant_id, 'menu.manage');
+    }
 }

@@ -23,7 +23,11 @@ class Menu extends Model
         'description',
         'is_default',
         'is_active',
+        'status',
         'display_mode',
+        'default_locale',
+        'availability_schedule',
+        'seo_meta',
         'draft_config',
         'published_config',
         'published_version',
@@ -38,6 +42,8 @@ class Menu extends Model
             'description' => 'array',
             'is_default' => 'boolean',
             'is_active' => 'boolean',
+            'availability_schedule' => 'array',
+            'seo_meta' => 'array',
             'draft_config' => 'array',
             'published_config' => 'array',
             'published_at' => 'datetime',
@@ -57,5 +63,20 @@ class Menu extends Model
     public function categories(): HasMany
     {
         return $this->hasMany(Category::class)->orderBy('sort_order');
+    }
+
+    public function menuCategories(): HasMany
+    {
+        return $this->hasMany(MenuCategory::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function menuProducts(): HasMany
+    {
+        return $this->hasMany(MenuProduct::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function publishedByUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'published_by');
     }
 }

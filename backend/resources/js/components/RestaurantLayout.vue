@@ -7,6 +7,7 @@ import {
     Building2,
     CreditCard,
     FileText,
+    Layers,
     LayoutDashboard,
     LogOut,
     Menu,
@@ -31,6 +32,7 @@ const darkTheme = ref(localStorage.getItem('ros_rest_theme') === 'dark');
 
 const navItems = [
     { to: '/app', icon: LayoutDashboard, labelKey: 'rest.nav.dashboard' },
+    { to: '/app/menus', icon: Layers, labelKey: 'rest.nav.menus' },
     { to: '/app/catalog', icon: Utensils, labelKey: 'rest.nav.catalog' },
     { to: '/app/staff', icon: Users, labelKey: 'rest.nav.staff' },
     { to: '/app/discounts', icon: Percent, labelKey: 'rest.nav.discounts' },
@@ -87,7 +89,7 @@ async function handleLogout(): Promise<void> {
                     :to="item.to"
                     class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition"
                     :class="
-                        route.path === item.to
+                        route.path === item.to || (item.to !== '/app' && route.path.startsWith(item.to + '/'))
                             ? 'bg-(--ros-primary) text-white'
                             : darkTheme
                               ? 'text-slate-300 hover:bg-slate-800'
@@ -127,7 +129,7 @@ async function handleLogout(): Promise<void> {
                         :key="item.to"
                         :to="item.to"
                         class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium"
-                        :class="route.path === item.to ? 'bg-(--ros-primary) text-white' : ''"
+                        :class="route.path === item.to || (item.to !== '/app' && route.path.startsWith(item.to + '/')) ? 'bg-(--ros-primary) text-white' : ''"
                         @click="sidebarOpen = false"
                     >
                         <component :is="item.icon" class="h-4 w-4" />

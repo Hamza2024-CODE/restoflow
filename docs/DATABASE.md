@@ -32,6 +32,10 @@ erDiagram
     MENU_THEMES ||--o{ MENUS : styles
     RESTAURANTS ||--o{ MENUS : owns
     MENUS ||--o{ MENU_VERSIONS : snapshots
+    MENUS ||--o{ MENU_CATEGORIES : orders
+    CATEGORIES ||--o{ MENU_CATEGORIES : referenced_in
+    MENUS ||--o{ MENU_PRODUCTS : selects
+    PRODUCTS ||--o{ MENU_PRODUCTS : featured_in
     RESTAURANTS ||--o{ CATEGORIES : organizes
     MENUS ||--o{ CATEGORIES : contains
     CATEGORIES ||--o{ PRODUCTS : groups
@@ -65,7 +69,7 @@ erDiagram
 
 ---
 
-## Entity Groups (49 Tables incl. Laravel Infrastructure)
+## Entity Groups (51 Tables incl. Laravel Infrastructure)
 
 ### 1. Identity, RBAC & Security
 - `users`: Platform developers and restaurant staff accounts (`uuid`, `account_scope`, TOTP MFA fields, `locale`, `status`, `failed_login_count`, `locked_until`).
@@ -87,11 +91,13 @@ erDiagram
 - `subscription_payments`: Manual transfer/cash receipts and online gateway records verified by developer admins.
 
 ### 3. Menu Studio & Catalog
-- `menu_themes`: Built-in curated theme schemas for Menu Studio.
-- `menus`: Restaurant menus with `draft_config` JSON, `published_config` JSON, `published_version`, and `display_mode` (`standard`, `tv_signage`, `kiosk`).
+- `menu_themes`: Built-in curated theme schemas for Menu Studio (standard & `pro` tier schemas).
+- `menus`: Restaurant menus with `status` (`draft`, `published`, `archived`), `default_locale`, `availability_schedule` JSON, `seo_meta` JSON, `draft_config` JSON, `published_config` JSON, `published_version`, and `display_mode` (`standard`, `tv_signage`, `kiosk`), indexed by `(restaurant_id, status, is_active)`.
 - `menu_versions`: Versioned snapshots of Menu Studio JSON configs (`UNIQUE(menu_id, version_number)`).
-- `categories`: Ordered menu categories with availability schedules.
-- `products`: Menu items with minor-unit pricing, prep time, calories, allergens, tags, and availability flags.
+- `menu_categories`: Tenant-scoped pivot (`restaurant_id`, `menu_id`, `category_id`, `sort_order`, `is_visible`) with `UNIQUE(menu_id, category_id)` enabling menu-specific category visibility and ordering without mutating `categories`.
+- `menu_products`: Tenant-scoped pivot (`restaurant_id`, `menu_id`, `category_id`, `product_id`, `sort_order`, `is_visible`, `is_featured`) with `UNIQUE(menu_id, product_id)` enabling menu-specific dish ordering, hiding, and featuring without mutating `products`.
+- `categories`: Ordered global menu categories with availability schedules.
+- `products`: Global menu items with minor-unit pricing, prep time, calories, allergens, tags, and availability flags.
 - `product_images`, `product_variations`, `product_extras`: Normalized media, size pricing (`override`/`delta`), and modifiers.
 
 ### 4. Tables, QR Codes & Campaigns

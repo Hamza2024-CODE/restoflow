@@ -213,6 +213,7 @@ class DemoEnvironmentSeeder extends Seeder
         // 3. Seed Demo Menu & Catalog for Dar El Yasmine (Powers Public Interactive Menu Demo)
         if (! DB::table('menus')->where('restaurant_id', $restaurantId)->exists()) {
             $theme = DB::table('menu_themes')->where('code', 'atelier_editorial')->first();
+            $schemaJson = $theme ? $theme->default_schema : json_encode(['schema_version' => 1]);
             $menuId = DB::table('menus')->insertGetId([
                 'uuid' => (string) Str::uuid(),
                 'restaurant_id' => $restaurantId,
@@ -221,10 +222,26 @@ class DemoEnvironmentSeeder extends Seeder
                 'slug' => 'signature-menu',
                 'is_default' => true,
                 'is_active' => true,
+                'status' => 'published',
                 'display_mode' => 'standard',
+                'default_locale' => 'en',
+                'draft_config' => $schemaJson,
+                'published_config' => $schemaJson,
                 'published_version' => 1,
                 'published_at' => $now,
                 'published_by' => $ownerId,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+
+            DB::table('menu_versions')->insert([
+                'restaurant_id' => $restaurantId,
+                'menu_id' => $menuId,
+                'version_number' => 1,
+                'config_json' => $schemaJson,
+                'change_summary' => 'Initial published menu design',
+                'created_by' => $ownerId,
+                'is_published' => true,
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
@@ -329,6 +346,16 @@ class DemoEnvironmentSeeder extends Seeder
                     'created_at' => $now,
                     'updated_at' => $now,
                 ],
+            ]);
+
+            DB::table('menu_categories')->insert([
+                ['restaurant_id' => $restaurantId, 'menu_id' => $menuId, 'category_id' => $catStarters, 'sort_order' => 1, 'is_visible' => true, 'created_at' => $now, 'updated_at' => $now],
+                ['restaurant_id' => $restaurantId, 'menu_id' => $menuId, 'category_id' => $catGrills, 'sort_order' => 2, 'is_visible' => true, 'created_at' => $now, 'updated_at' => $now],
+            ]);
+
+            DB::table('menu_products')->insert([
+                ['restaurant_id' => $restaurantId, 'menu_id' => $menuId, 'category_id' => $catStarters, 'product_id' => $prod1, 'sort_order' => 1, 'is_visible' => true, 'is_featured' => true, 'created_at' => $now, 'updated_at' => $now],
+                ['restaurant_id' => $restaurantId, 'menu_id' => $menuId, 'category_id' => $catGrills, 'product_id' => $prod2, 'sort_order' => 1, 'is_visible' => true, 'is_featured' => true, 'created_at' => $now, 'updated_at' => $now],
             ]);
         }
 
