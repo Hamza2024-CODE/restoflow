@@ -120,7 +120,13 @@ erDiagram
 - `cash_register_transactions`: Immutable append-only ledger (`opening`, `cash_in`, `cash_out`, `sale`, `refund`, `adjustment`) with `balance_after_minor` running drawer totals; updates/deletes are blocked in ORM (`LogicException`).
 - `pos_refunds`: Compensating refund requests/settlements (`full`, `partial`, `item`), `tax_reversed_minor`, `service_reversed_minor`, `is_manual_settlement`, requester/approver audit FKs, and `UNIQUE(restaurant_id, idempotency_key)`.
 - `pos_held_carts`: Cashier-scoped parked carts awaiting resume.
-- `invoices` & `invoice_items`: Immutable fiscal snapshots (`UNIQUE(restaurant_id, invoice_number)`).
+- `invoices` & `invoice_items`: Immutable fiscal snapshots (`UNIQUE(restaurant_id, invoice_number)`, `UNIQUE(restaurant_id, invoice_type, sequence_year, sequence_number)`, `paid_minor`, `remaining_minor`, `credited_minor`, `document_status`, `legal_snapshot`, `payment_snapshot`, `pdf_hash_sha256`, `is_immutable`).
+- `invoice_sequences`: Atomic tenant/type/year counters (`UNIQUE(restaurant_id, document_type, sequence_year)`).
+- `credit_notes` & `credit_note_items`: Immutable corrective credit notes referencing `invoices` (`UNIQUE(restaurant_id, credit_note_number)`, optional `pos_refund_id` link).
+- `invoice_payment_allocations`: Pivot linking captured `payments` to issued `invoices` (`UNIQUE(invoice_id, payment_id)`).
+- `subscription_items`, `billing_cycles` (`UNIQUE(subscription_id, period_start, period_end)` & unique `idempotency_key`), `platform_invoices` (unique `PLAT-YYYY-NNNNNN` sequence isolated from POS), `subscription_events`, `subscription_usage_snapshots`, and `payment_webhook_events` (`UNIQUE(provider, external_event_id)`).
+- `restaurant_settings`: Extended with `legal_entity_form`, `statistical_id_nis`, `tax_article_number`, `share_capital_text`, `tax_regime`, `invoice_prefix`, `credit_note_prefix`, `invoice_number_format`, `legal_footer_note`.
+- `subscriptions`: Extended with `past_due_at`, `grace_ends_at`, `pending_plan_id`, `pending_billing_cycle`, `scheduled_change_at`, `auto_renew`, `billing_retry_count`, `last_retry_at`, `next_billing_at`.
 - `payments` & `payment_transactions`: Idempotent payment adapter records (`UNIQUE(idempotency_key)`), POS session/cashier linkage, `received_minor`, `change_due_minor`, and sanitized transaction logs.
 - `notifications`: Tenant-indexed Laravel notifications.
 - `support_tickets` & `support_ticket_messages`: Restaurant-to-developer support ticketing.

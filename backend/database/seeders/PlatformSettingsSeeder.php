@@ -37,6 +37,19 @@ class PlatformSettingsSeeder extends Seeder
                 'group' => 'billing',
                 'value' => [
                     'manual_payment_enabled' => true,
+                    'default_tax_rate_bps' => 1900,
+                    'grace_period_days' => 7,
+                    'retry_schedule_hours' => [24, 72, 144],
+                    'invoice_prefix' => 'PLAT',
+                    'enabled_gateways' => ['sandbox_test', 'manual_transfer', 'chargily_v2'],
+                    'issuer_legal' => [
+                        'legal_name' => 'RestoFlow Platform SaaS',
+                        'address' => 'Hydra Business Center, Algiers, Algeria',
+                        'commercial_register' => 'RC-PENDING-PLATFORM',
+                        'tax_id' => 'NIF-PENDING-PLATFORM',
+                        'nis' => 'NIS-PENDING-PLATFORM',
+                        'support_email' => 'billing@restoflow.example',
+                    ],
                     'manual_payment_instructions' => [
                         'en' => 'Contact the platform administrator and upload your payment receipt reference for verification.',
                         'fr' => 'Contactez l administrateur de la plateforme et soumettez la reference de paiement pour verification.',

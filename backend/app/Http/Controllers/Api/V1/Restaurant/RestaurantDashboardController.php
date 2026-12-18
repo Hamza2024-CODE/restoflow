@@ -123,6 +123,15 @@ class RestaurantDashboardController extends Controller
             'pos_allow_takeaway_anonymous' => ['sometimes', 'boolean'],
             'pos_refund_requires_approval' => ['sometimes', 'boolean'],
             'pos_max_cashier_discount_bps' => ['sometimes', 'integer', 'min:0', 'max:10000'],
+            'legal_entity_form' => ['nullable', 'string', 'max:40'],
+            'statistical_id_nis' => ['nullable', 'string', 'max:64'],
+            'tax_article_number' => ['nullable', 'string', 'max:64'],
+            'share_capital_text' => ['nullable', 'string', 'max:120'],
+            'tax_regime' => ['sometimes', 'string', Rule::in(['tva_standard', 'ifu_flat', 'exempt', 'vat_standard'])],
+            'invoice_prefix' => ['sometimes', 'string', 'min:2', 'max:16', 'regex:/^[A-Za-z0-9_-]+$/'],
+            'credit_note_prefix' => ['sometimes', 'string', 'min:2', 'max:16', 'regex:/^[A-Za-z0-9_-]+$/'],
+            'invoice_number_format' => ['sometimes', 'string', 'min:5', 'max:64'],
+            'legal_footer_note' => ['nullable', 'array'],
         ]);
 
         $updated = $this->service->updateSettings($restaurant, $validated, $request->user(), $request);

@@ -18,6 +18,7 @@ import {
     Moon,
     Percent,
     QrCode,
+    Receipt,
     Settings,
     SlidersHorizontal,
     Sun,
@@ -39,6 +40,7 @@ const navItems = [
     { to: '/app', icon: LayoutDashboard, labelKey: 'rest.nav.dashboard' },
     { to: '/app/orders', icon: ClipboardList, labelKey: 'rest.nav.orders' },
     { to: '/restaurant/pos', icon: Calculator, labelKey: 'rest.nav.pos' },
+    { to: '/restaurant/invoices', icon: Receipt, labelKey: 'rest.nav.invoices' },
     { to: '/restaurant/kitchen', icon: ChefHat, labelKey: 'rest.nav.kitchen' },
     { to: '/app/menus', icon: Layers, labelKey: 'rest.nav.menus' },
     { to: '/app/catalog', icon: Utensils, labelKey: 'rest.nav.catalog' },
@@ -48,6 +50,7 @@ const navItems = [
     { to: '/app/discounts', icon: Percent, labelKey: 'rest.nav.discounts' },
     { to: '/app/profile', icon: Building2, labelKey: 'rest.nav.profile' },
     { to: '/app/settings', icon: SlidersHorizontal, labelKey: 'rest.nav.settings' },
+    { to: '/restaurant/billing', icon: CreditCard, labelKey: 'rest.nav.subscription_plans' },
     { to: '/app/billing', icon: CreditCard, labelKey: 'rest.nav.billing' },
     { to: '/app/audit-logs', icon: FileText, labelKey: 'rest.nav.audit' },
 ];

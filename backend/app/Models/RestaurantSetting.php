@@ -33,6 +33,15 @@ class RestaurantSetting extends Model
         'pos_allow_takeaway_anonymous',
         'pos_refund_requires_approval',
         'pos_max_cashier_discount_bps',
+        'legal_entity_form',
+        'statistical_id_nis',
+        'tax_article_number',
+        'share_capital_text',
+        'tax_regime',
+        'invoice_prefix',
+        'credit_note_prefix',
+        'invoice_number_format',
+        'legal_footer_note',
         'future_modules',
     ];
 
@@ -47,6 +56,7 @@ class RestaurantSetting extends Model
             'require_customer_phone' => 'boolean',
             'kds_sound_enabled' => 'boolean',
             'invoice_footer_text' => 'array',
+            'legal_footer_note' => 'array',
             'supported_locales' => 'array',
             'online_payment_enabled' => 'boolean',
             'cash_payment_enabled' => 'boolean',

@@ -79,7 +79,13 @@ class Restaurant extends Model
     public function activeSubscription(): HasOne
     {
         return $this->hasOne(Subscription::class)
-            ->whereIn('status', [SubscriptionStatus::ACTIVE->value, SubscriptionStatus::APPROVED->value])
+            ->whereIn('status', [
+                SubscriptionStatus::ACTIVE->value,
+                SubscriptionStatus::APPROVED->value,
+                SubscriptionStatus::TRIAL->value,
+                SubscriptionStatus::GRACE_PERIOD->value,
+                SubscriptionStatus::PAST_DUE->value,
+            ])
             ->latestOfMany('id');
     }
 

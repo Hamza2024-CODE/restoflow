@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\V1\DeveloperAuthController;
 use App\Http\Controllers\Api\V1\DeveloperContextController;
 use App\Http\Controllers\Api\V1\DeveloperPortalController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\PaymentWebhookController;
+use App\Http\Controllers\Api\V1\PlatformBillingController;
 use App\Http\Controllers\Api\V1\PublicMenuController;
 use App\Http\Controllers\Api\V1\PublicOrderingController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
@@ -18,6 +20,7 @@ use App\Http\Controllers\Api\V1\Restaurant\RestaurantBillingSupportController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantCatalogController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantDashboardController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantDiscountController;
+use App\Http\Controllers\Api\V1\Restaurant\RestaurantInvoiceController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantOrderController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantQrCodeController;
 use App\Http\Controllers\Api\V1\Restaurant\RestaurantStaffController;
@@ -187,6 +190,48 @@ Route::prefix('developer')
         Route::patch('/settings', [DeveloperPortalController::class, 'updateSettings'])
             ->middleware('permission:developer.settings.manage')
             ->name('settings.update');
+
+        // Phase 8: Platform Billing Administration & Webhook Reconciliation
+        Route::prefix('billing')->name('billing.')->group(function (): void {
+            Route::get('/invoices', [PlatformBillingController::class, 'developerInvoices'])
+                ->middleware('permission:platform.billing.manage')
+                ->name('invoices.index');
+            Route::post('/invoices/{platformInvoice}/mark-paid', [PlatformBillingController::class, 'developerMarkInvoicePaid'])
+                ->middleware('permission:platform.billing.reconcile')
+                ->name('invoices.mark-paid');
+            Route::get('/webhooks', [PlatformBillingController::class, 'developerWebhooks'])
+                ->middleware('permission:platform.billing.reconcile')
+                ->name('webhooks.index');
+            Route::post('/process-cycles', [PlatformBillingController::class, 'developerProcessCycles'])
+                ->middleware('permission:platform.billing.manage')
+                ->name('process-cycles');
+        });
+    });
+
+// Phase 8: Public HMAC-Signed Payment Gateway Webhooks (no session auth; cryptographic verification required)
+Route::post('/webhooks/payments/{provider}', [PaymentWebhookController::class, 'handle'])
+    ->middleware('throttle:public-qr')
+    ->name('webhooks.payments');
+
+// Phase 8: Domain B — Tenant Platform Subscription Billing (accessible even during past_due / grace / suspended)
+Route::prefix('platform')
+    ->name('platform.')
+    ->middleware(['auth:sanctum', 'tenant'])
+    ->group(function (): void {
+        Route::get('/plans', [PlatformBillingController::class, 'plans'])->name('plans');
+        Route::get('/gateways', [PlatformBillingController::class, 'gateways'])->name('gateways');
+        Route::get('/subscription', [PlatformBillingController::class, 'subscription'])->name('subscription.show');
+        Route::post('/subscription/subscribe', [PlatformBillingController::class, 'subscribe'])->name('subscription.subscribe');
+        Route::post('/subscription/change-plan', [PlatformBillingController::class, 'changePlan'])->name('subscription.change-plan');
+        Route::post('/subscription/cancel', [PlatformBillingController::class, 'cancel'])->name('subscription.cancel');
+
+        Route::prefix('billing')->name('billing.')->group(function (): void {
+            Route::get('/invoices', [PlatformBillingController::class, 'invoices'])->name('invoices.index');
+            Route::get('/invoices/{platformInvoice}', [PlatformBillingController::class, 'showInvoice'])->name('invoices.show');
+            Route::get('/invoices/{platformInvoice}/pdf', [PlatformBillingController::class, 'invoicePdf'])->name('invoices.pdf');
+            Route::get('/payments', [PlatformBillingController::class, 'payments'])->name('payments.index');
+            Route::get('/cycles', [PlatformBillingController::class, 'cycles'])->name('cycles.index');
+        });
     });
 
 // Tenant-isolated Restaurant Management & Operational API
@@ -470,6 +515,26 @@ Route::prefix('restaurant')
 
             Route::get('/reports/daily', [PosRefundAndReportController::class, 'dailyReport'])->name('reports.daily');
         });
+
+        // Phase 8: Domain A — Immutable Customer Invoices & Corrective Credit Notes (No PUT/PATCH/DELETE)
+        Route::prefix('invoices')->name('invoices.')->group(function (): void {
+            Route::get('/', [RestaurantInvoiceController::class, 'index'])->name('index');
+            Route::post('/issue', [RestaurantInvoiceController::class, 'issue'])
+                ->middleware('tenant.operational')
+                ->name('issue');
+            Route::get('/{invoice}', [RestaurantInvoiceController::class, 'show'])->name('show');
+            Route::get('/{invoice}/pdf', [RestaurantInvoiceController::class, 'pdf'])->name('pdf');
+            Route::get('/{invoice}/receipt', [RestaurantInvoiceController::class, 'receipt'])->name('receipt');
+            Route::get('/{invoice}/credit-notes', [RestaurantInvoiceController::class, 'listCreditNotes'])->name('credit-notes.index');
+            Route::post('/{invoice}/credit-notes', [RestaurantInvoiceController::class, 'storeCreditNote'])
+                ->middleware('tenant.operational')
+                ->name('credit-notes.store');
+        });
+        Route::post('/credit-notes/{creditNote}/approve', [RestaurantInvoiceController::class, 'approveCreditNote'])
+            ->middleware('tenant.operational')
+            ->name('credit-notes.approve');
+        Route::get('/credit-notes/{creditNote}/pdf', [RestaurantInvoiceController::class, 'creditNotePdf'])
+            ->name('credit-notes.pdf');
 
         // Phase 3: Discounts & Coupons
         Route::get('/discounts', [RestaurantDiscountController::class, 'index'])

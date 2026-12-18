@@ -25,6 +25,10 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'developer.security.view', 'module' => 'security', 'guard_scope' => 'platform', 'description' => 'View security events and login attempts'],
             ['name' => 'developer.health.view', 'module' => 'operations', 'guard_scope' => 'platform', 'description' => 'Monitor system health, backups, API usage, and storage'],
             ['name' => 'developer.settings.manage', 'module' => 'settings', 'guard_scope' => 'platform', 'description' => 'Update global platform settings'],
+            ['name' => 'platform.billing.manage', 'module' => 'platform_billing', 'guard_scope' => 'platform', 'description' => 'Manage platform subscription billing, cycles, and platform invoices'],
+            ['name' => 'platform.plans.manage', 'module' => 'platform_billing', 'guard_scope' => 'platform', 'description' => 'Manage subscription plan pricing, quotas, and features'],
+            ['name' => 'platform.gateway.manage', 'module' => 'platform_billing', 'guard_scope' => 'platform', 'description' => 'Configure platform payment gateway adapters and credentials'],
+            ['name' => 'platform.billing.reconcile', 'module' => 'platform_billing', 'guard_scope' => 'platform', 'description' => 'Reconcile platform subscription payments, webhooks, and cycles'],
 
             // Restaurant tenant permissions
             ['name' => 'restaurant.dashboard.view', 'module' => 'dashboard', 'guard_scope' => 'restaurant', 'description' => 'View restaurant operational dashboard'],
@@ -52,8 +56,12 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'kitchen.metrics.view', 'module' => 'kitchen', 'guard_scope' => 'restaurant', 'description' => 'View kitchen preparation timing and delay metrics'],
             ['name' => 'customers.view', 'module' => 'customers', 'guard_scope' => 'restaurant', 'description' => 'View restaurant customer directory'],
             ['name' => 'customers.manage', 'module' => 'customers', 'guard_scope' => 'restaurant', 'description' => 'Edit customer records and notes'],
-            ['name' => 'invoices.view', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'View invoices and history'],
+            ['name' => 'invoices.view', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'View customer invoices and credit notes'],
+            ['name' => 'invoices.issue', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'Issue immutable sequential customer invoices'],
+            ['name' => 'invoices.download', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'Download and stream customer invoice PDFs'],
             ['name' => 'invoices.print', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'Download PDF and print A4/thermal invoices'],
+            ['name' => 'invoices.credit_notes.create', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'Draft or issue corrective credit notes for customer invoices'],
+            ['name' => 'invoices.credit_notes.approve', 'module' => 'invoices', 'guard_scope' => 'restaurant', 'description' => 'Approve credit notes and full invoice reversals'],
             ['name' => 'payments.view', 'module' => 'payments', 'guard_scope' => 'restaurant', 'description' => 'View order payment records'],
             ['name' => 'payments.manage', 'module' => 'payments', 'guard_scope' => 'restaurant', 'description' => 'Record cash payments and manage refunds'],
             ['name' => 'pos.view', 'module' => 'pos', 'guard_scope' => 'restaurant', 'description' => 'Access POS terminal workspace'],
@@ -73,6 +81,12 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'reports.view', 'module' => 'reports', 'guard_scope' => 'restaurant', 'description' => 'View sales, product, and operational analytics'],
             ['name' => 'subscription.view', 'module' => 'subscription', 'guard_scope' => 'restaurant', 'description' => 'View active plan and billing history'],
             ['name' => 'subscription.manage', 'module' => 'subscription', 'guard_scope' => 'restaurant', 'description' => 'Upgrade plans and submit subscription payments'],
+            ['name' => 'billing.view', 'module' => 'billing', 'guard_scope' => 'restaurant', 'description' => 'View tenant platform subscription summary and status'],
+            ['name' => 'billing.subscribe', 'module' => 'billing', 'guard_scope' => 'restaurant', 'description' => 'Subscribe to platform plans and initiate checkout sessions'],
+            ['name' => 'billing.change_plan', 'module' => 'billing', 'guard_scope' => 'restaurant', 'description' => 'Upgrade or schedule downgrade of platform subscription plan'],
+            ['name' => 'billing.cancel', 'module' => 'billing', 'guard_scope' => 'restaurant', 'description' => 'Cancel or toggle auto-renewal on platform subscription'],
+            ['name' => 'billing.invoices.view', 'module' => 'billing', 'guard_scope' => 'restaurant', 'description' => 'View and download platform subscription invoices'],
+            ['name' => 'billing.payments.view', 'module' => 'billing', 'guard_scope' => 'restaurant', 'description' => 'View platform subscription payment transactions and billing cycles'],
             ['name' => 'support.manage', 'module' => 'support', 'guard_scope' => 'restaurant', 'description' => 'Open and reply to platform support tickets'],
             ['name' => 'restaurant.audit.view', 'module' => 'security', 'guard_scope' => 'restaurant', 'description' => 'View tenant-scoped restaurant audit logs'],
         ];
@@ -97,7 +111,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 'guard_scope' => 'platform',
                 'display_name' => ['en' => 'Platform Owner', 'fr' => 'Proprietaire Plateforme', 'ar' => 'مالك المنصة'],
                 'description' => 'Full platform engineering and commercial administration authority',
-                'permissions' => array_keys(array_filter($permissionIds, fn ($_, $k) => str_starts_with($k, 'developer.'), ARRAY_FILTER_USE_BOTH)),
+                'permissions' => array_keys(array_filter(
+                    $permissionIds,
+                    fn ($_, $k) => str_starts_with($k, 'developer.') || str_starts_with($k, 'platform.'),
+                    ARRAY_FILTER_USE_BOTH
+                )),
             ],
             'platform_support' => [
                 'guard_scope' => 'platform',
@@ -109,7 +127,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 'guard_scope' => 'restaurant',
                 'display_name' => ['en' => 'Restaurant Owner', 'fr' => 'Proprietaire du Restaurant', 'ar' => 'مالك المطعم'],
                 'description' => 'Complete ownership and billing authority within the assigned restaurant',
-                'permissions' => array_keys(array_filter($permissionIds, fn ($_, $k) => ! str_starts_with($k, 'developer.'), ARRAY_FILTER_USE_BOTH)),
+                'permissions' => array_keys(array_filter(
+                    $permissionIds,
+                    fn ($_, $k) => ! str_starts_with($k, 'developer.') && ! str_starts_with($k, 'platform.'),
+                    ARRAY_FILTER_USE_BOTH
+                )),
             ],
             'restaurant_manager' => [
                 'guard_scope' => 'restaurant',
@@ -126,9 +148,11 @@ class RolesAndPermissionsSeeder extends Seeder
                     'pos.payments.view', 'pos.refunds.create', 'pos.refunds.approve',
                     'pos.registers.view', 'pos.registers.manage', 'pos.registers.open',
                     'pos.registers.close', 'pos.registers.reconcile', 'pos.reports.view',
-                    'customers.view', 'customers.manage', 'invoices.view', 'invoices.print',
+                    'customers.view', 'customers.manage', 'invoices.view', 'invoices.issue',
+                    'invoices.download', 'invoices.print', 'invoices.credit_notes.create', 'invoices.credit_notes.approve',
                     'payments.view', 'payments.manage', 'discounts.manage', 'reports.view',
-                    'subscription.view', 'support.manage', 'restaurant.audit.view',
+                    'subscription.view', 'billing.view', 'billing.invoices.view', 'billing.payments.view',
+                    'support.manage', 'restaurant.audit.view',
                 ],
             ],
             'menu_editor' => [
@@ -146,7 +170,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'Handles POS sales checkout, cash payments, own shift operations, and invoice printing',
                 'permissions' => [
                     'restaurant.dashboard.view', 'orders.view', 'orders.manage',
-                    'invoices.view', 'invoices.print', 'payments.view', 'payments.manage', 'tables.view',
+                    'invoices.view', 'invoices.issue', 'invoices.download', 'invoices.print',
+                    'invoices.credit_notes.create', 'payments.view', 'payments.manage', 'tables.view',
                     'kitchen.orders.view', 'kitchen.stations.view', 'customers.view',
                     'pos.view', 'pos.sell', 'pos.discount.apply', 'pos.payments.view',
                     'pos.refunds.create', 'pos.registers.view', 'pos.registers.open', 'pos.registers.close',
@@ -158,7 +183,9 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'Supervises cashiers, authorizes discount overrides, approves refunds, and reconciles registers',
                 'permissions' => [
                     'restaurant.dashboard.view', 'orders.view', 'orders.manage', 'tables.view', 'tables.manage',
-                    'customers.view', 'payments.view', 'payments.manage',
+                    'customers.view', 'invoices.view', 'invoices.issue', 'invoices.download', 'invoices.print',
+                    'invoices.credit_notes.create', 'invoices.credit_notes.approve',
+                    'payments.view', 'payments.manage',
                     'pos.view', 'pos.sell', 'pos.discount.apply', 'pos.discount.override',
                     'pos.payments.view', 'pos.refunds.create', 'pos.refunds.approve',
                     'pos.registers.view', 'pos.registers.open', 'pos.registers.close',

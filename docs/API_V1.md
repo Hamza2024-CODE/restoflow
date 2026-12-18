@@ -105,3 +105,25 @@ Requires `auth:sanctum` + `tenant` (`ResolveTenantContext`) + `permission:*`:
 - `GET|POST /api/v1/restaurant/pos/registers`, `POST /api/v1/restaurant/pos/registers/{register}/open|close` — Cash register directory, shift opening with `Idempotency-Key`, and closing with variance reconciliation.
 - `GET /api/v1/restaurant/pos/register-sessions`, `POST /api/v1/restaurant/pos/register-sessions/{session}/cash-in|cash-out`, `GET /api/v1/restaurant/pos/register-sessions/{session}/report` — Shift history, drawer cash movements, and immutable Z-report breakdown.
 - `GET /api/v1/restaurant/pos/reports/daily` — Tenant-scoped daily POS sales report with explicit gross/net sales, discounts, refunds, tax totals, and cashier/register/method breakdowns (`pos.reports.view` / `reports.view`).
+
+### Domain A: Customer Invoices & Credit Notes (Phase 8 — No `PUT`/`PATCH`/`DELETE`)
+- `GET /api/v1/restaurant/invoices` — Tenant-scoped paginated list of issued customer invoices (`invoices.view`). Supports `search`, `document_status`, `invoice_type`.
+- `POST /api/v1/restaurant/invoices/issue` — Issue immutable sequential invoice from an order (`invoices.issue`). Idempotent per order.
+- `GET /api/v1/restaurant/invoices/{invoice}` — Detailed immutable invoice with items, credit notes, and payment allocations (`invoices.view`).
+- `GET /api/v1/restaurant/invoices/{invoice}/receipt` — Structured thermal receipt payload (`58mm`/`80mm` browser print metadata).
+- `GET /api/v1/restaurant/invoices/{invoice}/pdf?format=a4|thermal_80mm|thermal_58mm&locale=en|fr|ar` — Stream private PDF with `X-PDF-SHA256` checksum header (`invoices.download`).
+- `GET /api/v1/restaurant/invoices/{invoice}/credit-notes` — List corrective credit notes for an invoice (`invoices.view`).
+- `POST /api/v1/restaurant/invoices/{invoice}/credit-notes` — Create `full`, `partial`, or `item` credit note (`invoices.credit_notes.create`; auto-issued if actor holds `invoices.credit_notes.approve`, else `pending_approval`).
+- `POST /api/v1/restaurant/credit-notes/{creditNote}/approve` — Approve pending credit note (`invoices.credit_notes.approve`).
+- `GET /api/v1/restaurant/credit-notes/{creditNote}/pdf?locale=en|fr|ar` — Stream credit note PDF (`invoices.download`).
+
+### Domain B: Platform Subscription Billing & Webhooks (Phase 8 — Strictly Isolated from POS)
+- `GET /api/v1/platform/plans`, `GET /api/v1/platform/gateways` — Active SaaS plans and safe gateway catalog (`sandbox`, `manual`, `pending_credentials`).
+- `GET /api/v1/platform/subscription` — Active subscription, quota usage/limits, pending scheduled changes, and recent events (`billing.view`). Accessible during `past_due`/`grace_period`/`suspended`.
+- `POST /api/v1/platform/subscription/subscribe` — Subscribe to a plan and initialize checkout session (`billing.subscribe`).
+- `POST /api/v1/platform/subscription/change-plan` — Immediate upgrade invoice or period-end scheduled downgrade (`billing.change_plan`).
+- `POST /api/v1/platform/subscription/cancel` — Disable auto-renewal or cancel subscription (`billing.cancel`).
+- `GET /api/v1/platform/billing/invoices`, `GET /api/v1/platform/billing/invoices/{platformInvoice}`, `GET /api/v1/platform/billing/invoices/{platformInvoice}/pdf` — Separate `PLAT-YYYY-NNNNNN` platform invoices & PDF downloads (`billing.invoices.view`).
+- `GET /api/v1/platform/billing/payments`, `GET /api/v1/platform/billing/cycles` — Subscription payments and billing cycles (`billing.payments.view`).
+- `POST /api/v1/webhooks/payments/{provider}` — Public HMAC-SHA256 signed webhook receiver with timestamp replay protection & atomic deduplication.
+- Developer Admin (`/api/v1/developer/billing/*`): `GET /invoices`, `POST /invoices/{platformInvoice}/mark-paid`, `GET /webhooks`, `POST /process-cycles` (`platform.billing.*`).

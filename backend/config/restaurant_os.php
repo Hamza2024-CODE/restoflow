@@ -29,6 +29,22 @@ return [
         'kds_poll_interval_seconds' => 5,
     ],
 
+    'invoicing' => [
+        'default_invoice_prefix' => 'INV',
+        'default_credit_note_prefix' => 'CN',
+        'default_number_format' => '{PREFIX}-{YYYY}-{SEQ:6}',
+        'pdf_disk' => 'local',
+        'pdf_storage_prefix' => 'private/invoices',
+    ],
+
+    'billing' => [
+        'platform_invoice_prefix' => 'PLAT',
+        'grace_period_days' => 7,
+        'max_auto_retry_attempts' => 3,
+        'retry_intervals_hours' => [24, 72, 144],
+        'supported_gateways' => ['sandbox_test', 'manual_transfer', 'chargily_v2'],
+    ],
+
     'future_modules' => [
         'delivery_management' => false,
         'driver_app' => false,

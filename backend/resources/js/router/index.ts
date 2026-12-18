@@ -29,6 +29,13 @@ import PosRegisterView from '@/views/pos/PosRegisterView.vue';
 import PosShiftView from '@/views/pos/PosShiftView.vue';
 import PosSalesHistoryView from '@/views/pos/PosSalesHistoryView.vue';
 import PosRefundView from '@/views/pos/PosRefundView.vue';
+import InvoiceListView from '@/views/invoices/InvoiceListView.vue';
+import InvoiceDetailsView from '@/views/invoices/InvoiceDetailsView.vue';
+import InvoiceIssueView from '@/views/invoices/InvoiceIssueView.vue';
+import CreditNoteView from '@/views/invoices/CreditNoteView.vue';
+import SubscriptionOverviewView from '@/views/billing/SubscriptionOverviewView.vue';
+import SubscriptionPlansView from '@/views/billing/SubscriptionPlansView.vue';
+import BillingHistoryView from '@/views/billing/BillingHistoryView.vue';
 import PublicMenuView from '@/views/public/PublicMenuView.vue';
 import PublicQrResolveView from '@/views/public/PublicQrResolveView.vue';
 import PublicOrderTrackingView from '@/views/public/PublicOrderTrackingView.vue';
@@ -69,6 +76,13 @@ export const router = createRouter({
         { path: '/restaurant/pos/shifts/:sessionUuid?', name: 'restaurant.pos.shifts', component: PosShiftView, meta: { requiresTenantAuth: true } },
         { path: '/restaurant/pos/orders', name: 'restaurant.pos.orders', component: PosSalesHistoryView, meta: { requiresTenantAuth: true } },
         { path: '/restaurant/pos/refunds', name: 'restaurant.pos.refunds', component: PosRefundView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/invoices', name: 'restaurant.invoices', component: InvoiceListView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/invoices/issue', name: 'restaurant.invoices.issue', component: InvoiceIssueView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/invoices/:id', name: 'restaurant.invoices.show', component: InvoiceDetailsView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/invoices/:id/credit-note', name: 'restaurant.invoices.credit-note', component: CreditNoteView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/billing', name: 'restaurant.billing', component: SubscriptionOverviewView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/billing/plans', name: 'restaurant.billing.plans', component: SubscriptionPlansView, meta: { requiresTenantAuth: true } },
+        { path: '/restaurant/billing/history', name: 'restaurant.billing.history', component: BillingHistoryView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus', name: 'app.menus', component: RestaurantMenusView, meta: { requiresTenantAuth: true } },
         { path: '/app/menus/:id/studio', name: 'app.menus.studio', component: MenuStudioView, meta: { requiresTenantAuth: true } },
         { path: '/app/catalog', name: 'app.catalog', component: RestaurantCatalogView, meta: { requiresTenantAuth: true } },

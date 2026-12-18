@@ -35,4 +35,22 @@ return [
         ],
     ],
 
+    'chargily_v2' => [
+        'enabled' => (bool) env('CHARGILY_V2_ENABLED', false),
+        'mode' => env('CHARGILY_V2_MODE', 'test'),
+        'base_url' => env('CHARGILY_V2_BASE_URL', 'https://pay.chargily.dz/test/api/v2'),
+        'public_key' => env('CHARGILY_V2_PUBLIC_KEY'),
+        'secret_key' => env('CHARGILY_V2_SECRET_KEY'),
+        'webhook_secret' => env('CHARGILY_V2_WEBHOOK_SECRET'),
+        'locale' => env('CHARGILY_V2_LOCALE', 'fr'),
+    ],
+
+    'billing' => [
+        'default_gateway' => env('BILLING_DEFAULT_GATEWAY', 'sandbox_test'),
+        'webhook_tolerance_seconds' => (int) env('BILLING_WEBHOOK_TOLERANCE_SECONDS', 300),
+        'sandbox_webhook_secret' => env('BILLING_SANDBOX_WEBHOOK_SECRET', 'sandbox-webhook-dev-secret-change-in-prod'),
+        'grace_period_days' => (int) env('BILLING_GRACE_PERIOD_DAYS', 7),
+        'platform_tax_rate_bps' => (int) env('BILLING_PLATFORM_TAX_RATE_BPS', 1900),
+    ],
+
 ];
