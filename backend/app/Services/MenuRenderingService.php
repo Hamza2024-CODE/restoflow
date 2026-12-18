@@ -84,10 +84,18 @@ class MenuRenderingService
                 'city' => $restaurant->city,
                 'address_line' => $restaurant->address_line,
                 'phone' => $restaurant->phone,
+                'secondary_phone' => $restaurant->secondary_phone,
+                'website' => $restaurant->website,
                 'currency_code' => $restaurant->currency_code,
                 'currency_minor_unit' => $restaurant->currency_minor_unit,
                 'default_locale' => $restaurant->default_locale,
                 'opening_hours' => $restaurant->opening_hours,
+                'metadata' => [
+                    'cuisine_type' => $restaurant->metadata['cuisine_type'] ?? null,
+                    'instagram_url' => $restaurant->metadata['instagram_url'] ?? null,
+                    'facebook_url' => $restaurant->metadata['facebook_url'] ?? null,
+                    'maps_url' => $restaurant->metadata['maps_url'] ?? null,
+                ],
             ],
             'menu' => [
                 'uuid' => $menu->uuid,
@@ -118,8 +126,12 @@ class MenuRenderingService
                 'description' => $seoDescription,
                 'canonical_url' => url("/m/{$restaurant->slug}/{$menu->slug}"),
                 'og_image' => ! empty($menu->published_config['branding']['banner_image_path'])
-                    ? url('/storage/'.$menu->published_config['branding']['banner_image_path'])
-                    : ($restaurant->cover_path ? url('/storage/'.$restaurant->cover_path) : null),
+                    ? (str_starts_with($menu->published_config['branding']['banner_image_path'], '/')
+                        ? url($menu->published_config['branding']['banner_image_path'])
+                        : url('/storage/'.$menu->published_config['branding']['banner_image_path']))
+                    : ($restaurant->cover_path
+                        ? (str_starts_with($restaurant->cover_path, '/') ? url($restaurant->cover_path) : url('/storage/'.$restaurant->cover_path))
+                        : null),
             ],
         ];
     }

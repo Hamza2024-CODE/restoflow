@@ -119,34 +119,40 @@ function confirmCustomizedAdd(): void {
         </div>
 
         <!-- Product Tiles -->
-        <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+        <div v-else class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
             <button
                 v-for="product in products"
                 :key="product.uuid"
                 type="button"
                 :disabled="!product.is_available"
-                class="group flex flex-col justify-between rounded-2xl border p-3 text-start transition"
+                class="group flex flex-col justify-between overflow-hidden rounded-3xl border p-3 text-start shadow-xs transition duration-150"
                 :class="[
                     !product.is_available
                         ? 'cursor-not-allowed opacity-55'
-                        : 'hover:border-(--ros-primary) active:scale-[0.99]',
-                    darkMode ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white text-slate-900',
+                        : 'hover:-translate-y-0.5 hover:border-(--ros-primary) hover:shadow-md active:scale-[0.99]',
+                    darkMode ? 'border-white/10 bg-slate-900/90 text-slate-100' : 'border-(--ros-border) bg-white text-slate-900',
                 ]"
                 @click="handleTileClick(product)"
             >
                 <div>
                     <div
-                        class="mb-2.5 flex h-24 w-full items-center justify-center overflow-hidden rounded-xl"
+                        class="relative mb-2.5 flex h-28 w-full items-center justify-center overflow-hidden rounded-2xl"
                         :class="darkMode ? 'bg-slate-800' : 'bg-slate-100'"
                     >
                         <img
                             v-if="primaryImageUrl(product)"
                             :src="primaryImageUrl(product)!"
                             :alt="pickName(product.name)"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                             loading="lazy"
                         />
                         <UtensilsCrossed v-else class="h-7 w-7 opacity-40" />
+                        <span
+                            v-if="product.prep_time_minutes"
+                            class="absolute bottom-1.5 end-1.5 rounded-lg bg-slate-950/75 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-xs"
+                        >
+                            {{ product.prep_time_minutes }}m
+                        </span>
                     </div>
 
                     <p class="line-clamp-2 text-sm font-bold leading-snug">{{ pickName(product.name) }}</p>
@@ -154,7 +160,7 @@ function confirmCustomizedAdd(): void {
                 </div>
 
                 <div class="mt-3 flex items-center justify-between gap-2">
-                    <span class="text-sm font-extrabold text-(--ros-primary)">
+                    <span class="font-mono text-sm font-extrabold tabular-nums text-(--ros-primary)">
                         {{ formatPosMinor(product.base_price_minor, currencyCode, currencyMinorUnit) }}
                     </span>
 
@@ -166,7 +172,7 @@ function confirmCustomizedAdd(): void {
                     </span>
                     <span
                         v-else
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-(--ros-primary)/15 text-(--ros-primary) group-hover:bg-(--ros-primary) group-hover:text-white"
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-(--ros-primary)/15 text-(--ros-primary) transition group-hover:bg-(--ros-primary) group-hover:text-white"
                     >
                         <SlidersHorizontal v-if="(product.variations?.length ?? 0) > 0 || (product.extras?.length ?? 0) > 0" class="h-4 w-4" />
                         <Plus v-else class="h-4 w-4" />

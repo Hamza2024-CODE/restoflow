@@ -7,12 +7,16 @@ import {
     CheckCircle2,
     ChefHat,
     Clock,
+    ExternalLink,
     Flame,
+    Globe,
+    Instagram,
     MapPin,
     Minus,
     Phone,
     Plus,
     Search,
+    Share2,
     ShoppingBag,
     Sparkles,
     UtensilsCrossed,
@@ -40,10 +44,18 @@ const props = withDefaults(
             city?: string | null;
             address_line?: string | null;
             phone?: string | null;
+            secondary_phone?: string | null;
+            website?: string | null;
             currency_code: string;
             currency_minor_unit: number;
             default_locale: LocaleCode;
             opening_hours?: Record<string, any> | null;
+            metadata?: {
+                cuisine_type?: string | null;
+                instagram_url?: string | null;
+                facebook_url?: string | null;
+                maps_url?: string | null;
+            } | null;
         };
         menuName: LocalizedText;
         config: MenuStudioConfig;
@@ -236,6 +248,11 @@ const bannerUrl = computed(
 
 const logoUrl = computed(() => safeAssetUrl(props.restaurant.logo_path));
 
+const weekdaysOrder = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
+const todayKey = computed(() => weekdaysOrder[new Date().getDay()] || 'monday');
+const todaySchedule = computed(() => props.restaurant.opening_hours?.[todayKey.value] || null);
+const showHoursPanel = ref(false);
+
 function openProduct(prod: PublicMenuProduct): void {
     selectedProduct.value = prod;
     const defVar = prod.variations.find((v) => v.is_default) || prod.variations[0] || null;
@@ -389,8 +406,16 @@ watch(
                                 </h1>
                                 <p class="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-medium" style="color: var(--menu-muted)">
                                     <span>{{ pickLocalized(menuName, 'Digital Menu') }}</span>
-                                    <span v-if="restaurant.city" class="inline-flex items-center gap-1">
-                                        <MapPin class="h-3.5 w-3.5" /> {{ restaurant.city }}
+                                    <span v-if="restaurant.metadata?.cuisine_type" class="rounded-full px-2 py-0.5 text-[11px] font-semibold" style="background-color: color-mix(in srgb, var(--menu-primary) 12%, transparent); color: var(--menu-primary)">
+                                        {{ restaurant.metadata.cuisine_type }}
+                                    </span>
+                                    <span v-if="restaurant.address_line || restaurant.city" class="inline-flex items-center gap-1">
+                                        <MapPin class="h-3.5 w-3.5" /> {{ [restaurant.address_line, restaurant.city].filter(Boolean).join(', ') }}
+                                    </span>
+                                    <span v-if="todaySchedule" class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold" :class="todaySchedule.closed ? 'bg-red-500/10 text-red-600' : 'bg-emerald-500/10 text-emerald-700'">
+                                        <Clock class="h-3 w-3" />
+                                        <template v-if="todaySchedule.closed">{{ t('public_menu.closed_now') }}</template>
+                                        <template v-else>{{ todaySchedule.open }} - {{ todaySchedule.close }}</template>
                                     </span>
                                 </p>
                             </div>
@@ -459,14 +484,104 @@ watch(
                             >
                                 {{ pickLocalized(config.branding?.banner_title) || pickLocalized(section.title) || restaurantDisplayName() }}
                             </h2>
-                            <p class="mt-2 max-w-2xl text-sm sm:text-base" style="color: var(--menu-muted)">
+                            <p v-if="pickLocalized(section.subtitle)" class="mt-2 max-w-2xl text-sm sm:text-base" style="color: var(--menu-muted)">
+                                {{ pickLocalized(section.subtitle) }}
+                            </p>
+                            <p
+                                v-else
+                                class="mt-2 max-w-2xl text-sm sm:text-base"
+                                style="color: var(--menu-muted)"
+                            >
                                 {{
                                     pickLocalized(config.branding?.banner_subtitle) ||
-                                        pickLocalized(section.subtitle) ||
                                         restaurant.translations?.[locale]?.description ||
                                         t('public_menu.promo_default_subtitle')
                                 }}
                             </p>
+
+                            <!-- Interactive Public Restaurant Contact, Hours & Social Action Bar -->
+                            <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                                <a
+                                    v-if="restaurant.phone"
+                                    :href="`tel:${restaurant.phone}`"
+                                    class="inline-flex items-center gap-1.5 border px-3 py-1.5 font-semibold transition hover:opacity-85"
+                                    :class="radiusClass"
+                                    style="background-color: var(--menu-primary); color: #FFFFFF; border-color: var(--menu-primary)"
+                                >
+                                    <Phone class="h-3.5 w-3.5" />
+                                    <span class="font-mono">{{ restaurant.phone }}</span>
+                                </a>
+                                <a
+                                    v-if="restaurant.secondary_phone"
+                                    :href="`tel:${restaurant.secondary_phone}`"
+                                    class="inline-flex items-center gap-1.5 border px-3 py-1.5 font-semibold transition hover:opacity-85"
+                                    :class="radiusClass"
+                                    style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                >
+                                    <Phone class="h-3.5 w-3.5" />
+                                    <span class="font-mono">{{ restaurant.secondary_phone }}</span>
+                                </a>
+                                <a
+                                    v-if="restaurant.metadata?.maps_url"
+                                    :href="restaurant.metadata.maps_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 border px-3 py-1.5 font-semibold transition hover:opacity-85"
+                                    :class="radiusClass"
+                                    style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                >
+                                    <MapPin class="h-3.5 w-3.5" />
+                                    <span>{{ t('public_menu.directions_cta') }}</span>
+                                </a>
+                                <a
+                                    v-if="restaurant.metadata?.instagram_url"
+                                    :href="restaurant.metadata.instagram_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 border px-3 py-1.5 font-semibold transition hover:opacity-85"
+                                    :class="radiusClass"
+                                    style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                >
+                                    <Instagram class="h-3.5 w-3.5" />
+                                    <span>{{ t('public_menu.instagram_label') }}</span>
+                                </a>
+                                <a
+                                    v-if="restaurant.metadata?.facebook_url"
+                                    :href="restaurant.metadata.facebook_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 border px-3 py-1.5 font-semibold transition hover:opacity-85"
+                                    :class="radiusClass"
+                                    style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                >
+                                    <Share2 class="h-3.5 w-3.5" />
+                                    <span>{{ t('public_menu.facebook_label') }}</span>
+                                </a>
+                                <button
+                                    v-if="restaurant.opening_hours"
+                                    type="button"
+                                    class="inline-flex items-center gap-1.5 border px-3 py-1.5 font-semibold transition hover:opacity-85"
+                                    :class="radiusClass"
+                                    style="border-color: color-mix(in srgb, var(--menu-muted) 28%, transparent)"
+                                    @click="showHoursPanel = !showHoursPanel"
+                                >
+                                    <Clock class="h-3.5 w-3.5" />
+                                    <span>{{ t('public_menu.hours_title') }}</span>
+                                </button>
+                            </div>
+
+                            <div
+                                v-if="showHoursPanel && restaurant.opening_hours"
+                                class="mt-3 grid grid-cols-2 gap-1.5 border p-3 text-[11px] sm:grid-cols-4"
+                                :class="radiusClass"
+                                style="border-color: color-mix(in srgb, var(--menu-muted) 22%, transparent); background-color: var(--menu-bg)"
+                            >
+                                <div v-for="dayKey in weekdaysOrder" :key="dayKey" class="flex items-center justify-between gap-1 rounded-lg px-2 py-1">
+                                    <span class="font-semibold">{{ t(`rest.profile.days.${dayKey}`) }}</span>
+                                    <span v-if="restaurant.opening_hours[dayKey]?.closed" class="text-red-500">{{ t('rest.profile.closed') }}</span>
+                                    <span v-else class="font-mono opacity-80">{{ restaurant.opening_hours[dayKey]?.open }} - {{ restaurant.opening_hours[dayKey]?.close }}</span>
+                                </div>
+                            </div>
                         </div>
                         <div v-if="bannerUrl" class="overflow-hidden lg:col-span-5" :class="cardRadiusClass">
                             <img :src="bannerUrl" :alt="restaurantDisplayName()" class="h-44 w-full object-cover sm:h-56" />
@@ -767,14 +882,25 @@ watch(
                     style="border-color: color-mix(in srgb, var(--menu-muted) 22%, transparent); color: var(--menu-muted)"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div class="space-y-1">
+                        <div class="space-y-1.5">
                             <p class="font-semibold" style="color: var(--menu-text)">{{ restaurantDisplayName() }}</p>
-                            <p v-if="restaurant.address_line || restaurant.city" class="inline-flex items-center gap-1.5">
-                                <MapPin class="h-3.5 w-3.5" /> {{ [restaurant.address_line, restaurant.city].filter(Boolean).join(', ') }}
-                            </p>
-                            <p v-if="restaurant.phone" class="ms-4 inline-flex items-center gap-1.5">
-                                <Phone class="h-3.5 w-3.5" /> {{ restaurant.phone }}
-                            </p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span v-if="restaurant.address_line || restaurant.city" class="inline-flex items-center gap-1.5">
+                                    <MapPin class="h-3.5 w-3.5" /> {{ [restaurant.address_line, restaurant.city].filter(Boolean).join(', ') }}
+                                </span>
+                                <a v-if="restaurant.phone" :href="`tel:${restaurant.phone}`" class="inline-flex items-center gap-1.5 hover:underline">
+                                    <Phone class="h-3.5 w-3.5" /> {{ restaurant.phone }}
+                                </a>
+                                <a v-if="restaurant.secondary_phone" :href="`tel:${restaurant.secondary_phone}`" class="inline-flex items-center gap-1.5 hover:underline">
+                                    <Phone class="h-3.5 w-3.5" /> {{ restaurant.secondary_phone }}
+                                </a>
+                                <a v-if="restaurant.website" :href="restaurant.website" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:underline">
+                                    <Globe class="h-3.5 w-3.5" /> {{ t('rest.profile.website_url') }}
+                                </a>
+                                <a v-if="restaurant.metadata?.maps_url" :href="restaurant.metadata.maps_url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:underline">
+                                    <ExternalLink class="h-3.5 w-3.5" /> {{ t('public_menu.directions_cta') }}
+                                </a>
+                            </div>
                         </div>
                         <p class="inline-flex items-center gap-1.5 font-medium">
                             <UtensilsCrossed class="h-3.5 w-3.5" style="color: var(--menu-primary)" />

@@ -8,11 +8,15 @@ import {
     BarChart3,
     Building2,
     Calculator,
+    Check,
     ChefHat,
     ClipboardList,
+    Copy,
     CreditCard,
+    ExternalLink,
     FilePlus2,
     FileText,
+    Globe,
     History,
     Layers,
     Percent,
@@ -29,10 +33,30 @@ import {
 import RestaurantLayout from '@/components/RestaurantLayout.vue';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { api } from '@/services/api';
+import { useAuthStore } from '@/stores/auth';
 
 const { t } = useI18n();
+const auth = useAuthStore();
 const loading = ref(true);
 const data = ref<Record<string, any> | null>(null);
+const copiedSite = ref(false);
+
+const publicMenuPath = computed(() =>
+    auth.activeRestaurant?.slug ? `/m/${auth.activeRestaurant.slug}` : '/demos'
+);
+
+async function copyPublicUrl(): Promise<void> {
+    try {
+        const origin = typeof window !== 'undefined' ? window.location.origin : '';
+        await navigator.clipboard?.writeText(`${origin}${publicMenuPath.value}`);
+        copiedSite.value = true;
+        window.setTimeout(() => {
+            copiedSite.value = false;
+        }, 2000);
+    } catch {
+        // Ignore clipboard denial in non-HTTPS test runners
+    }
+}
 
 function quotaPercent(used: number, limit: number): number {
     if (!limit || limit <= 0) return 0;
@@ -100,6 +124,74 @@ onMounted(async () => {
             <SkeletonLoader v-if="loading" variant="kpis" :count="4" :dark="darkTheme" />
 
             <template v-else-if="data">
+                <!-- Live Restaurant Public Site & Digital Menu Banner -->
+                <div
+                    class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border p-5 sm:p-6"
+                    :class="
+                        darkTheme
+                            ? 'border-teal-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/40 text-white'
+                            : 'ros-glass border-teal-500/25 bg-gradient-to-br from-white via-white to-teal-50/60'
+                    "
+                >
+                    <div class="flex min-w-0 items-start gap-3.5">
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-blue-600 text-white shadow-md">
+                            <Globe class="h-6 w-6" />
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-base font-extrabold tracking-tight">{{ t('rest.dashboard_kpis.live_site_title') }}</h3>
+                                <span
+                                    v-if="auth.activeRestaurant?.slug"
+                                    class="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold"
+                                    :class="darkTheme ? 'bg-white/10 text-teal-300' : 'bg-teal-500/15 text-teal-700'"
+                                >
+                                    {{ publicMenuPath }}
+                                </span>
+                            </div>
+                            <p class="mt-1 max-w-2xl text-xs text-(--ros-text-secondary)">
+                                {{ t('rest.dashboard_kpis.live_site_desc') }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <RouterLink
+                            :to="publicMenuPath"
+                            target="_blank"
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-(--ros-primary) px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-(--ros-primary-hover)"
+                        >
+                            <ExternalLink class="h-3.5 w-3.5" />
+                            <span>{{ t('rest.dashboard_kpis.open_public_site') }}</span>
+                        </RouterLink>
+                        <button
+                            type="button"
+                            class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition"
+                            :class="darkTheme ? 'border-slate-700 bg-slate-800 text-slate-200 hover:border-teal-400' : 'border-(--ros-border) bg-white text-(--ros-text-primary) hover:border-(--ros-primary)'"
+                            @click="copyPublicUrl"
+                        >
+                            <Check v-if="copiedSite" class="h-3.5 w-3.5 text-emerald-500" />
+                            <Copy v-else class="h-3.5 w-3.5" />
+                            <span>{{ copiedSite ? t('rest.dashboard_kpis.link_copied') : t('rest.dashboard_kpis.copy_site_link') }}</span>
+                        </button>
+                        <RouterLink
+                            to="/app/menus"
+                            class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition"
+                            :class="darkTheme ? 'border-slate-700 bg-slate-800 text-slate-200 hover:border-teal-400' : 'border-(--ros-border) bg-white text-(--ros-text-primary) hover:border-(--ros-primary)'"
+                        >
+                            <Layers class="h-3.5 w-3.5 text-(--ros-primary)" />
+                            <span>{{ t('rest.dashboard_kpis.customize_website') }}</span>
+                        </RouterLink>
+                        <RouterLink
+                            to="/app/profile"
+                            class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition"
+                            :class="darkTheme ? 'border-slate-700 bg-slate-800 text-slate-200 hover:border-teal-400' : 'border-(--ros-border) bg-white text-(--ros-text-primary) hover:border-(--ros-primary)'"
+                        >
+                            <Building2 class="h-3.5 w-3.5 text-emerald-500" />
+                            <span>{{ t('rest.dashboard_kpis.edit_business_info') }}</span>
+                        </RouterLink>
+                    </div>
+                </div>
+
                 <!-- Primary Real KPIs -->
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div

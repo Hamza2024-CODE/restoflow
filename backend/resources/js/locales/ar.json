@@ -372,7 +372,14 @@
       "categories_quota": "الفئات",
       "products_quota": "المنتجات",
       "tables_quota": "الطاولات",
-      "staff_quota": "الموظفون"
+      "staff_quota": "الموظفون",
+      "live_site_title": "موقع المطعم وقائمة الطعام العامة",
+      "live_site_desc": "شارك هذا الرابط مع الزبائن أو اربطه برموز QR على الطاولات لتصل الطلبات مباشرة إلى المطبخ والكاشير.",
+      "open_public_site": "عرض موقع المطعم المباشر",
+      "copy_site_link": "نسخ الرابط",
+      "link_copied": "تم نسخ الرابط",
+      "customize_website": "تصميم الموقع عبر Menu Studio",
+      "edit_business_info": "تعديل المعلومات والأوقات"
     },
     "catalog": {
       "search_placeholder": "ابحث باسم المنتج أو الرمز...",
@@ -474,7 +481,15 @@
         "friday": "الجمعة",
         "saturday": "السبت",
         "sunday": "الأحد"
-      }
+      },
+      "secondary_phone": "رقم هاتف إضافي / ثابت",
+      "website_url": "الموقع الإلكتروني",
+      "cuisine_type": "التخصص ونوع المطبخ",
+      "instagram_url": "رابط حساب إنستغرام",
+      "facebook_url": "رابط صفحة فيسبوك",
+      "maps_url": "رابط خريطة الموقع Google Maps",
+      "public_preview_title": "معاينة البطاقة التعريفية للمطعم",
+      "view_live_site": "فتح الصفحة العامة للمطعم"
     },
     "settings": {
       "tax_rate_bps": "نسبة الضريبة (نقاط أساس، 1900 = 19%)",
@@ -670,7 +685,17 @@
     "contact_info": "بيانات المطعم",
     "powered_by": "مدعوم بواسطة Restaurant OS",
     "promo_default_title": "يُحضّر طازجا اليوم",
-    "promo_default_subtitle": "استمتع بتشكيلة أطباق مختارة بعناية من فريق مطبخنا."
+    "promo_default_subtitle": "استمتع بتشكيلة أطباق مختارة بعناية من فريق مطبخنا.",
+    "open_now": "مفتوح الآن",
+    "closed_now": "مغلق حالياً",
+    "hours_title": "مواقيت العمل ومعلومات التواصل",
+    "call_restaurant": "اتصال",
+    "secondary_phone_label": "الهاتف الثابت / الحجز",
+    "directions_cta": "عرض الموقع على الخريطة",
+    "instagram_label": "إنستغرام",
+    "facebook_label": "فيسبوك",
+    "about_place": "معلومات المطعم وبيانات التواصل",
+    "today_hours": "أوقات العمل"
   },
   "tables": {
     "title": "الصالات والطاولات",
@@ -854,7 +879,15 @@
     "alert_urgent_order": "طلب عاجل يتطلب انتباها فوريا",
     "alert_delayed_order": "تجاوز وقت التحضير المستهدف",
     "incomplete_items_warning": "أكمل جميع الأصناف أولا أو استخدم صلاحية التجاوز",
-    "cancel_prompt": "سبب إلغاء الطلب من المطبخ"
+    "cancel_prompt": "سبب إلغاء الطلب من المطبخ",
+    "search_placeholder": "ابحث برقم الطلب أو الطاولة أو الزبون...",
+    "view_all_columns": "لوحة 4 مراحل كاملة",
+    "view_focus_column": "تركيز على مرحلة",
+    "pipeline_hint": "سير العمل: طلب جديد -> مؤكد -> قيد التحضير -> جاهز -> تم التقديم",
+    "quick_nav": "القائمة",
+    "tickets_shown": "{count} طلبات",
+    "open_pos": "فتح الكاشير POS",
+    "clear_filters": "مسح التصفية"
   },
   "pos": {
     "brand_title": "RestoFlow POS",
@@ -960,7 +993,18 @@
     "register_col": "الصندوق",
     "refund_num": "مرتجع #",
     "no_held_carts": "لا توجد سلال معلقة.",
-    "minor_suffix": "فرعي"
+    "minor_suffix": "فرعي",
+    "open_nav": "القائمة الجانبية",
+    "pickup_mode": "استلام",
+    "tables_visual_title": "اختر الطاولة مباشرة",
+    "guests_cap": "{count} مقاعد",
+    "table_free": "متاحة",
+    "search_shortcut": "ابحث باسم الطبق أو الرمز SKU...",
+    "categories_label": "أقسام القائمة",
+    "items_in_cart": "{count} أصناف",
+    "quick_open_shift": "فتح وردية الصندوق",
+    "shift_cashier_note": "وردية الصندوق نشطة",
+    "open_kds": "شاشة المطبخ KDS"
   },
   "invoices": {
     "title": "فواتير الزبائن",

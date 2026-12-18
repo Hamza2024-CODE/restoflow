@@ -372,7 +372,14 @@
       "categories_quota": "Categories",
       "products_quota": "Produits",
       "tables_quota": "Tables",
-      "staff_quota": "Employes"
+      "staff_quota": "Employes",
+      "live_site_title": "Votre Site Public & Menu Digital",
+      "live_site_desc": "Partagez ce lien avec vos clients et liez-le aux QR des tables. Chaque commande arrive en Cuisine & Caisse.",
+      "open_public_site": "Voir le Site du Restaurant",
+      "copy_site_link": "Copier le Lien",
+      "link_copied": "Lien copie",
+      "customize_website": "Personnaliser via Menu Studio",
+      "edit_business_info": "Modifier Infos & Horaires"
     },
     "catalog": {
       "search_placeholder": "Rechercher produit ou SKU...",
@@ -474,7 +481,15 @@
         "friday": "Vendredi",
         "saturday": "Samedi",
         "sunday": "Dimanche"
-      }
+      },
+      "secondary_phone": "Telephone Secondaire / Fixe",
+      "website_url": "Site Web",
+      "cuisine_type": "Type de Cuisine / Specialite",
+      "instagram_url": "Lien Instagram",
+      "facebook_url": "Lien Facebook",
+      "maps_url": "Lien Google Maps / Itineraire",
+      "public_preview_title": "Apercu Fiche Publique Restaurant",
+      "view_live_site": "Ouvrir le Site Public"
     },
     "settings": {
       "tax_rate_bps": "Taux TVA (points de base, 1900 = 19%)",
@@ -670,7 +685,17 @@
     "contact_info": "Coordonnees",
     "powered_by": "Propulse par Restaurant OS",
     "promo_default_title": "Prepare Frais Aujourd hui",
-    "promo_default_subtitle": "Decouvrez les specialites du jour concoctees par notre cuisine."
+    "promo_default_subtitle": "Decouvrez les specialites du jour concoctees par notre cuisine.",
+    "open_now": "Ouvert",
+    "closed_now": "Ferme",
+    "hours_title": "Horaires & Coordonnees",
+    "call_restaurant": "Appeler",
+    "secondary_phone_label": "Telephone Fixe",
+    "directions_cta": "Itineraire",
+    "instagram_label": "Instagram",
+    "facebook_label": "Facebook",
+    "about_place": "Informations du Restaurant & Contact",
+    "today_hours": "Horaires"
   },
   "tables": {
     "title": "Salles & Tables",
@@ -854,7 +879,15 @@
     "alert_urgent_order": "Commande urgente en attente",
     "alert_delayed_order": "Delai de preparation depasse",
     "incomplete_items_warning": "Terminez tous les articles ou utilisez le forcage manager",
-    "cancel_prompt": "Motif d annulation cuisine"
+    "cancel_prompt": "Motif d annulation cuisine",
+    "search_placeholder": "Rechercher N° commande, table ou client...",
+    "view_all_columns": "Tableau 4 Etapes",
+    "view_focus_column": "Vue Ciblee",
+    "pipeline_hint": "Flux: Nouveau -> Confirme -> En Preparation -> Pret -> Servi",
+    "quick_nav": "Menu Portail",
+    "tickets_shown": "{count} commandes",
+    "open_pos": "Ouvrir Caisse POS",
+    "clear_filters": "Reinitialiser"
   },
   "pos": {
     "brand_title": "RestoFlow POS",
@@ -960,7 +993,18 @@
     "register_col": "Caisse",
     "refund_num": "Remboursement #",
     "no_held_carts": "Aucun panier en attente.",
-    "minor_suffix": "mineur"
+    "minor_suffix": "mineur",
+    "open_nav": "Menu Portail",
+    "pickup_mode": "Retrait",
+    "tables_visual_title": "Choisir une Table",
+    "guests_cap": "{count} pl.",
+    "table_free": "Libre",
+    "search_shortcut": "Rechercher un plat ou SKU...",
+    "categories_label": "Categories du Menu",
+    "items_in_cart": "{count} articles",
+    "quick_open_shift": "Ouvrir la Caisse",
+    "shift_cashier_note": "Session caisse ouverte",
+    "open_kds": "Ecran Cuisine"
   },
   "invoices": {
     "title": "Factures Clients",

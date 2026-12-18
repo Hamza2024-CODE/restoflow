@@ -9,19 +9,23 @@ import {
     Layers,
     MonitorPlay,
     Plus,
+    Search,
     Trash2,
     WifiOff,
     X,
 } from 'lucide-vue-next';
 import { api } from '@/services/api';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
+import type {
+    KdsColumnKey,
+    KdsPriorityLevel,
+    KitchenBoardPayload,
+    KitchenMetricsPayload,
+    KitchenOrderTicket,
+    KitchenStationManageRecord,
+} from '@/services/kitchenService';
 import {
     kitchenService,
-    type KdsPriorityLevel,
-    type KitchenBoardPayload,
-    type KitchenMetricsPayload,
-    type KitchenOrderTicket,
-    type KitchenStationManageRecord,
 } from '@/services/kitchenService';
 import { useAuthStore } from '@/stores/auth';
 import { useKitchenPolling } from '@/composables/useKitchenPolling';
@@ -55,6 +59,8 @@ const fullscreenBanner = ref('');
 const selectedStationUuid = ref('');
 const filterOrderType = ref<'' | 'dine_in' | 'takeaway' | 'pickup'>('');
 const filterPriority = ref<'' | KdsPriorityLevel>('');
+const ticketSearch = ref('');
+const focusedColumn = ref<KdsColumnKey | null>(null);
 
 const board = ref<KitchenBoardPayload | null>(null);
 const metrics = ref<KitchenMetricsPayload | null>(null);
@@ -102,6 +108,28 @@ const canCancelOrders = computed(() => hasPerm('kitchen.manage'));
 const canManageStations = computed(() => hasPerm('kitchen.stations.manage') || hasPerm('kitchen.manage'));
 const canViewMetrics = computed(() => hasPerm('kitchen.metrics.view') || hasPerm('kitchen.manage') || hasPerm('kitchen.orders.view'));
 const canReturnToManager = computed(() => hasPerm('restaurant.dashboard.view'));
+const canOpenPos = computed(() => hasPerm('pos.view') || hasPerm('pos.sell'));
+
+const filteredColumns = computed(() => {
+    const raw = board.value?.columns;
+    if (!raw) return null;
+    const q = ticketSearch.value.trim().toLowerCase();
+    if (!q) return raw;
+    const matchTicket = (tk: KitchenOrderTicket): boolean => {
+        if ((tk.order_number || '').toLowerCase().includes(q)) return true;
+        if ((tk.table_label || '').toLowerCase().includes(q)) return true;
+        if ((tk.customer_name || '').toLowerCase().includes(q)) return true;
+        return tk.items.some((it) =>
+            [it.product_name?.en, it.product_name?.fr, it.product_name?.ar].filter(Boolean).join(' ').toLowerCase().includes(q)
+        );
+    };
+    return {
+        new: (raw.new || []).filter(matchTicket),
+        confirmed: (raw.confirmed || []).filter(matchTicket),
+        preparing: (raw.preparing || []).filter(matchTicket),
+        ready: (raw.ready || []).filter(matchTicket),
+    };
+});
 
 const restaurantName = computed(() => {
     const rest = auth.activeRestaurant;
@@ -505,6 +533,7 @@ onBeforeUnmount(() => {
             :audio-unlocked="sound.audioUnlocked.value"
             :audio-supported="sound.audioSupported.value"
             :can-return-to-manager="canReturnToManager"
+            :can-open-pos="canOpenPos"
             @toggle-sound="sound.toggle()"
             @toggle-theme="toggleTheme"
             @toggle-density="toggleDensity"
@@ -581,8 +610,8 @@ onBeforeUnmount(() => {
                 :dark-mode="darkMode"
             />
 
-            <!-- Station Selector + Secondary Controls -->
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Station Selector + Search + Stage Focus Controls -->
+            <div class="space-y-3 rounded-2xl border p-3.5" :class="darkMode ? 'border-white/10 bg-slate-900/75' : 'border-(--ros-border) bg-white'">
                 <KitchenStationSelector
                     :stations="board?.stations || []"
                     :selected-station-uuid="selectedStationUuid"
@@ -592,50 +621,94 @@ onBeforeUnmount(() => {
                     @open-manage="openStationsManager"
                 />
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="inline-flex items-center gap-1.5">
-                        <Filter class="h-3.5 w-3.5 opacity-60" />
-                        <select
-                            v-model="filterOrderType"
-                            :aria-label="t('kds.filter_all_types')"
-                            class="rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
-                            :class="darkMode ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white text-slate-800'"
-                        >
-                            <option value="">{{ t('kds.filter_all_types') }}</option>
-                            <option value="dine_in">{{ t('orders.type_dine_in') }}</option>
-                            <option value="takeaway">{{ t('orders.type_takeaway') }}</option>
-                            <option value="pickup">{{ t('orders.type_pickup') }}</option>
-                        </select>
+                <div class="flex flex-wrap items-center justify-between gap-2.5 border-t pt-3" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
+                    <div class="relative min-w-56 flex-1 sm:max-w-xs">
+                        <Search class="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-55" />
+                        <input
+                            v-model="ticketSearch"
+                            type="search"
+                            :placeholder="t('kds.search_placeholder')"
+                            class="w-full rounded-xl border py-2 ps-9 pe-3 text-xs outline-none transition"
+                            :class="darkMode ? 'border-slate-700 bg-slate-950 text-white focus:border-(--ros-primary)' : 'border-(--ros-border) bg-slate-50 text-slate-900 focus:border-(--ros-primary)'"
+                        />
                     </div>
 
-                    <select
-                        v-model="filterPriority"
-                        :aria-label="t('kds.filter_all_priorities')"
-                        class="rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
-                        :class="darkMode ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white text-slate-800'"
-                    >
-                        <option value="">{{ t('kds.filter_all_priorities') }}</option>
-                        <option value="urgent">{{ t('kds.priority_urgent') }}</option>
-                        <option value="high">{{ t('kds.priority_high') }}</option>
-                        <option value="normal">{{ t('kds.priority_normal') }}</option>
-                    </select>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button
+                            type="button"
+                            class="rounded-xl border px-2.5 py-1.5 text-xs font-bold transition"
+                            :class="
+                                focusedColumn === null
+                                    ? 'border-(--ros-primary) bg-(--ros-primary) text-white'
+                                    : darkMode ? 'border-slate-700 bg-slate-800 text-slate-300' : 'border-slate-200 bg-slate-50 text-slate-700'
+                            "
+                            @click="focusedColumn = null"
+                        >
+                            {{ t('kds.view_all_columns') }}
+                        </button>
+                        <button
+                            v-for="col in (['new', 'confirmed', 'preparing', 'ready'] as const)"
+                            :key="col"
+                            type="button"
+                            class="rounded-xl border px-2.5 py-1.5 text-xs font-bold transition"
+                            :class="
+                                focusedColumn === col
+                                    ? 'border-(--ros-primary) bg-(--ros-primary) text-white'
+                                    : darkMode ? 'border-slate-700 bg-slate-800 text-slate-300' : 'border-slate-200 bg-slate-50 text-slate-700'
+                            "
+                            @click="focusedColumn = focusedColumn === col ? null : col"
+                        >
+                            {{ t(`kds.col_${col}`) }}
+                        </button>
+                    </div>
 
-                    <button
-                        type="button"
-                        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition"
-                        :class="
-                            autoScroll
-                                ? 'border-(--ros-primary) bg-(--ros-primary) text-white'
-                                : darkMode
-                                  ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
-                                  : 'border-(--ros-border) bg-white text-slate-700 hover:bg-slate-50'
-                        "
-                        @click="toggleAutoScroll"
-                    >
-                        <MonitorPlay class="h-3.5 w-3.5" />
-                        <span>{{ t('kds.auto_scroll') }}</span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center gap-1.5">
+                            <Filter class="h-3.5 w-3.5 opacity-60" />
+                            <select
+                                v-model="filterOrderType"
+                                :aria-label="t('kds.filter_all_types')"
+                                class="rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
+                                :class="darkMode ? 'border-slate-700 bg-slate-950 text-slate-100' : 'border-(--ros-border) bg-slate-50 text-slate-800'"
+                            >
+                                <option value="">{{ t('kds.filter_all_types') }}</option>
+                                <option value="dine_in">{{ t('orders.type_dine_in') }}</option>
+                                <option value="takeaway">{{ t('orders.type_takeaway') }}</option>
+                                <option value="pickup">{{ t('orders.type_pickup') }}</option>
+                            </select>
+                        </div>
+
+                        <select
+                            v-model="filterPriority"
+                            :aria-label="t('kds.filter_all_priorities')"
+                            class="rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
+                            :class="darkMode ? 'border-slate-700 bg-slate-950 text-slate-100' : 'border-(--ros-border) bg-slate-50 text-slate-800'"
+                        >
+                            <option value="">{{ t('kds.filter_all_priorities') }}</option>
+                            <option value="urgent">{{ t('kds.priority_urgent') }}</option>
+                            <option value="high">{{ t('kds.priority_high') }}</option>
+                            <option value="normal">{{ t('kds.priority_normal') }}</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition"
+                            :class="
+                                autoScroll
+                                    ? 'border-(--ros-primary) bg-(--ros-primary) text-white'
+                                    : darkMode
+                                      ? 'border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-800'
+                                      : 'border-(--ros-border) bg-slate-50 text-slate-700 hover:bg-slate-100'
+                            "
+                            @click="toggleAutoScroll"
+                        >
+                            <MonitorPlay class="h-3.5 w-3.5" />
+                            <span>{{ t('kds.auto_scroll') }}</span>
+                        </button>
+                    </div>
                 </div>
+
+                <p class="text-[11px] font-medium opacity-65">{{ t('kds.pipeline_hint') }}</p>
             </div>
 
             <!-- Loading State -->
@@ -643,8 +716,9 @@ onBeforeUnmount(() => {
 
             <!-- Main Kitchen Columns Board -->
             <KitchenBoard
-                v-else-if="board"
-                :columns="board.columns"
+                v-else-if="filteredColumns"
+                :columns="filteredColumns"
+                :focused-column="focusedColumn"
                 :auto-scroll="autoScroll"
                 :dark-mode="darkMode"
                 :density="density"

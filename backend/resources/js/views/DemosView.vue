@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Clock, Monitor, Smartphone, Tablet, Utensils } from 'lucide-vue-next';
+import { Clock, ExternalLink, MapPin, Monitor, Phone, Smartphone, Tablet, Utensils } from 'lucide-vue-next';
 import PublicLayout from '@/components/PublicLayout.vue';
 import SkeletonLoader from '@/components/SkeletonLoader.vue';
 import { useScrollEffects } from '@/composables/useScrollEffects';
@@ -16,6 +16,7 @@ interface DemoProduct {
     base_price_minor: number;
     prep_time_minutes: number | null;
     tags: string[];
+    images?: Array<{ path: string; is_primary?: boolean }>;
     variations: Array<{ id: number; name: LocalizedText; price_minor: number }>;
     extras: Array<{ id: number; name: LocalizedText; price_minor: number }>;
 }
@@ -25,9 +26,21 @@ interface DemoRestaurant {
     name: string;
     slug: string;
     city: string | null;
+    address_line?: string | null;
+    phone?: string | null;
+    secondary_phone?: string | null;
     currency_code: string;
     translations: Record<string, { name?: string; description?: string }> | null;
     categories: Array<{ id: number; name: LocalizedText; description: LocalizedText; products: DemoProduct[] }>;
+}
+
+function productPhotoUrl(product: DemoProduct, idx: number): string {
+    const raw = product.images?.[0]?.path;
+    if (raw) {
+        if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/')) return raw;
+        return `/storage/${raw}`;
+    }
+    return idx % 2 === 0 ? '/images/dish-lamb-platter.jpg' : '/images/dish-mezze-feast.jpg';
 }
 
 const { t, locale } = useI18n();
@@ -123,9 +136,26 @@ onMounted(async () => {
 
             <SkeletonLoader v-if="loading" variant="detail" class="mt-8" />
 
+            <div v-if="!loading && restaurants.length > 1" class="mt-6 flex flex-wrap gap-2">
+                <button
+                    v-for="rest in restaurants"
+                    :key="rest.id"
+                    type="button"
+                    class="rounded-full px-4 py-2 text-xs font-bold transition"
+                    :class="
+                        activeRestaurant?.id === rest.id
+                            ? 'bg-[#0F172A] text-white shadow-sm'
+                            : 'ros-glass-pill text-(--ros-text-primary) hover:border-(--ros-primary)'
+                    "
+                    @click="selectedRestaurantId = rest.id; selectedCategoryId = null"
+                >
+                    {{ rest.translations?.[locale]?.name || rest.name }}
+                </button>
+            </div>
+
             <div
-                v-else-if="activeRestaurant"
-                class="ros-glass scroll-reveal mx-auto mt-8 rounded-3xl p-6 transition-all"
+                v-if="loading === false && activeRestaurant"
+                class="ros-glass scroll-reveal mx-auto mt-6 rounded-3xl p-6 transition-all"
                 :class="viewportMode === 'mobile' ? 'max-w-sm' : viewportMode === 'tablet' ? 'max-w-2xl' : 'w-full'"
             >
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-(--ros-border) pb-5">
@@ -134,11 +164,28 @@ onMounted(async () => {
                             <Utensils class="h-5 w-5" />
                         </span>
                         <div>
-                            <h2 class="text-lg font-bold text-(--ros-text-primary)">
-                                {{ activeRestaurant.translations?.[locale]?.name || activeRestaurant.name }}
-                            </h2>
-                            <p class="text-xs text-(--ros-text-secondary)">
-                                {{ activeRestaurant.translations?.[locale]?.description }} — {{ activeRestaurant.city }}
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-lg font-bold text-(--ros-text-primary)">
+                                    {{ activeRestaurant.translations?.[locale]?.name || activeRestaurant.name }}
+                                </h2>
+                                <RouterLink
+                                    :to="`/m/${activeRestaurant.slug}`"
+                                    class="inline-flex items-center gap-1 rounded-full bg-(--ros-primary)/15 px-2.5 py-0.5 text-[11px] font-bold text-(--ros-primary) hover:bg-(--ros-primary) hover:text-white"
+                                >
+                                    <ExternalLink class="h-3 w-3" />
+                                    <span>{{ t('rest.dashboard_kpis.open_public_site') }}</span>
+                                </RouterLink>
+                            </div>
+                            <p class="mt-0.5 text-xs text-(--ros-text-secondary)">
+                                {{ activeRestaurant.translations?.[locale]?.description }}
+                                <span v-if="activeRestaurant.address_line || activeRestaurant.city" class="ms-2 inline-flex items-center gap-1">
+                                    <MapPin class="h-3 w-3" />
+                                    {{ [activeRestaurant.address_line, activeRestaurant.city].filter(Boolean).join(', ') }}
+                                </span>
+                                <span v-if="activeRestaurant.phone" class="ms-2 inline-flex items-center gap-1 font-mono">
+                                    <Phone class="h-3 w-3" />
+                                    {{ activeRestaurant.phone }}
+                                </span>
                             </p>
                         </div>
                     </div>
@@ -182,7 +229,7 @@ onMounted(async () => {
                                 @click="selectedProduct = product"
                             >
                                 <img
-                                    :src="pIdx % 2 === 0 ? '/images/dish-lamb-platter.jpg' : '/images/dish-mezze-feast.jpg'"
+                                    :src="productPhotoUrl(product, pIdx)"
                                     :alt="pick(product.name)"
                                     class="aspect-video w-full object-cover"
                                 />

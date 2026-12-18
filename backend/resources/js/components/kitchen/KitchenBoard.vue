@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import KitchenColumn from '@/components/kitchen/KitchenColumn.vue';
 import type { KdsColumnKey, KitchenBoardPayload } from '@/services/kitchenService';
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         columns: KitchenBoardPayload['columns'];
+        focusedColumn?: KdsColumnKey | null;
         autoScroll: boolean;
         darkMode: boolean;
         density: 'comfortable' | 'compact';
@@ -18,6 +20,7 @@ withDefaults(
         busyItemId?: number | null;
     }>(),
     {
+        focusedColumn: null,
         serverOffsetMs: 0,
         busyOrderUuid: null,
         busyItemId: null,
@@ -36,12 +39,18 @@ const emit = defineEmits<{
 }>();
 
 const columnOrder: KdsColumnKey[] = ['new', 'confirmed', 'preparing', 'ready'];
+const visibleColumns = computed(() =>
+    props.focusedColumn ? columnOrder.filter((c) => c === props.focusedColumn) : columnOrder
+);
 </script>
 
 <template>
-    <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4 2xl:gap-4">
+    <div
+        class="grid gap-3 2xl:gap-4"
+        :class="focusedColumn ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4'"
+    >
         <KitchenColumn
-            v-for="colKey in columnOrder"
+            v-for="colKey in visibleColumns"
             :key="colKey"
             :column-key="colKey"
             :tickets="columns[colKey] || []"

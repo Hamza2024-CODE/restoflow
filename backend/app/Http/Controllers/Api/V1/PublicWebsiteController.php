@@ -31,6 +31,7 @@ class PublicWebsiteController extends Controller
             ->with([
                 'categories' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order'),
                 'categories.products' => fn ($q) => $q->where('is_available', true)->orderBy('sort_order'),
+                'categories.products.images' => fn ($q) => $q->orderByDesc('is_primary')->orderBy('sort_order'),
                 'categories.products.variations' => fn ($q) => $q->where('is_available', true)->orderBy('sort_order'),
                 'categories.products.extras' => fn ($q) => $q->where('is_available', true)->orderBy('sort_order'),
                 'menus' => fn ($q) => $q->where('is_active', true),
@@ -44,10 +45,21 @@ class PublicWebsiteController extends Controller
                     'slug' => $restaurant->slug,
                     'name' => $restaurant->name,
                     'translations' => $restaurant->translations,
+                    'cover_path' => $restaurant->cover_path,
+                    'logo_path' => $restaurant->logo_path,
+                    'address_line' => $restaurant->address_line,
                     'city' => $restaurant->city,
+                    'phone' => $restaurant->phone,
+                    'secondary_phone' => $restaurant->secondary_phone,
                     'currency_code' => $restaurant->currency_code,
                     'default_locale' => $restaurant->default_locale,
                     'opening_hours' => $restaurant->opening_hours,
+                    'metadata' => [
+                        'cuisine_type' => $restaurant->metadata['cuisine_type'] ?? null,
+                        'instagram_url' => $restaurant->metadata['instagram_url'] ?? null,
+                        'facebook_url' => $restaurant->metadata['facebook_url'] ?? null,
+                        'maps_url' => $restaurant->metadata['maps_url'] ?? null,
+                    ],
                     'categories' => $restaurant->categories->map(fn ($cat) => [
                         'id' => $cat->id,
                         'name' => $cat->name,
@@ -62,6 +74,10 @@ class PublicWebsiteController extends Controller
                             'calories' => $prod->calories,
                             'tags' => $prod->tags ?? [],
                             'is_featured' => $prod->is_featured,
+                            'images' => $prod->images->map(fn ($img) => [
+                                'path' => $img->path,
+                                'is_primary' => (bool) $img->is_primary,
+                            ]),
                             'variations' => $prod->variations->map(fn ($v) => [
                                 'id' => $v->id,
                                 'name' => $v->name,

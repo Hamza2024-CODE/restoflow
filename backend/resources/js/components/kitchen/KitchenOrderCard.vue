@@ -115,11 +115,20 @@ const createdAtText = computed(() => {
 
 <template>
     <article
-        class="flex flex-col rounded-2xl border shadow-sm transition"
+        class="flex flex-col rounded-2xl border border-s-4 shadow-md transition"
         :class="[
-            compact ? 'gap-2.5 p-3' : 'gap-3 p-4',
+            compact ? 'gap-2.5 p-3' : 'gap-3.5 p-4',
+            ticket.priority === 'urgent' || ticket.is_delayed
+                ? 'border-s-red-500'
+                : ticket.column === 'new'
+                  ? 'border-s-blue-500'
+                  : ticket.column === 'confirmed'
+                    ? 'border-s-cyan-500'
+                    : ticket.column === 'preparing'
+                      ? 'border-s-amber-500'
+                      : 'border-s-emerald-500',
             priorityMeta.border,
-            darkMode ? 'bg-slate-950 text-slate-100' : 'bg-white text-slate-900',
+            darkMode ? 'bg-slate-950/95 text-slate-100' : 'bg-white text-slate-900',
         ]"
     >
         <!-- Ticket Top Header -->

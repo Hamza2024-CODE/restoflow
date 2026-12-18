@@ -69,6 +69,7 @@ const { t, locale } = useI18n();
 const confirmClear = ref(false);
 
 const selectedTable = computed(() => props.tables.find((tb) => tb.id === props.tableId) || null);
+const totalItemsCount = computed(() => props.items.reduce((sum, it) => sum + it.quantity, 0));
 
 function tableLabel(tb: any): string {
     const loc = locale.value as LocaleCode;
@@ -88,12 +89,17 @@ function handleClearClick(): void {
 
 <template>
     <aside
-        class="flex flex-col rounded-2xl border p-4"
-        :class="darkMode ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-(--ros-border) bg-white text-slate-900'"
+        class="flex flex-col rounded-3xl border p-5 shadow-xl lg:sticky lg:top-4"
+        :class="darkMode ? 'border-white/10 bg-slate-900/95 text-slate-100 shadow-slate-950/50' : 'border-(--ros-border) bg-white text-slate-900 shadow-slate-200/70'"
     >
         <!-- Header & Hold/Clear Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
-            <h2 class="text-base font-extrabold">{{ t('pos.cart_title') }}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3.5" :class="darkMode ? 'border-slate-800' : 'border-slate-200'">
+            <div class="flex items-center gap-2">
+                <h2 class="text-base font-extrabold">{{ t('pos.cart_title') }}</h2>
+                <span v-if="totalItemsCount > 0" class="rounded-full bg-(--ros-primary)/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-(--ros-primary)">
+                    {{ t('pos.items_in_cart', { count: totalItemsCount }) }}
+                </span>
+            </div>
 
             <div class="flex items-center gap-1.5">
                 <button
@@ -164,12 +170,39 @@ function handleClearClick(): void {
             </button>
         </div>
 
-        <!-- Table Selection (Dine-in) -->
+        <!-- Table Selection (Dine-in Visual Grid + Accessible Select) -->
         <div v-if="orderType === 'dine_in'" class="mt-3 space-y-2">
+            <div v-if="tables.length" class="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                <button
+                    v-for="tb in tables"
+                    :key="tb.id"
+                    type="button"
+                    :disabled="tb.status === 'disabled' || tb.status === 'reserved'"
+                    class="flex flex-col items-start rounded-xl border px-2.5 py-2 text-start text-[11px] transition disabled:cursor-not-allowed disabled:opacity-45"
+                    :class="
+                        tableId === tb.id
+                            ? 'border-(--ros-primary) bg-(--ros-primary)/15 font-bold text-(--ros-primary)'
+                            : darkMode
+                              ? 'border-slate-800 bg-slate-950 text-slate-200 hover:border-slate-600'
+                              : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300'
+                    "
+                    @click="emit('update:tableId', tb.id)"
+                >
+                    <span class="flex w-full items-center justify-between gap-1 font-mono font-extrabold">
+                        <span>{{ tb.code }}</span>
+                        <span
+                            class="h-2 w-2 rounded-full"
+                            :class="tb.status === 'available' ? 'bg-emerald-500' : tb.status === 'occupied' ? 'bg-amber-500' : 'bg-slate-400'"
+                        />
+                    </span>
+                    <span class="truncate text-[10px] opacity-75">{{ t('pos.guests_cap', { count: tb.capacity || 4 }) }}</span>
+                </button>
+            </div>
+
             <select
                 :value="tableId ?? ''"
                 :aria-label="t('pos.select_table')"
-                class="w-full rounded-xl border px-3 py-2.5 text-xs font-semibold outline-none"
+                class="w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none"
                 :class="darkMode ? 'border-slate-700 bg-slate-950 text-white' : 'border-(--ros-border) bg-slate-50 text-slate-900'"
                 @change="emit('update:tableId', ($event.target as HTMLSelectElement).value ? Number(($event.target as HTMLSelectElement).value) : null)"
             >

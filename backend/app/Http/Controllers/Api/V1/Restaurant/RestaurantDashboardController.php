@@ -58,7 +58,16 @@ class RestaurantDashboardController extends Controller
             'default_locale' => ['sometimes', Rule::in(SupportedLocale::values())],
             'timezone' => ['sometimes', 'timezone:all'],
             'opening_hours' => ['sometimes', 'array'],
+            'metadata' => ['sometimes', 'array'],
+            'metadata.cuisine_type' => ['nullable', 'string', 'max:120'],
+            'metadata.instagram_url' => ['nullable', 'url', 'max:255'],
+            'metadata.facebook_url' => ['nullable', 'url', 'max:255'],
+            'metadata.maps_url' => ['nullable', 'url', 'max:255'],
         ]);
+
+        if (array_key_exists('metadata', $validated) && is_array($restaurant->metadata)) {
+            $validated['metadata'] = array_merge($restaurant->metadata, $validated['metadata']);
+        }
 
         $updated = $this->service->updateProfile($restaurant, $validated, $request->user(), $request);
 

@@ -145,8 +145,11 @@ describe('Architectural Tree Sidebar, Fullscreen Toggle & Full EN/FR/AR Localiza
         expect(fsBtn.exists()).toBe(true);
         expect(fsBtn.text()).toContain('Fullscreen');
 
-        // Dashboard renders all module quick links (POS, Kitchen, Menu Studio, Signage, Invoices, Catalog, etc.)
+        // Dashboard renders all module quick links & public restaurant site card
         const text = wrapper.text();
+        expect(text).toContain('Your Live Website & Public Menu');
+        expect(text).toContain('/m/dar-el-yasmine');
+        expect(text).toContain('Open Restaurant Site');
         expect(text).toContain('All Platform Modules');
         expect(text).toContain('RestoFlow POS');
         expect(text).toContain('RestoFlow Kitchen');

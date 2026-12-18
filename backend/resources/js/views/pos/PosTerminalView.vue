@@ -330,7 +330,7 @@ onMounted(async () => {
             @toggle-theme="toggleTheme"
         />
 
-        <main class="mx-auto max-w-[2000px] space-y-4 px-4 py-4 lg:px-6 print:hidden">
+        <main class="mx-auto max-w-[2000px] space-y-4 px-3 py-4 lg:px-6 print:hidden">
             <!-- Shift Requirement Banner -->
             <div
                 v-if="catalog?.settings.pos_require_open_register && !activeSession"

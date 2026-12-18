@@ -372,7 +372,14 @@
       "categories_quota": "Categories",
       "products_quota": "Products",
       "tables_quota": "Tables",
-      "staff_quota": "Team Members"
+      "staff_quota": "Team Members",
+      "live_site_title": "Your Live Website & Public Menu",
+      "live_site_desc": "Share this page with guests or link it to table QR codes. Customer orders flow straight to Kitchen & POS.",
+      "open_public_site": "Open Restaurant Site",
+      "copy_site_link": "Copy URL",
+      "link_copied": "URL copied",
+      "customize_website": "Customize in Menu Studio",
+      "edit_business_info": "Edit Profile & Hours"
     },
     "catalog": {
       "search_placeholder": "Search products or SKU...",
@@ -474,7 +481,15 @@
         "friday": "Friday",
         "saturday": "Saturday",
         "sunday": "Sunday"
-      }
+      },
+      "secondary_phone": "Secondary / Landline Phone",
+      "website_url": "Website URL",
+      "cuisine_type": "Cuisine & Specialty",
+      "instagram_url": "Instagram Profile URL",
+      "facebook_url": "Facebook Page URL",
+      "maps_url": "Google Maps Link",
+      "public_preview_title": "Public Info Card Preview",
+      "view_live_site": "Preview Live Public Page"
     },
     "settings": {
       "tax_rate_bps": "Tax Rate (Basis Points, 1900 = 19%)",
@@ -670,7 +685,17 @@
     "contact_info": "Restaurant Details",
     "powered_by": "Powered by Restaurant OS",
     "promo_default_title": "Freshly Prepared Today",
-    "promo_default_subtitle": "Explore seasonal specialties crafted by our kitchen team."
+    "promo_default_subtitle": "Explore seasonal specialties crafted by our kitchen team.",
+    "open_now": "Open Now",
+    "closed_now": "Closed Now",
+    "hours_title": "Opening Hours & Info",
+    "call_restaurant": "Call",
+    "secondary_phone_label": "Landline / Booking",
+    "directions_cta": "Get Directions",
+    "instagram_label": "Instagram",
+    "facebook_label": "Facebook",
+    "about_place": "Restaurant Details & Contacts",
+    "today_hours": "Hours"
   },
   "tables": {
     "title": "Floor Zones & Tables",
@@ -854,7 +879,15 @@
     "alert_urgent_order": "Urgent order requires attention",
     "alert_delayed_order": "Delayed order threshold exceeded",
     "incomplete_items_warning": "Complete all items first or authorize override",
-    "cancel_prompt": "Reason for kitchen cancellation"
+    "cancel_prompt": "Reason for kitchen cancellation",
+    "search_placeholder": "Search ticket #, table, or customer...",
+    "view_all_columns": "4-Stage Board",
+    "view_focus_column": "Single Stage Focus",
+    "pipeline_hint": "Workflow: New -> Confirmed -> Preparing -> Ready -> Served",
+    "quick_nav": "Navigation",
+    "tickets_shown": "{count} tickets",
+    "open_pos": "Open POS",
+    "clear_filters": "Reset Filters"
   },
   "pos": {
     "brand_title": "RestoFlow POS",
@@ -960,7 +993,18 @@
     "register_col": "Register",
     "refund_num": "Refund #",
     "no_held_carts": "No held carts.",
-    "minor_suffix": "minor"
+    "minor_suffix": "minor",
+    "open_nav": "Portal Menu",
+    "pickup_mode": "Pickup",
+    "tables_visual_title": "Select Table",
+    "guests_cap": "{count} seats",
+    "table_free": "Free",
+    "search_shortcut": "Search name or SKU...",
+    "categories_label": "Menu Categories",
+    "items_in_cart": "{count} items",
+    "quick_open_shift": "Open Register Now",
+    "shift_cashier_note": "Cashier shift active",
+    "open_kds": "Kitchen Screen"
   },
   "invoices": {
     "title": "Customer Invoices",
