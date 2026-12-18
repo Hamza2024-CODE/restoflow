@@ -28,7 +28,7 @@ class RestaurantQrCodeController extends Controller
 
         $perPage = max(1, min(100, (int) $request->integer('per_page', 50)));
         $query = QrCode::query()
-            ->with(['table:id,code,name,zone,status,is_active', 'menu:id,slug,name,status'])
+            ->with(['table:id,code,name,zone,capacity,status,is_active', 'menu:id,slug,name,status,published_config,draft_config'])
             ->latest('id');
 
         if ($type = trim((string) $request->query('qr_type', ''))) {
@@ -65,6 +65,7 @@ class RestaurantQrCodeController extends Controller
         ]);
 
         $qr = $this->qrService->create($this->tenantContext->restaurant(), $validated, $request->user(), $request);
+        $qr->load(['table:id,code,name,zone,capacity,status,is_active', 'menu:id,slug,name,status,published_config,draft_config']);
         $publicUrl = $this->qrService->buildPublicUrl($qr);
 
         return response()->json([
@@ -82,6 +83,7 @@ class RestaurantQrCodeController extends Controller
         Gate::authorize('update', $qrCode);
 
         $updated = $this->qrService->regenerate($qrCode, $request->user(), $request);
+        $updated->load(['table:id,code,name,zone,capacity,status,is_active', 'menu:id,slug,name,status,published_config,draft_config']);
         $publicUrl = $this->qrService->buildPublicUrl($updated);
 
         return response()->json([

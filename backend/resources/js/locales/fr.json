@@ -1258,5 +1258,32 @@
     "uploading_3d": "Importation du modele 3D...",
     "no_3d_uploaded": "Plateau 3D genere depuis la photo. Importez un fichier .glb pour le remplacer.",
     "preview_3d_card": "Apercu 3D Temps Reel"
+  },
+  "qr_studio": {
+    "designer_title": "Studio de Cartes QR du Restaurant",
+    "designer_subtitle": "Personnalise automatiquement aux couleurs, blason et identite visuelle de cet etablissement.",
+    "theme_label": "Style de Carte",
+    "theme_brand": "Identite du Restaurant",
+    "theme_obsidian_gold": "Onyx & Or",
+    "theme_coastal_azure": "Azur Mediterranee",
+    "theme_botanical_linen": "Parchemin Heritage",
+    "format_label": "Format d'Impression",
+    "format_tent": "Chevalet Table (Portrait)",
+    "format_coaster": "Sous-verre Acrylique (1:1)",
+    "format_banner": "Presentoir Comptoir",
+    "custom_note_label": "Note Client / Wi-Fi (Optionnel)",
+    "custom_note_placeholder": "ex. Wi-Fi : GuestMenu · Connexion Offerte",
+    "show_cover": "Afficher la Banniere",
+    "show_contact": "Afficher Adresse & Telephone",
+    "show_steps": "Afficher les Etapes",
+    "step_scan": "Scannez",
+    "step_browse": "Menu & 3D",
+    "step_order": "Commandez",
+    "download_card_png": "Telecharger Carte PNG",
+    "downloading_card": "Creation de la carte PNG...",
+    "print_all_active": "Imprimer Toutes les Cartes",
+    "table_seats": "Places",
+    "powered_footer": "Experience Table Digitale",
+    "saved_brand_pref": "Style enregistre pour ce restaurant"
   }
 }

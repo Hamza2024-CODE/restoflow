@@ -30,7 +30,18 @@ export interface RestaurantSummary {
     translations: Record<string, { name?: string; description?: string }> | null;
     email: string;
     phone: string;
+    secondary_phone?: string | null;
+    website?: string | null;
+    address_line?: string | null;
     city: string | null;
+    logo_path?: string | null;
+    cover_path?: string | null;
+    metadata?: {
+        cuisine_type?: string | null;
+        instagram_url?: string | null;
+        facebook_url?: string | null;
+        maps_url?: string | null;
+    } | null;
     country_code: string;
     currency_code: string;
     currency_minor_unit: number;
@@ -389,8 +400,8 @@ export interface QrCodeRecord {
     last_scanned_at: string | null;
     is_active: boolean;
     revoked_at: string | null;
-    table?: { id: number; code: string; name: LocalizedText; zone: string | null; status: string; is_active: boolean } | null;
-    menu?: { id: number; slug: string; name: LocalizedText; status: string } | null;
+    table?: { id: number; code: string; name: LocalizedText; zone: string | null; capacity?: number; status: string; is_active: boolean } | null;
+    menu?: { id: number; slug: string; name: LocalizedText; status: string; published_config?: MenuStudioConfig | null; draft_config?: MenuStudioConfig | null } | null;
 }
 
 export interface TenantOrderRecord {

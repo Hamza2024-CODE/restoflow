@@ -1258,5 +1258,32 @@
     "uploading_3d": "Uploading 3D model...",
     "no_3d_uploaded": "Using dynamic 3D platter from dish photo. Upload a custom .glb scan to override.",
     "preview_3d_card": "Live 3D Preview"
+  },
+  "qr_studio": {
+    "designer_title": "Restaurant Branded QR Card Studio",
+    "designer_subtitle": "Customized automatically to match this restaurant's brand palette, emblem, and dining identity.",
+    "theme_label": "Card Finish",
+    "theme_brand": "Restaurant Identity",
+    "theme_obsidian_gold": "Onyx & Gold",
+    "theme_coastal_azure": "Mediterranean Azure",
+    "theme_botanical_linen": "Heritage Parchment",
+    "format_label": "Card Format",
+    "format_tent": "Table Tent (Portrait)",
+    "format_coaster": "Acrylic Coaster (1:1)",
+    "format_banner": "Counter Standee (Wide)",
+    "custom_note_label": "Guest Note / Wi-Fi (Optional)",
+    "custom_note_placeholder": "e.g. Wi-Fi: GuestMenu · Free Express Wi-Fi",
+    "show_cover": "Include Brand Banner",
+    "show_contact": "Include Address & Phone",
+    "show_steps": "Include Scan Steps",
+    "step_scan": "Point Camera",
+    "step_browse": "Explore 3D Menu",
+    "step_order": "Order Instantly",
+    "download_card_png": "Download Card PNG",
+    "downloading_card": "Rendering PNG Card...",
+    "print_all_active": "Print All Active Cards",
+    "table_seats": "Seats",
+    "powered_footer": "Digital Table Experience",
+    "saved_brand_pref": "Saved as card style for this restaurant"
   }
 }

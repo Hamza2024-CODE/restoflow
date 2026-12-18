@@ -1258,5 +1258,32 @@
     "uploading_3d": "جاري رفع المجسم ثلاثي الأبعاد...",
     "no_3d_uploaded": "يتم عرض الطبق تلقائياً بتقنية 3D من صورته؛ يمكنك رفع ملف .glb مخصص.",
     "preview_3d_card": "معاينة 3D تفاعلية"
+  },
+  "qr_studio": {
+    "designer_title": "استوديو بطاقات QR المصممة للمطعم",
+    "designer_subtitle": "تصميم فاخر يتكيّف تلقائياً مع ألوان المطعم وشعاره وهويته البصرية.",
+    "theme_label": "طراز البطاقة",
+    "theme_brand": "هوية المطعم",
+    "theme_obsidian_gold": "أونيكس وذهب ملكي",
+    "theme_coastal_azure": "أزرق متوسطي لؤلؤي",
+    "theme_botanical_linen": "تراثي دافئ",
+    "format_label": "شكل الطباعة",
+    "format_tent": "ستاند طاولة عمودي",
+    "format_coaster": "بطاقة مربعة للطاولة",
+    "format_banner": "لوحة كاشير عريضة",
+    "custom_note_label": "رسالة للضيوف أو كلمة Wi-Fi (اختياري)",
+    "custom_note_placeholder": "مثال: Wi-Fi مجاني للضيوف · كلمة السر ...",
+    "show_cover": "إظهار صورة غلاف المطعم",
+    "show_contact": "إظهار العنوان والهاتف",
+    "show_steps": "إظهار خطوات الطلب",
+    "step_scan": "وجّه الكاميرا",
+    "step_browse": "تصفح القائمة و3D",
+    "step_order": "اطلب فوراً",
+    "download_card_png": "تحميل البطاقة PNG",
+    "downloading_card": "جاري تجهيز البطاقة...",
+    "print_all_active": "طباعة جميع البطاقات النشطة",
+    "table_seats": "مقاعد",
+    "powered_footer": "تجربة ضيافة رقمية",
+    "saved_brand_pref": "محفوظ كطراز مفضّل لهذا المطعم"
   }
 }

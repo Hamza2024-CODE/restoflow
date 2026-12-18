@@ -148,6 +148,8 @@ class TableAndQrManagementTest extends TestCase
         $oldToken = $res->json('data.token');
         $this->assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $oldToken);
         $this->assertStringContainsString('<svg', $res->json('data.svg_preview'));
+        $this->assertNotNull($res->json('data.table.capacity'));
+        $this->assertNotNull($res->json('data.menu.published_config'));
 
         // Public resolution logs scan and strips internal restaurant/table numeric IDs
         $public = $this->getJson("/api/v1/public/qr/{$oldToken}")
